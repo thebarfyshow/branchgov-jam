@@ -99,6 +99,7 @@ metadata/_custom_type_script = "uid://brklaoabvl73l"
 rotation = -1.5707964
 scale = Vector2(0.204, 0.204)
 sprite_frames = SubResource("SpriteFrames_0m0f1")
+autoplay = "default"
 frame = 2
 frame_progress = 0.67105216
 
