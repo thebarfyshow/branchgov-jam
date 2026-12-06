@@ -140,10 +140,11 @@ shape = SubResource("RectangleShape2D_8cye3")
 [node name="Rope" type="Node2D" parent="Player" unique_id=1096176459]
 position = Vector2(398, 121)
 script = ExtResource("3_6uqi0")
-num_segments = 30
-rope_length = 10.0
-gravity = 30.0
+num_segments = 25
+rope_length = 150.0
+gravity = 50.0
 damping = 2.0
+num_constraint_iterations = 150
 enable_collisions = true
 collision_radius = 20.0
 collision_damping = 2.0
