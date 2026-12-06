@@ -71,11 +71,6 @@ metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
 
-[node name="Attpoint" type="Sprite2D" parent="." unique_id=1812681584]
-modulate = Color(0, 0.10000014, 1, 0.76862746)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_6uqi0")
-
 [node name="Ow" type="AudioStreamPlayer" parent="." unique_id=1993619204]
 stream = ExtResource("5_ykrsh")
 bus = &"SFX"
