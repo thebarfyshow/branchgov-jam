@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="2_6uqi0"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="3_6uqi0"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_ppyta"]
+[ext_resource type="AudioStream" uid="uid://b3xsj32gi5b8h" path="res://sounds/hurt.wav" id="5_ykrsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppyta"]
 size = Vector2(134, 132)
@@ -64,7 +65,17 @@ damping = 2.0
 enable_collisions = true
 collision_radius = 10.0
 resolve_collisions_while_constraining = true
+report_contact_points = true
 metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
+
+[node name="Attpoint" type="Sprite2D" parent="." unique_id=1812681584]
+modulate = Color(0, 0.10000014, 1, 0.76862746)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_6uqi0")
+
+[node name="Ow" type="AudioStreamPlayer" parent="." unique_id=1993619204]
+stream = ExtResource("5_ykrsh")
+bus = &"SFX"
