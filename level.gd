@@ -19,6 +19,7 @@ func _physics_process(delta: float) -> void:
 		get_tree().quit()
 	
 	$Player/Cursor.move_and_slide()
+	$Player/Cursor.velocity = Vector2(0.0,0.0)
 	if box_sound_cooldown > 0:
 		box_sound_cooldown -= 1
 	$Player/Rope.position = $Player/Cursor.position
