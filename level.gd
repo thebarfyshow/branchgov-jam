@@ -33,6 +33,16 @@ func _physics_process(delta: float) -> void:
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
+	
+		if $Player/Cursor.velocity.x > 8000:
+			$Player/Cursor.velocity.x = 8000
+		if $Player/Cursor.velocity.x < -8000:
+			$Player/Cursor.velocity.x = -8000
+		
+		if $Player/Cursor.velocity.y > 8000:
+			$Player/Cursor.velocity.y = 8000
+		if $Player/Cursor.velocity.y < -8000:
+			$Player/Cursor.velocity.y = -8000
 
 func camera_stuff():
 	if Input.is_action_just_pressed("up"):

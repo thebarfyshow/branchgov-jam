@@ -114,7 +114,8 @@ shape = SubResource("RectangleShape2D_2orkt")
 
 [node name="Box" type="Marker2D" parent="Player" unique_id=503934723]
 z_index = 1
-position = Vector2(398, 220)
+position = Vector2(398, 271)
+rotation = 1.5707964
 script = ExtResource("3_ppyta")
 apply_angle = true
 rope_path = NodePath("../Rope")
