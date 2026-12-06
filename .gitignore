@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+# It's where I want to personally store my exports but you guys dont have to - blokos
+exports/
