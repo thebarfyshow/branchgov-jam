@@ -14,6 +14,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppyta"]
 size = Vector2(134, 132)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
+size = Vector2(48, 48)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_0m0f1"]
 animations = [{
 "frames": [{
@@ -40,9 +43,11 @@ size = Vector2(54, 72)
 [node name="Node2D" type="Node2D" unique_id=1586076606]
 script = ExtResource("1_8uh7m")
 
-[node name="Level" type="Node2D" parent="." unique_id=1271453484]
+[node name="Level" type="Node" parent="." unique_id=2068811611]
 
 [node name="Ground" type="StaticBody2D" parent="Level" unique_id=192347464]
+collision_layer = 3
+collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Level/Ground" unique_id=1516739115]
 position = Vector2(640, 592.00006)
@@ -50,42 +55,62 @@ scale = Vector2(0.67909807, 0.67909807)
 texture = ExtResource("10_8cye3")
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Level/Ground" unique_id=1665280127]
+modulate = Color(1, 1, 1, 0.20392157)
 polygon = PackedVector2Array(-16, 728, -16, 576, 128, 560, 384, 560, 568, 552, 856, 536, 960, 536, 1136, 544, 1256, 544, 1296, 544, 1296, 736)
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1840529710]
+[node name="StaticBody2D3" type="StaticBody2D" parent="Level" unique_id=1840529710]
 position = Vector2(952, -296)
 scale = Vector2(3.0026522, 4.577078)
+collision_layer = 3
+collision_mask = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=1888709695]
+[node name="Sprite2D" type="Sprite2D" parent="Level/StaticBody2D3" unique_id=1888709695]
 texture = ExtResource("2_6uqi0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=648783765]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D3" unique_id=648783765]
 shape = SubResource("RectangleShape2D_ppyta")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1209310032]
+[node name="StaticBody2D" type="StaticBody2D" parent="Level" unique_id=1209310032]
 position = Vector2(984, 272)
 scale = Vector2(0.55634224, 1.4896501)
+collision_layer = 3
+collision_mask = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1673261159]
+[node name="Sprite2D" type="Sprite2D" parent="Level/StaticBody2D" unique_id=1673261159]
 texture = ExtResource("2_6uqi0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1844988717]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D" unique_id=1844988717]
 shape = SubResource("RectangleShape2D_ppyta")
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=497317899]
+[node name="StaticBody2D2" type="StaticBody2D" parent="Level" unique_id=497317899]
 position = Vector2(32.000023, 144)
 scale = Vector2(3.0026522, 4.577078)
+collision_layer = 3
+collision_mask = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=820686121]
+[node name="Sprite2D" type="Sprite2D" parent="Level/StaticBody2D2" unique_id=820686121]
 texture = ExtResource("2_6uqi0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=888052065]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D2" unique_id=888052065]
 shape = SubResource("RectangleShape2D_ppyta")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
 
 [node name="Player" type="Node" parent="." unique_id=649357998]
+
+[node name="Cursor" type="CharacterBody2D" parent="Player" unique_id=2007962389]
+position = Vector2(656, 240)
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Cursor" unique_id=1391977566]
+position = Vector2(0, 6.6161156e-06)
+scale = Vector2(0.375, 0.37499985)
+texture = ExtResource("2_6uqi0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Cursor" unique_id=1468074876]
+shape = SubResource("RectangleShape2D_2orkt")
 
 [node name="Box" type="Marker2D" parent="Player" unique_id=503934723]
 position = Vector2(398, 220)

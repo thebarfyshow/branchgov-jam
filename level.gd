@@ -6,23 +6,32 @@ var box_prev: Vector2
 var box_prev_vel: Vector2
 var box_sound_cooldown := 0
 var cam_shake = 0.0
-func _ready() -> void:
-	pass # Replace with function body.
+var mouse_vel: Vector2
+var mouse_prev: Vector2
 
+func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("escape"):
+		get_tree().quit()
 	
-		
+	$Player/Cursor.move_and_slide()
 	if box_sound_cooldown > 0:
 		box_sound_cooldown -= 1
-	$Player/Rope.position = get_global_mouse_position()
+	$Player/Rope.position = $Player/Cursor.position
 
 	camera_stuff()
 		
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
+
+func _input(event):
+	if event is InputEventMouseMotion:
+		$Player/Cursor.velocity = event.relative*100
 
 func camera_stuff():
 	if Input.is_action_just_pressed("up"):
@@ -32,6 +41,7 @@ func camera_stuff():
 		
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
+	$Player/Cursor.position.y += camvelocity
 	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,360.0)
 	
 	if $Camera2D.position.y == 360:
@@ -51,7 +61,6 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			var volume = ((box_prev_vel.length_squared()*3)/1000)-8
 			if volume > 8.0:
 				volume = 8.0
-			print(volume)
 			$Player/Box/Hit.volume_db = volume
 			$Player/Box/Hit.stream = [preload("res://sounds/box/hit1.wav"),preload("res://sounds/box/hit2.wav")].pick_random()
 			$Player/Box/Hit.pitch_scale = randf_range(0.8,1.4)
