@@ -15,6 +15,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	$Player/Rope.num_segments = 25
+	$Player/Rope.rope_length = 150.0
 	if Input.is_action_just_pressed("escape"):
 		get_tree().quit()
 	
@@ -68,3 +70,8 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			$Player/Box/Hit.play()
 			box_sound_cooldown = 20
 			cam_shake = ((box_prev_vel.length_squared()*3)/1400)
+
+
+func _on_collision_check_body_entered(body: Node2D) -> void:
+	$Player/Rope.num_segments = 1
+	$Player/Rope.rope_length = 1.0
