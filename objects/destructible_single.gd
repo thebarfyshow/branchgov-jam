@@ -2,7 +2,11 @@ extends RigidBody2D
 var destroyed = false
 func _ready() -> void:
 	freeze = true
-
+func _physics_process(delta: float) -> void:
+	if destroyed:
+		modulate.a -= 0.005
+		if modulate.a < 0.0:
+			queue_free()
 func destroy(velocity):
 	if !destroyed:
 		$"../../Main".visible = false
@@ -12,4 +16,4 @@ func destroy(velocity):
 		linear_velocity = Vector2(randf_range(-300.0,300.0),randf_range(-600.0,-150.0))
 		linear_velocity += velocity*8
 		set_collision_layer_value(1,false)
-		
+		set_collision_layer_value(2,false)

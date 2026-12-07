@@ -108,5 +108,5 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			if cam_shake > 40:
 				cam_shake = 40.0
 			if body.get_parent().is_in_group("destructible"):
-				if box_prev_vel.length_squared() > 1400:
+				if box_prev_vel.length_squared() > 800:
 					body.destroy(box_prev_vel)

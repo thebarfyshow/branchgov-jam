@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="4_ykrsh"]
 [ext_resource type="Texture2D" uid="uid://byecdeamquahi" path="res://images/box/box0002.png" id="5_00tp4"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="5_aicyk"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="6_8b0r0"]
 [ext_resource type="Texture2D" uid="uid://evrer14b5anj" path="res://images/box/box0003.png" id="6_77dp3"]
 [ext_resource type="Texture2D" uid="uid://da5d0ckpr1pmp" path="res://images/box/box0004.png" id="7_5tkv4"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
@@ -46,6 +47,7 @@ size = Vector2(54, 72)
 size = Vector2(80, 816)
 
 [node name="Node2D" type="Node2D" unique_id=1586076606]
+texture_filter = 2
 script = ExtResource("1_8uh7m")
 
 [node name="Level" type="Node" parent="." unique_id=2068811611]
@@ -66,7 +68,7 @@ modulate = Color(1, 1, 1, 0.20392157)
 polygon = PackedVector2Array(-16, 1008, -16, 576, 128, 560, 384, 560, 568, 552, 856, 536, 960, 536, 1136, 544, 1256, 544, 1296, 544, 1296, 1000)
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Level" unique_id=1840529710]
-position = Vector2(1197.0001, -1199)
+position = Vector2(1197.0001, -1560)
 scale = Vector2(3.0026522, 4.577078)
 collision_layer = 7
 collision_mask = 7
@@ -95,7 +97,7 @@ collision_layer = 7
 collision_mask = 7
 
 [node name="Cliff2" parent="Level" unique_id=1705241212 instance=ExtResource("4_2orkt")]
-position = Vector2(1240.0001, -896)
+position = Vector2(1240.0001, -1257)
 scale = Vector2(-0.789, 0.789)
 collision_layer = 7
 collision_mask = 7
@@ -105,6 +107,9 @@ position = Vector2(806, 374)
 
 [node name="House2" parent="Level" unique_id=1538666483 instance=ExtResource("5_aicyk")]
 position = Vector2(232, -655)
+
+[node name="Lamppost" parent="Level" unique_id=1558951466 instance=ExtResource("6_8b0r0")]
+position = Vector2(527, 397)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)

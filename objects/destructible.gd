@@ -1,6 +1,10 @@
 extends Node2D
 var damage = 50000
-@export var destroycount = 14
+var destroycount = 0
+var original_destroycount = 0
+func _ready() -> void:
+	original_destroycount = $Chunks.get_child_count()
+	destroycount = original_destroycount
 #func destroy(velocity):
 #	damage -= velocity.length_squared()
 #	if damage <= 0:
@@ -13,7 +17,7 @@ var damage = 50000
 #			i.linear_velocity += velocity*8
 
 func _physics_process(delta: float) -> void:
-	if destroycount != 0 and destroycount < 9:
+	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 		
 		for i in $Chunks.get_children():
 			if !i.destroyed:
