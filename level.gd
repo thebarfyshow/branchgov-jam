@@ -84,6 +84,12 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			$Player/Box/Hit.pitch_scale = randf_range(0.8,1.4)
 			$Player/Box/Hit.play()
 			box_sound_cooldown = 10
-			cam_shake = ((box_prev_vel.length_squared()*3)/1400)
+			var new_cam_shake = ((box_prev_vel.length_squared()*3)/1700)
+			if cam_shake < new_cam_shake:
+				cam_shake = new_cam_shake
+			
 			if cam_shake > 40:
 				cam_shake = 40.0
+			if body.get_parent().is_in_group("destructible"):
+				if box_prev_vel.length_squared() > 1400:
+					body.destroy(box_prev_vel)
