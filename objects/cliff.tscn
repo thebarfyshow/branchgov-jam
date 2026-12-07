@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://85621iljutld"]
+
+[ext_resource type="Texture2D" uid="uid://cf3k8d4rjsc5v" path="res://images/ground/cliff1.png" id="1_n1a38"]
+
+[node name="Cliff" type="StaticBody2D" unique_id=1860411894]
+scale = Vector2(0.78880036, 0.78880036)
+collision_layer = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119910088]
+position = Vector2(391.99997, 87.99997)
+scale = Vector2(0.6690482, 0.6690482)
+texture = ExtResource("1_n1a38")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=677916938]
+polygon = PackedVector2Array(-104, -16, -24, -16, 96, -32, 208, -56, 288, -56, 376, -40, 448, -16, 528, 0, 622, 4, 747, -11, 821, -14, 884, 5, 820, 20, 771, 52, 696, 95, 653, 118, 551, 128, 450, 134, 369, 150, 307, 183, 229, 220, 89, 240, 29, 267, -51, 278, -112, 276)

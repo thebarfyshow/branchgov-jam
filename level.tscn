@@ -4,12 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="2_6uqi0"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="3_6uqi0"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_ppyta"]
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="4_2orkt"]
 [ext_resource type="Texture2D" uid="uid://b573h82emom2g" path="res://images/box/box0001.png" id="4_xersf"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="4_ykrsh"]
 [ext_resource type="Texture2D" uid="uid://byecdeamquahi" path="res://images/box/box0002.png" id="5_00tp4"]
+[ext_resource type="Texture2D" uid="uid://dn5dlbym53kw8" path="res://images/props/house.png" id="5_aicyk"]
 [ext_resource type="Texture2D" uid="uid://evrer14b5anj" path="res://images/box/box0003.png" id="6_77dp3"]
 [ext_resource type="Texture2D" uid="uid://da5d0ckpr1pmp" path="res://images/box/box0004.png" id="7_5tkv4"]
-[ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground.png" id="10_8cye3"]
+[ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppyta"]
 size = Vector2(134, 132)
@@ -41,7 +43,7 @@ animations = [{
 size = Vector2(54, 72)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aicyk"]
-size = Vector2(54, 72)
+size = Vector2(80, 816)
 
 [node name="Node2D" type="Node2D" unique_id=1586076606]
 script = ExtResource("1_8uh7m")
@@ -49,6 +51,8 @@ script = ExtResource("1_8uh7m")
 [node name="Level" type="Node" parent="." unique_id=2068811611]
 
 [node name="Ground" type="StaticBody2D" parent="Level" unique_id=192347464]
+position = Vector2(-32, -16)
+scale = Vector2(1.0414144, 1.0414144)
 collision_layer = 3
 collision_mask = 3
 
@@ -62,7 +66,7 @@ modulate = Color(1, 1, 1, 0.20392157)
 polygon = PackedVector2Array(-16, 1008, -16, 576, 128, 560, 384, 560, 568, 552, 856, 536, 960, 536, 1136, 544, 1256, 544, 1296, 544, 1296, 1000)
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Level" unique_id=1840529710]
-position = Vector2(952, -296)
+position = Vector2(1197.0001, -1199)
 scale = Vector2(3.0026522, 4.577078)
 collision_layer = 3
 collision_mask = 3
@@ -73,20 +77,8 @@ texture = ExtResource("2_6uqi0")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D3" unique_id=648783765]
 shape = SubResource("RectangleShape2D_ppyta")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Level" unique_id=1209310032]
-position = Vector2(984, 272)
-scale = Vector2(0.55634224, 1.4896501)
-collision_layer = 3
-collision_mask = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Level/StaticBody2D" unique_id=1673261159]
-texture = ExtResource("2_6uqi0")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D" unique_id=1844988717]
-shape = SubResource("RectangleShape2D_ppyta")
-
 [node name="StaticBody2D2" type="StaticBody2D" parent="Level" unique_id=497317899]
-position = Vector2(32.000023, 144)
+position = Vector2(-77.999985, 207)
 scale = Vector2(3.0026522, 4.577078)
 collision_layer = 3
 collision_mask = 3
@@ -96,6 +88,29 @@ texture = ExtResource("2_6uqi0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Level/StaticBody2D2" unique_id=888052065]
 shape = SubResource("RectangleShape2D_ppyta")
+
+[node name="Cliff" parent="Level" unique_id=1860411894 instance=ExtResource("4_2orkt")]
+position = Vector2(0, -448)
+
+[node name="Cliff2" parent="Level" unique_id=1705241212 instance=ExtResource("4_2orkt")]
+position = Vector2(1240.0001, -896)
+scale = Vector2(-0.789, 0.789)
+
+[node name="House" type="StaticBody2D" parent="Level" unique_id=739874396]
+position = Vector2(943, 373)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CanvasGroup" type="CanvasGroup" parent="Level/House" unique_id=457644066]
+clip_children = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Level/House/CanvasGroup" unique_id=446750294]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_aicyk")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Level/House" unique_id=111107177]
+modulate = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-164, 183, -162, -7, -219, -5, 0, -192, 72, -133, 72, -159, 116, -157, 118, -94, 220, -7, 161, -6, 162, 186)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
@@ -114,6 +129,14 @@ texture = ExtResource("2_6uqi0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Cursor" unique_id=1468074876]
 shape = SubResource("RectangleShape2D_2orkt")
+
+[node name="UpCheck" type="RayCast2D" parent="Player/Cursor" unique_id=1290192270]
+target_position = Vector2(0, -32)
+collision_mask = 2
+
+[node name="DownCheck" type="RayCast2D" parent="Player/Cursor" unique_id=232025121]
+target_position = Vector2(0, 32)
+collision_mask = 2
 
 [node name="Box" type="Marker2D" parent="Player" unique_id=503934723]
 z_index = 1
@@ -142,14 +165,6 @@ bus = &"SFX"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Box/BoxArea" unique_id=1259759689]
 shape = SubResource("RectangleShape2D_8cye3")
 
-[node name="CollisionCheck" type="Area2D" parent="Player/Box" unique_id=599354964]
-process_priority = 1
-process_physics_priority = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Box/CollisionCheck" unique_id=1330743046]
-scale = Vector2(0.00763234, 0.00763234)
-shape = SubResource("RectangleShape2D_aicyk")
-
 [node name="Rope" type="Node2D" parent="Player" unique_id=1096176459]
 position = Vector2(398, 121)
 script = ExtResource("3_6uqi0")
@@ -165,6 +180,30 @@ resolve_collisions_while_constraining = true
 report_contact_points = true
 metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
 
+[node name="ClipPrevention" type="RayCast2D" parent="Player" unique_id=1916721983]
+z_index = 99
+target_position = Vector2(0, 160)
+
+[node name="Bounds" type="Node2D" parent="Player" unique_id=1952011524]
+position = Vector2(0, 256)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Player/Bounds" unique_id=885309811]
+position = Vector2(0, -216)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D" unique_id=488953866]
+position = Vector2(-40, 192)
+shape = SubResource("RectangleShape2D_aicyk")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Player/Bounds" unique_id=1458041659]
+position = Vector2(1360, -216)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D2" unique_id=1993032832]
+position = Vector2(-40, 192)
+shape = SubResource("RectangleShape2D_aicyk")
+
 [connection signal="area_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_area_entered"]
 [connection signal="body_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_body_entered"]
-[connection signal="body_entered" from="Player/Box/CollisionCheck" to="." method="_on_collision_check_body_entered"]

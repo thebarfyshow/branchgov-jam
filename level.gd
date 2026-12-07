@@ -15,6 +15,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	$Player/Bounds.position.y = $Player/Cursor.position.y
 	$Player/Rope.num_segments = 25
 	$Player/Rope.rope_length = 150.0
 	if Input.is_action_just_pressed("escape"):
@@ -27,24 +28,22 @@ func _physics_process(delta: float) -> void:
 	$Player/Rope.position = $Player/Cursor.position
 
 	camera_stuff()
-		
+	$Player/ClipPrevention.position = $Player/Box.position
+	$Player/ClipPrevention.target_position = box_prev-$Player/Box.position
+	
+	if $Player/ClipPrevention.is_colliding():
+		$Player/Rope.num_segments = 1
+		$Player/Rope.rope_length = 1.0
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
-
+	
+	
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
-	
-		if $Player/Cursor.velocity.x > 8000:
-			$Player/Cursor.velocity.x = 8000
-		if $Player/Cursor.velocity.x < -8000:
-			$Player/Cursor.velocity.x = -8000
-		
-		if $Player/Cursor.velocity.y > 8000:
-			$Player/Cursor.velocity.y = 8000
-		if $Player/Cursor.velocity.y < -8000:
-			$Player/Cursor.velocity.y = -8000
+		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-8000,8000)
+		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
 
 func camera_stuff():
 	if Input.is_action_just_pressed("up"):
@@ -52,6 +51,12 @@ func camera_stuff():
 	elif Input.is_action_just_pressed("down"):
 		camvelocity += 8
 		
+	if $Player/Cursor/DownCheck.is_colliding():
+		if camvelocity > 0.0:
+			camvelocity = 0.0
+	if $Player/Cursor/UpCheck.is_colliding():
+		if camvelocity < 0.0:
+			camvelocity = 0.0
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
@@ -78,10 +83,7 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			$Player/Box/Hit.stream = [preload("res://sounds/box/hit1.wav"),preload("res://sounds/box/hit2.wav")].pick_random()
 			$Player/Box/Hit.pitch_scale = randf_range(0.8,1.4)
 			$Player/Box/Hit.play()
-			box_sound_cooldown = 20
+			box_sound_cooldown = 10
 			cam_shake = ((box_prev_vel.length_squared()*3)/1400)
-
-
-func _on_collision_check_body_entered(body: Node2D) -> void:
-	$Player/Rope.num_segments = 1
-	$Player/Rope.rope_length = 1.0
+			if cam_shake > 40:
+				cam_shake = 40.0
