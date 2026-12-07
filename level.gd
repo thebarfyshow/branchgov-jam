@@ -28,6 +28,7 @@ func _physics_process(delta: float) -> void:
 	$Player/Rope.position = $Player/Cursor.position
 
 	camera_stuff()
+	
 	$Player/ClipPrevention.position = $Player/Box.position
 	$Player/ClipPrevention.target_position = box_prev-$Player/Box.position
 	
@@ -46,11 +47,25 @@ func _input(event):
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
 
 func camera_stuff():
-	if Input.is_action_just_pressed("up"):
-		camvelocity -= 8
-	elif Input.is_action_just_pressed("down"):
-		camvelocity += 8
-		
+	
+	# Added * 0 to limit camera speed (lerp causes crash if i just set the value instead of making an equation so please enjoy my awesome jank solution)
+	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
+		camvelocity = camvelocity * 0 - 12
+	elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
+		camvelocity = camvelocity * 0 + 12
+	
+	# For keyboard users, holding the key keeps moving the camera
+	if Input.is_action_pressed("up"):
+		camvelocity -= .65
+	if Input.is_action_pressed("down"):
+		camvelocity += .65
+	
+	# Edge case to immediately switch directions if one key is released while both are being held
+	if Input.is_action_just_released("down") and Input.is_action_pressed("up"):
+		camvelocity = camvelocity * 0 - 12
+	elif Input.is_action_just_released("up") and Input.is_action_pressed("down"):
+		camvelocity = camvelocity * 0 + 12
+	
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
 			camvelocity = 0.0
