@@ -57,7 +57,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
-size = Vector2(126, 20)
+size = Vector2(126, 32)
 
 [node name="Scissors" type="Node2D" unique_id=1477564376]
 script = ExtResource("1_07l4j")
