@@ -34,7 +34,7 @@ func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 		print("BAM!")
 		if original_destroycount > 3:
-			global.freezeframes = 3
+			global.freezeframes = 4
 		$Destroy.pitch_scale = randf_range(0.8,1.2)
 		$Destroy.play()
 		get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3
