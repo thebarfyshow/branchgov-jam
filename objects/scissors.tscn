@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://beiuwr7balxr0"]
 
-[ext_resource type="Script" uid="uid://kr6ultxpl0xe" path="res://scissors.gd" id="1_07l4j"]
+[ext_resource type="Script" uid="uid://kr6ultxpl0xe" path="res://objects/scissors.gd" id="1_07l4j"]
 [ext_resource type="Texture2D" uid="uid://6tosr5rww04e" path="res://images/hazards/scissors.png" id="2_c3xm4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aicyk"]
