@@ -8,7 +8,12 @@
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="5_km5ld"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
+[ext_resource type="FontFile" uid="uid://d1q0eti017onu" path="res://fonts/regular.ttf" id="10_2orkt"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
+[ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="10_aicyk"]
+[ext_resource type="Texture2D" uid="uid://dg427lm1tp2v3" path="res://images/ui/combobar.png" id="12_8b0r0"]
+[ext_resource type="Texture2D" uid="uid://kchf43aeh5hh" path="res://images/ui/combobar2.png" id="13_h6smj"]
+[ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="14_h6smj"]
 
 [sub_resource type="Gradient" id="Gradient_8b0r0"]
 interpolation_mode = 2
@@ -59,6 +64,9 @@ size = Vector2(54, 72)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aicyk"]
 size = Vector2(80, 1424)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
+blend_mode = 1
 
 [node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
@@ -231,28 +239,85 @@ bus = &"SFX"
 [node name="UI" type="CanvasLayer" parent="." unique_id=1616992060]
 script = ExtResource("9_8cye3")
 
-[node name="Score" type="RichTextLabel" parent="UI" unique_id=1018805778]
-offset_left = 13.0
-offset_right = 483.0
-offset_bottom = 113.0
-theme_override_font_sizes/normal_font_size = 52
+[node name="Fade" type="Sprite2D" parent="UI" unique_id=11081665]
+modulate = Color(0, 0, 0, 0.41568628)
+position = Vector2(855.82043, -3.6973572)
+rotation = 1.5707964
+scale = Vector2(1.0465745, 1.7222725)
+texture = ExtResource("10_aicyk")
+centered = false
+
+[node name="UI" type="Node2D" parent="UI" unique_id=854080748]
+
+[node name="Score" type="RichTextLabel" parent="UI/UI" unique_id=1018805778]
+offset_left = 24.0
+offset_top = 44.000004
+offset_right = 1284.0
+offset_bottom = 157.0
+rotation = -0.062818624
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("10_2orkt")
+theme_override_font_sizes/normal_font_size = 57
 text = "Score: 0"
 
-[node name="Combo" type="RichTextLabel" parent="UI" unique_id=1810487770]
-offset_left = 13.0
-offset_top = 60.0
-offset_right = 483.0
-offset_bottom = 173.0
-theme_override_font_sizes/normal_font_size = 40
-text = "Combo: 0"
+[node name="Combobar" type="TextureProgressBar" parent="UI/UI" unique_id=943028963]
+offset_left = 25.0
+offset_top = 116.0
+offset_right = 557.0
+offset_bottom = 204.0
+rotation = -0.062357873
+scale = Vector2(0.525225, 0.525225)
+max_value = 180.0
+value = 19.0
+texture_under = ExtResource("12_8b0r0")
+texture_progress = ExtResource("13_h6smj")
 
-[node name="ComboTimer" type="RichTextLabel" parent="UI" unique_id=626823180]
-offset_left = 13.0
-offset_top = 108.0
-offset_right = 483.0
-offset_bottom = 221.0
-theme_override_font_sizes/normal_font_size = 34
-text = "Combo Timer: 0"
+[node name="Combo" type="RichTextLabel" parent="UI/UI/Combobar" unique_id=1810487770]
+layout_mode = 0
+offset_left = 7.6157837
+offset_top = -3.8078911
+offset_right = 281.25385
+offset_bottom = 47.87932
+scale = Vector2(1.8786325, 1.8786325)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("10_2orkt")
+theme_override_font_sizes/normal_font_size = 40
+text = "Combo"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tape" type="Node2D" parent="UI/UI" unique_id=925880585]
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/UI/Tape" unique_id=1217991448]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(287, 121.00001)
+rotation = -0.12915365
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("14_h6smj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="UI/UI/Tape" unique_id=1840361928]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(34, 140)
+rotation = -0.12915365
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("14_h6smj")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="UI/UI/Tape" unique_id=1078287901]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(126.99999, 66.00001)
+rotation = -0.023748562
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("14_h6smj")
 
 [connection signal="area_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_area_entered"]
 [connection signal="body_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_body_entered"]

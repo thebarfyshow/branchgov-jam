@@ -9,7 +9,7 @@ var freezeframes: int = 0
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
-func _process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# convenient
 	if Input.is_action_just_pressed(&"debug"):
 		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:

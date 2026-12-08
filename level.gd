@@ -55,7 +55,7 @@ func _physics_process(_delta: float) -> void:
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
-
+	$UI/UI/Combobar.value = global.combotimer
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100

@@ -1,11 +1,16 @@
 extends CanvasLayer
 
-@onready var score_ui: RichTextLabel = $Score
-@onready var combo_ui: RichTextLabel = $Combo
-@onready var combo_timer_ui: RichTextLabel = $ComboTimer
+@onready var score_ui: RichTextLabel = $UI/Score
+@onready var combo_ui: RichTextLabel = $UI/Combobar/Combo
+var prev_score := 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	score_ui.text = "Score: " + str(global.score)
-	combo_ui.text = "Combo: " + str(global.combo)
-	combo_timer_ui.text = "Combo Timer: " + str(global.combotimer)
+	combo_ui.text = str(global.combo)
+	if global.score != prev_score:
+		$UI.position.y = -10
+	prev_score = global.score
+	
+		
+	$UI.position.y = lerp($UI.position.y,0.0,0.1)
