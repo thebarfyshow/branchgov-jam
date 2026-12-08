@@ -82,3 +82,4 @@ texture = ExtResource("4_hju3s")
 process_mode = 3
 stream = ExtResource("6_logjx")
 volume_db = 4.0
+bus = &"SFX"

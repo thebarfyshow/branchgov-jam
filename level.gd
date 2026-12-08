@@ -9,6 +9,7 @@ var cam_shake = 0.0
 var mouse_vel: Vector2
 var mouse_prev: Vector2
 var otherframe = false
+var boxdetached: bool
 func _ready():
 	# mouse capturing moved to global autoload
 	for i in 20:
@@ -55,13 +56,29 @@ func _physics_process(_delta: float) -> void:
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
 
-
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
 		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-8000,8000)
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
-
+func detachbox():
+	boxdetached = true
+	var pi: RigidBody2D = load("res://objects/box_pickup.tscn").instantiate()
+	pi.position = $Player/Box/Sprite2D.global_position
+	pi.rotation = $Player/Box/Sprite2D.rotation
+	pi.linear_velocity = box_prev_vel * 50
+	add_child.call_deferred(pi)
+	$Player/Box.enable = false
+	$Player/Box.visible = false
+func attachbox():
+	boxdetached = false
+	$Pop.play()
+	$Player/Box.enable = true
+	$Player/Box.visible = true
+	$Player/Box.force_update = true # ???
+	box_prev = $Player/Box.position
+	box_prev_vel = Vector2.ZERO
+	box_vel = Vector2.ZERO
 func camera_stuff():
 
 	if Input.is_action_just_pressed("up"):

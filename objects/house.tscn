@@ -281,3 +281,4 @@ hframes = 8
 process_mode = 3
 stream = ExtResource("5_exo6w")
 volume_db = 4.0
+bus = &"SFX"
