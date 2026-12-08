@@ -11,9 +11,6 @@ func _process(_delta: float) -> void:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	# must remove later
-	if Input.is_action_just_pressed(&"debug2"):
-		freezeframes = 15
 	if freezeframes:
 		get_tree().paused = true
 		# replace with get_node_or_null check eventually
