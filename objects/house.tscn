@@ -9,6 +9,7 @@
 [node name="House" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_egi40")
 variety = 4
+hardness = 750.0
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 

@@ -4,6 +4,7 @@ var destroycount = 0
 var original_destroycount = 0
 @export var variety = 0
 @export var spawn_chance = 0
+@export var hardness: float
 var type = 0
 func _ready() -> void:
 	if spawn_chance > 1:
@@ -34,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 		print("BAM!")
 		if original_destroycount > 3:
-			global.freezeframes = 4
+			global.freezeframes = 2
 		$Destroy.pitch_scale = randf_range(0.8,1.2)
 		$Destroy.play()
 		get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3

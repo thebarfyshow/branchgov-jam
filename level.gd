@@ -107,11 +107,9 @@ func camera_stuff():
 		$Camera2D.offset = Vector2(0.0,0.0)
 
 func _on_box_area_body_entered(body: Node2D) -> void:
-	if box_prev_vel.length_squared() > 200:
+	if box_prev_vel.length_squared() > 50:
 		if box_sound_cooldown == 0:
-			var volume = ((box_prev_vel.length_squared()*3)/1000)-8
-			if volume > 8.0:
-				volume = 8.0
+			var volume: float = minf(box_prev_vel.length_squared() / 500 - 8, 8)
 			$Player/Box/Hit.volume_db = volume
 			$Player/Box/Hit.stream = [preload("res://sounds/box/hit1.wav"),preload("res://sounds/box/hit2.wav")].pick_random()
 			$Player/Box/Hit.pitch_scale = randf_range(0.8,1.4)
@@ -124,5 +122,5 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			if cam_shake > 40:
 				cam_shake = 40.0
 			if body.get_parent().is_in_group("destructible"):
-				if box_prev_vel.length_squared() > 800:
+				if box_prev_vel.length_squared() > body.get_parent().get_parent().hardness:
 					body.destroy(box_prev_vel)
