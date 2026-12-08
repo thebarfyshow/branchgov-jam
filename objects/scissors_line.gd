@@ -8,3 +8,12 @@ func _ready() -> void:
 		i.position.x += random_offset
 		i.direction = direction
 		i.update()
+		i.modulate = [
+			Color(1.0, 0.629, 0.629, 1.0),
+			Color(1.0, 0.986, 0.629, 1.0),
+			Color(0.629, 1.0, 0.67, 1.0),
+			Color(0.629, 0.957, 1.0, 1.0),
+			Color(0.632, 0.629, 1.0, 1.0),
+			Color(0.954, 0.629, 1.0, 1.0),
+			Color(1.0, 1.0, 1.0, 1.0)
+		].pick_random()

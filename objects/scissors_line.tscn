@@ -27,10 +27,10 @@ texture_mode = 1
 [node name="Scissors" type="Node2D" parent="." unique_id=20814524]
 
 [node name="Scissors" parent="Scissors" unique_id=1477564376 instance=ExtResource("1_dap4h")]
-position = Vector2(-576, 0)
+position = Vector2(-488, 0)
 
 [node name="Scissors2" parent="Scissors" unique_id=181146301 instance=ExtResource("1_dap4h")]
-position = Vector2(281, 0)
+position = Vector2(308, 0)
 
 [node name="Scissors3" parent="Scissors" unique_id=549929029 instance=ExtResource("1_dap4h")]
-position = Vector2(1163, 0)
+position = Vector2(1146, 0)
