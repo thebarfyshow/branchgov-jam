@@ -25,7 +25,7 @@ func _ready():
 		b.position.y = scissors_height
 		$ScissorsLines.add_child(b)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if otherframe:
 		otherframe = false
 		$Camera2D/Noise.region_rect.position += Vector2(500,500)
@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	$Player/Rope.rope_length = 150.0
 	if Input.is_action_just_pressed("escape"):
 		get_tree().quit()
-	
+
 	$Player/Cursor.move_and_slide()
 	$Player/Cursor.velocity = Vector2(0.0,0.0)
 	if box_sound_cooldown > 0:
@@ -44,18 +44,18 @@ func _physics_process(delta: float) -> void:
 	$Player/Rope.position = $Player/Cursor.position
 
 	camera_stuff()
-	
+
 	$Player/ClipPrevention.position = $Player/Box.position
 	$Player/ClipPrevention.target_position = box_prev-$Player/Box.position
-	
+
 	if $Player/ClipPrevention.is_colliding():
 		$Player/Rope.num_segments = 1
 		$Player/Rope.rope_length = 1.0
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
-	
-	
+
+
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
@@ -63,7 +63,7 @@ func _input(event):
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
 
 func camera_stuff():
-	
+
 	if Input.is_action_just_pressed("up"):
 		if camvelocity > 0:
 			camvelocity = 0.0
@@ -72,18 +72,18 @@ func camera_stuff():
 		if camvelocity < 0:
 			camvelocity = 0.0
 		camvelocity += 8
-	
+
 	# For keyboard users, holding the key keeps moving the camera
 	if Input.is_action_pressed("up"):
 		camvelocity -= 1.5
 	if Input.is_action_pressed("down"):
 		camvelocity += 1.5
-		
+
 	if Input.is_action_just_pressed("down") and camvelocity < 0:
 		camvelocity = 24.0
 	if Input.is_action_just_pressed("up") and camvelocity > 0 :
 		camvelocity = -24.0
-	
+
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
 			camvelocity = 0.0
@@ -94,7 +94,7 @@ func camera_stuff():
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
 	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,170.0)
-	
+
 	if $Camera2D.position.y == 170:
 		if camvelocity > 0.0:
 			camvelocity = 0.0
@@ -120,7 +120,7 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 			var new_cam_shake = ((box_prev_vel.length_squared()*3)/1700)
 			if cam_shake < new_cam_shake:
 				cam_shake = new_cam_shake
-			
+
 			if cam_shake > 40:
 				cam_shake = 40.0
 			if body.get_parent().is_in_group("destructible"):

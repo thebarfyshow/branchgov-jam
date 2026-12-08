@@ -2,7 +2,7 @@ extends RigidBody2D
 var destroyed = false
 func _ready() -> void:
 	freeze = true
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if destroyed:
 		modulate.a -= 0.005
 		if modulate.a < 0.0:

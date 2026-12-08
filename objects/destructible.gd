@@ -9,11 +9,11 @@ func _ready() -> void:
 	if spawn_chance > 1:
 		if randi_range(1,spawn_chance) != 1:
 			queue_free()
-		
+
 	randomize()
 	original_destroycount = $Chunks.get_child_count()
 	destroycount = original_destroycount
-	
+
 	if variety > 0:
 		type = randi_range(0,variety-1)
 		for i in $Chunks.get_children():
@@ -30,9 +30,9 @@ func _ready() -> void:
 #			i.linear_velocity = Vector2(randf_range(-300.0,300.0),randf_range(-600.0,-150.0))
 #			i.linear_velocity += velocity*8
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
-		
+
 		for i in $Chunks.get_children():
 			if !i.destroyed:
 				i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)))
