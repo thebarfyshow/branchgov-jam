@@ -10,6 +10,7 @@ var mouse_vel: Vector2
 var mouse_prev: Vector2
 var otherframe = false
 var boxdetached: bool
+var box_pos: Vector2
 func _ready():
 	# mouse capturing moved to global autoload
 	for i in 20:
@@ -56,6 +57,9 @@ func _physics_process(_delta: float) -> void:
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
 	$UI/UI/Combobar.value = global.combotimer
+	
+	if boxdetached:
+		$Player/Cursor/Arrow.look_at(box_pos)
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
@@ -70,8 +74,10 @@ func detachbox():
 	add_child.call_deferred(pi)
 	$Player/Box.enable = false
 	$Player/Box.visible = false
+	$Player/Cursor/Arrow.visible = true
 func attachbox():
 	boxdetached = false
+	$Pop.pitch_scale = randf_range(0.8,1.2)
 	$Pop.play()
 	$Player/Box.enable = true
 	$Player/Box.visible = true
@@ -79,6 +85,7 @@ func attachbox():
 	box_prev = $Player/Box.position
 	box_prev_vel = Vector2.ZERO
 	box_vel = Vector2.ZERO
+	$Player/Cursor/Arrow.visible = false
 func camera_stuff():
 
 	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):

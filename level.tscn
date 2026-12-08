@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="2_6uqi0"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="3_6uqi0"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_ppyta"]
+[ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="4_v5j5c"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="4_ykrsh"]
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="5_km5ld"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="9_8cye3"]
@@ -62,8 +63,11 @@ size = Vector2(72, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8cye3"]
 size = Vector2(54, 72)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aicyk"]
-size = Vector2(80, 1424)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5j5c"]
+normal = Vector2(-1, 0)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
 blend_mode = 1
@@ -145,6 +149,11 @@ collision_mask = 2
 target_position = Vector2(0, 32)
 collision_mask = 2
 
+[node name="Arrow" type="Sprite2D" parent="Player/Cursor" unique_id=788294144]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_v5j5c")
+
 [node name="RopeVaguebox" type="Marker2D" parent="Player" unique_id=1465948330]
 position = Vector2(-98, 193)
 rotation = 1.5707964
@@ -217,8 +226,8 @@ collision_layer = 130
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D" unique_id=488953866]
-position = Vector2(-40, 192)
-shape = SubResource("RectangleShape2D_aicyk")
+position = Vector2(-1, 192)
+shape = SubResource("WorldBoundaryShape2D_5pxul")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Player/Bounds" unique_id=1458041659]
 position = Vector2(1705, -216)
@@ -226,8 +235,8 @@ collision_layer = 130
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D2" unique_id=1993032832]
-position = Vector2(-40, 192)
-shape = SubResource("RectangleShape2D_aicyk")
+position = Vector2(-79, 192)
+shape = SubResource("WorldBoundaryShape2D_v5j5c")
 
 [node name="ScissorsLines" type="Node" parent="." unique_id=663692090]
 

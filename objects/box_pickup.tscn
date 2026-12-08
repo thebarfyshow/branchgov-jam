@@ -2,12 +2,14 @@
 
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="1_17qos"]
 [ext_resource type="Script" uid="uid://yclv5j1cied2" path="res://objects/box_pickup.gd" id="1_gpras"]
+[ext_resource type="Texture2D" uid="uid://dg427lm1tp2v3" path="res://images/ui/combobar.png" id="3_kq0f3"]
+[ext_resource type="Texture2D" uid="uid://kchf43aeh5hh" path="res://images/ui/combobar2.png" id="4_ioe4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17qos"]
 size = Vector2(58, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gpras"]
-size = Vector2(58, 38)
+size = Vector2(74, 58)
 
 [node name="BoxPickup" type="RigidBody2D" unique_id=200652274]
 collision_mask = 129
@@ -28,6 +30,19 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1542427402]
 shape = SubResource("RectangleShape2D_gpras")
 debug_color = Color(0.6487692, 0.52089006, 5.7756904e-07, 0.41960785)
+
+[node name="HUD" type="Node2D" parent="." unique_id=465476860]
+z_index = 999
+
+[node name="HoverBar" type="TextureProgressBar" parent="HUD" unique_id=1279183164]
+offset_left = -65.0
+offset_top = -52.0
+offset_right = 467.0
+offset_bottom = 36.0
+scale = Vector2(0.24782003, 0.24782003)
+max_value = 10.0
+texture_under = ExtResource("3_kq0f3")
+texture_progress = ExtResource("4_ioe4x")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
