@@ -10,7 +10,7 @@ var mouse_vel: Vector2
 var mouse_prev: Vector2
 var otherframe = false
 func _ready():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	# mouse capturing moved to global autoload
 	for i in 20:
 		if i > 0:
 			var segment_id = randi_range(0,5)

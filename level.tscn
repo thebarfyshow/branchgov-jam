@@ -78,7 +78,7 @@ size = Vector2(54, 72)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aicyk"]
 size = Vector2(80, 1424)
 
-[node name="Node2D" type="Node2D" unique_id=1586076606]
+[node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
 script = ExtResource("1_8uh7m")
 
@@ -172,6 +172,7 @@ frame = 2
 frame_progress = 0.67105216
 
 [node name="Hit" type="AudioStreamPlayer" parent="Player/Box" unique_id=1993619204]
+process_mode = 3
 stream = ExtResource("4_ykrsh")
 bus = &"SFX"
 

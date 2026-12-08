@@ -277,5 +277,6 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
+process_mode = 3
 stream = ExtResource("5_exo6w")
 volume_db = 4.0
