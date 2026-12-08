@@ -8,13 +8,23 @@ var box_sound_cooldown := 0
 var cam_shake = 0.0
 var mouse_vel: Vector2
 var mouse_prev: Vector2
-
+var otherframe = false
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	
+	for i in 16:
+		if i > 0:
+			var segment_id = randi_range(0,2)
+			var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
+			b.position.y = i*-640
+			$Level.add_child(b)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if otherframe:
+		otherframe = false
+		$Camera2D/Noise.region_rect.position += Vector2(500,500)
+	else:
+		otherframe = true
 	$Player/Bounds.position.y = $Player/Cursor.position.y
 	$Player/Rope.num_segments = 25
 	$Player/Rope.rope_length = 150.0
@@ -77,14 +87,14 @@ func camera_stuff():
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
-	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,360.0)
+	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,170.0)
 	
-	if $Camera2D.position.y == 360:
+	if $Camera2D.position.y == 170:
 		if camvelocity > 0.0:
 			camvelocity = 0.0
 	if cam_shake > 0.0:
 		cam_shake = lerp(cam_shake,0.0,0.1)
-		$Camera2D.offset.x = randf_range(-cam_shake,cam_shake)
+		$Camera2D.offset.x = randf_range(-cam_shake/2,cam_shake/2)
 		$Camera2D.offset.y = randf_range(-cam_shake,cam_shake)
 	else:
 		cam_shake = 0.0

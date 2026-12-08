@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cneyj1t5t527p"]
+
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_yhut0"]
+[ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_w4itg"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_gmgfg"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="Cliff" parent="." unique_id=1860411894 instance=ExtResource("1_yhut0")]
+position = Vector2(1544, 397)
+rotation = 3.1415927
+scale = Vector2(0.789, -0.789)
+collision_layer = 7
+collision_mask = 7
+
+[node name="House" parent="." unique_id=574190451 instance=ExtResource("2_w4itg")]
+position = Vector2(1304, 208)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+
+[node name="Lamppost" parent="." unique_id=159957990 instance=ExtResource("3_gmgfg")]
+position = Vector2(944, 232)
+spawn_chance = 3

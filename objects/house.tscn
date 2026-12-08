@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://4yevrh7m6ywn"]
 
-[ext_resource type="Texture2D" uid="uid://cpfggwkty0sfn" path="res://images/props/cracks.png" id="1_e5mkk"]
 [ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_egi40"]
 [ext_resource type="Texture2D" uid="uid://dn5dlbym53kw8" path="res://images/props/house.png" id="2_egi40"]
 [ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="3_i88m4"]
-[ext_resource type="Texture2D" uid="uid://capsbkr6b28vg" path="res://images/props/housecracks.png" id="3_y6dwf"]
+[ext_resource type="Texture2D" uid="uid://bsfuu0ncufiu" path="res://images/props/housecracksnew.png" id="4_exo6w"]
 [ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="5_exo6w"]
 
 [node name="House" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_egi40")
+variety = 4
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
@@ -19,262 +19,262 @@ script = ExtResource("3_i88m4")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D2" unique_id=2126093307]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("3_y6dwf")
-flip_h = true
-hframes = 14
-frame = 1
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 
 [node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2/Sprite2D2" unique_id=514360891]
-scale = Vector2(0.33790112, 0.3947901)
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
-polygon = PackedVector2Array(-34, -128, -59, -144, -2, -191, 71, -132, 73, -156, 117, -157, 117, -124, 29, -132, -2, -137)
+polygon = PackedVector2Array(-164, 15, -163, -6, -221, -7, -87, -119, -88, -101, -112, -76, -110, -40, -122, -10)
 
-[node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=1296194148]
+[node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=1886695720]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D3" unique_id=1053142204]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D3" unique_id=1768719986]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
+frame = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D3/Sprite2D2" unique_id=131516517]
+scale = Vector2(0.25106326, 0.25106323)
+texture = ExtResource("2_egi40")
+hframes = 8
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=250849660]
+polygon = PackedVector2Array(-58, -78, -111, -50, -111, -73, -90, -98, -85, -118, -2, -193, 29, -167, -4, -133, -27, -121)
+
+[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=185136661]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("3_i88m4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D4" unique_id=990509045]
+clip_children = 1
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D3/Sprite2D2" unique_id=2131978754]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4/Sprite2D2" unique_id=564266965]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=685251747]
-polygon = PackedVector2Array(-59, -142, -117, -93, -81, -99, -56, -113, -35, -127, -43, -136)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=2072244960]
+polygon = PackedVector2Array(51, -113, 16, -110, -24, -122, 4, -141, 34, -165, 72, -132, 72, -158, 117, -156, 116, -95, 131, -82, 118, -79, 94, -88, 78, -106)
 
-[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=1848013167]
+[node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=1653453111]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D4" unique_id=1399308937]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D5" unique_id=1303057183]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4/Sprite2D2" unique_id=967136507]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D5/Sprite2D2" unique_id=2084325490]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=1658323469]
-polygon = PackedVector2Array(145, -70, 212, -13, 147, -41, 144, -52)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D5" unique_id=884532458]
+polygon = PackedVector2Array(-164, 99, -164, 14, -122, -8, -102, 6, -52, 9, -52, 33, -77, 57, -98, 62, -122, 84)
 
-[node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=735871766]
+[node name="RigidBody2D6" type="RigidBody2D" parent="Chunks" unique_id=1656603579]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D5" unique_id=175278652]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D6" unique_id=395766824]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D5/Sprite2D2" unique_id=374592095]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D6/Sprite2D2" unique_id=321858035]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D5" unique_id=1731486965]
-polygon = PackedVector2Array(-12, -47, -19, -66, -23, -82, -78, -100, -44, -119, -12, -136, 17, -134, 38, -131, 75, -131, 90, -136, 97, -128, 120, -123, 119, -90, 145, -70, 143, -57, 145, -45, 108, -46, 75, -37, 44, -26, 35, -23, 10, -26, -5, -37)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D6" unique_id=1536700400]
+polygon = PackedVector2Array(-89, 11, -124, -9, -111, -25, -112, -49, -68, -70, -37, -101, -26, -120, 8, -111, 21, -86, 21, -59, -2, -38, -17, -30, -43, -25, -66, -13)
 
-[node name="RigidBody2D6" type="RigidBody2D" parent="Chunks" unique_id=1421366997]
+[node name="RigidBody2D7" type="RigidBody2D" parent="Chunks" unique_id=395349456]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D6" unique_id=110726430]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D7" unique_id=568876606]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 5
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D6/Sprite2D2" unique_id=1511023407]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D7/Sprite2D2" unique_id=1757477381]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D6" unique_id=1073755417]
-polygon = PackedVector2Array(-112, -7, -136, -16, -157, -15, -178, -16, -187, -27, -187, -34, -116, -94, -79, -99, -33, -87, -23, -81, -23, -72, -5, -35, 15, -24, 34, -24, 20, 1, 9, 5, -9, 17, -32, 34, -52, 45, -67, 41, -87, 26, -104, 1)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D7" unique_id=413932778]
+polygon = PackedVector2Array(17, -61, 21, -83, 12, -110, 48, -112, 78, -106, 97, -88, 121, -78, 135, -78, 219, -8, 190, -3, 143, -22, 102, -34, 59, -32, 30, -45)
 
-[node name="RigidBody2D7" type="RigidBody2D" parent="Chunks" unique_id=137884618]
+[node name="RigidBody2D8" type="RigidBody2D" parent="Chunks" unique_id=310236754]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D7" unique_id=1561709607]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D8" unique_id=1910860388]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 6
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D7/Sprite2D2" unique_id=66866949]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D8/Sprite2D2" unique_id=283419290]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D7" unique_id=539410790]
-polygon = PackedVector2Array(-164, 50, -163, -5, -220, -5, -188, -33, -185, -26, -173, -14, -136, -16, -104, -5, -94, 17, -111, 29, -122, 42, -128, 48)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D8" unique_id=1619510350]
+polygon = PackedVector2Array(-85, 9, -63, 13, -14, 8, 17, 12, 36, 20, 62, 25, 79, 22, 60, 7, 54, -16, 62, -31, 41, -39, 21, -56, -15, -30, -33, -28, -53, -22, -76, -6)
 
-[node name="RigidBody2D8" type="RigidBody2D" parent="Chunks" unique_id=1336126613]
+[node name="RigidBody2D9" type="RigidBody2D" parent="Chunks" unique_id=1218802464]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D8" unique_id=719961061]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D9" unique_id=1629076307]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 7
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D8/Sprite2D2" unique_id=2058492726]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D9/Sprite2D2" unique_id=592418628]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D8" unique_id=917437457]
-polygon = PackedVector2Array(18, 55, 10, 47, 7, 34, 13, 15, 25, -7, 35, -24, 65, -33, 101, -44, 127, -48, 144, -46, 146, -41, 191, -24, 218, -9, 211, -6, 162, -5, 161, 64, 156, 69, 139, 60, 120, 48, 103, 43, 81, 45, 62, 51, 38, 54)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D9" unique_id=125486158]
+polygon = PackedVector2Array(80, 20, 62, 10, 54, -7, 60, -31, 102, -34, 187, -5, 160, -5, 161, 84, 130, 67, 121, 49, 93, 24)
 
-[node name="RigidBody2D9" type="RigidBody2D" parent="Chunks" unique_id=1721467013]
+[node name="RigidBody2D10" type="RigidBody2D" parent="Chunks" unique_id=813845615]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D9" unique_id=1664012855]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D10" unique_id=2123438861]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 8
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D9/Sprite2D2" unique_id=1312951066]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D10/Sprite2D2" unique_id=1103808389]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D9" unique_id=1805465348]
-polygon = PackedVector2Array(45, 111, 26, 98, 38, 88, 43, 75, 42, 60, 40, 54, 76, 47, 89, 44, 113, 44, 153, 68, 162, 63, 162, 116, 138, 117, 120, 122, 104, 126, 86, 126, 67, 124)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D10" unique_id=198324023]
+polygon = PackedVector2Array(-162, 184, -163, 96, -133, 90, -104, 69, -107, 93, -99, 126, -72, 158, -60, 166, -56, 183, -62, 185)
 
-[node name="RigidBody2D10" type="RigidBody2D" parent="Chunks" unique_id=1570321375]
+[node name="RigidBody2D11" type="RigidBody2D" parent="Chunks" unique_id=1387832739]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D10" unique_id=1130761568]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D11" unique_id=2025885933]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 9
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D10/Sprite2D2" unique_id=41093622]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D11/Sprite2D2" unique_id=626530450]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D10" unique_id=833370848]
-polygon = PackedVector2Array(-66, 85, -105, 85, -122, 89, -140, 89, -151, 83, -152, 68, -150, 51, -136, 49, -118, 39, -105, 24, -93, 18, -84, 26, -69, 39, -54, 44, -40, 40, -25, 29, 2, 8, 15, 2, 19, 5, 10, 23, 8, 40, 16, 54, 39, 55, 42, 73, 35, 90, 24, 99, 3, 101, -24, 105, -47, 109)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D11" unique_id=381048637]
+polygon = PackedVector2Array(-66, 164, -93, 135, -108, 98, -103, 64, -72, 55, -53, 33, -51, 10, -13, 6, 20, 12, 19, 33, 27, 68, 17, 95, -18, 123, -44, 139)
 
-[node name="RigidBody2D11" type="RigidBody2D" parent="Chunks" unique_id=1548990620]
+[node name="RigidBody2D12" type="RigidBody2D" parent="Chunks" unique_id=292215138]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D11" unique_id=1554043228]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D12" unique_id=1424676508]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 10
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D11/Sprite2D2" unique_id=731221903]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D12/Sprite2D2" unique_id=1890645160]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D11" unique_id=533040586]
-polygon = PackedVector2Array(82, 183, 104, 164, 113, 139, 114, 122, 137, 117, 160, 116, 161, 185)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D12" unique_id=515754540]
+polygon = PackedVector2Array(-57, 184, 70, 184, 81, 165, 78, 146, 70, 132, 50, 139, 26, 137, 3, 124, -7, 114, -43, 137, -66, 162, -59, 172)
 
-[node name="RigidBody2D12" type="RigidBody2D" parent="Chunks" unique_id=2038216874]
+[node name="RigidBody2D13" type="RigidBody2D" parent="Chunks" unique_id=1927980327]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D12" unique_id=1822358586]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D13" unique_id=1903948487]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 11
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D12/Sprite2D2" unique_id=2021111260]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D13/Sprite2D2" unique_id=579164251]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D12" unique_id=357553640]
-polygon = PackedVector2Array(-6, 184, -66, 185, -56, 165, -48, 140, -48, 120, -49, 112, -39, 107, 23, 98, 67, 123, 80, 125, 104, 126, 111, 123, 111, 136, 106, 161, 83, 185)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D13" unique_id=503619014]
+polygon = PackedVector2Array(22, 137, -2, 120, -8, 112, 19, 91, 23, 62, 19, 28, 20, 11, 40, 21, 69, 24, 79, 20, 105, 31, 124, 52, 133, 69, 162, 84, 161, 103, 142, 111, 131, 116, 105, 115, 81, 124, 66, 135, 44, 139)
 
-[node name="RigidBody2D13" type="RigidBody2D" parent="Chunks" unique_id=334447526]
+[node name="RigidBody2D14" type="RigidBody2D" parent="Chunks" unique_id=120623814]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("3_i88m4")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D13" unique_id=743146348]
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D14" unique_id=1534084696]
 clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
+scale = Vector2(1.99153, 1.99153)
+texture = ExtResource("4_exo6w")
+hframes = 13
 frame = 12
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D13/Sprite2D2" unique_id=1497781467]
-scale = Vector2(0.33790112, 0.3947901)
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D14/Sprite2D2" unique_id=2044702083]
+scale = Vector2(0.25106326, 0.25106323)
 texture = ExtResource("2_egi40")
+hframes = 8
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D13" unique_id=1956002911]
-polygon = PackedVector2Array(-162, 185, -164, 139, -129, 123, -111, 108, -105, 94, -105, 83, -67, 82, -59, 92, -49, 109, -45, 132, -51, 157, -66, 185)
-
-[node name="RigidBody2D14" type="RigidBody2D" parent="Chunks" unique_id=542462463]
-collision_layer = 3
-collision_mask = 4
-script = ExtResource("3_i88m4")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Chunks/RigidBody2D14" unique_id=1073056673]
-clip_children = 1
-scale = Vector2(1.4797229, 1.2664957)
-texture = ExtResource("1_e5mkk")
-flip_h = true
-hframes = 14
-frame = 13
-
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D14/Sprite2D2" unique_id=1263818700]
-scale = Vector2(0.33790112, 0.3947901)
-texture = ExtResource("2_egi40")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D14" unique_id=1404231137]
-polygon = PackedVector2Array(-163, 138, -163, 50, -150, 51, -153, 62, -152, 77, -144, 87, -127, 89, -108, 84, -104, 84, -106, 100, -116, 113, -130, 124)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D14" unique_id=646778967]
+polygon = PackedVector2Array(69, 184, 160, 184, 161, 102, 138, 110, 130, 116, 98, 115, 69, 131, 77, 145, 81, 160)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
 scale = Vector2(0.5, 0.49999997)
 texture = ExtResource("2_egi40")
+hframes = 8
 
 [node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
 stream = ExtResource("5_exo6w")

@@ -2,9 +2,24 @@ extends Node2D
 var damage = 50000
 var destroycount = 0
 var original_destroycount = 0
+@export var variety = 0
+@export var spawn_chance = 0
+var type = 0
 func _ready() -> void:
+	if spawn_chance > 1:
+		print(spawn_chance)
+		if randi_range(1,spawn_chance) != 1:
+			queue_free()
+		
+	randomize()
 	original_destroycount = $Chunks.get_child_count()
 	destroycount = original_destroycount
+	
+	if variety > 0:
+		type = randi_range(0,variety-1)
+		for i in $Chunks.get_children():
+			i.get_node("Sprite2D2/Sprite2D").frame = type
+		$Main.frame = type
 #func destroy(velocity):
 #	damage -= velocity.length_squared()
 #	if damage <= 0:
