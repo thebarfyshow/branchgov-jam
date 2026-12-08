@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_ppyta"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="4_ykrsh"]
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="5_km5ld"]
+[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
 
@@ -226,6 +227,32 @@ shape = SubResource("RectangleShape2D_aicyk")
 stream = ExtResource("9_i2t4f")
 volume_db = -10.0
 bus = &"SFX"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1616992060]
+script = ExtResource("9_8cye3")
+
+[node name="Score" type="RichTextLabel" parent="UI" unique_id=1018805778]
+offset_left = 13.0
+offset_right = 483.0
+offset_bottom = 113.0
+theme_override_font_sizes/normal_font_size = 52
+text = "Score: 0"
+
+[node name="Combo" type="RichTextLabel" parent="UI" unique_id=1810487770]
+offset_left = 13.0
+offset_top = 60.0
+offset_right = 483.0
+offset_bottom = 173.0
+theme_override_font_sizes/normal_font_size = 40
+text = "Combo: 0"
+
+[node name="ComboTimer" type="RichTextLabel" parent="UI" unique_id=626823180]
+offset_left = 13.0
+offset_top = 108.0
+offset_right = 483.0
+offset_bottom = 221.0
+theme_override_font_sizes/normal_font_size = 34
+text = "Combo Timer: 0"
 
 [connection signal="area_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_area_entered"]
 [connection signal="body_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_body_entered"]
