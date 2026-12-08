@@ -9,6 +9,7 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 func destroy(velocity):
 	if !destroyed:
+		global.score += 20
 		$"../../Main".visible = false
 		$"../..".destroycount -= 1
 		destroyed = true
