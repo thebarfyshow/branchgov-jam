@@ -9,8 +9,6 @@
 
 [node name="Cliff" parent="." unique_id=1860411894 instance=ExtResource("1_h3fmu")]
 position = Vector2(-272, 397)
-collision_layer = 7
-collision_mask = 7
 
 [node name="House" parent="." unique_id=574190451 instance=ExtResource("2_bo14h")]
 position = Vector2(-83, 208)

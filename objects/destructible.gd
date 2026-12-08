@@ -5,6 +5,7 @@ var original_destroycount = 0
 @export var variety = 0
 @export var spawn_chance = 0
 @export var hardness: float
+@export var score_value: int = 0
 var type = 0
 func _ready() -> void:
 	if spawn_chance > 1:
@@ -34,6 +35,16 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 		print("BAM!")
+		
+		# Score stuff
+		global.score += score_value * (1 + global.combo * 0.2)
+		print("Multiplier: " + str(1 + global.combo * 0.2))
+		print("Object Score: " + str(score_value * (1 + global.combo * 0.2)))
+		global.combo += 1
+		global.combotimer = 180
+		print("Total Score: " + str(global.score))
+		print("Combo: " + str(global.combo))
+		
 		if original_destroycount > 3:
 			global.freezeframes = 2
 		$Destroy.pitch_scale = randf_range(0.8,1.2)

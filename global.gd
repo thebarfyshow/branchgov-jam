@@ -1,5 +1,10 @@
 extends Node
 # cool effect
+
+var score: int = 0
+var combo: int = 0
+var combotimer: int = 0
+
 var freezeframes: int = 0
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -19,3 +24,9 @@ func _process(_delta: float) -> void:
 	else:
 		get_tree().paused = false
 		$/root/Level/Player/Rope.pause = false
+	
+	if combotimer > 0:
+		combotimer -= 1
+	if combotimer == 0 and combo > 0:
+		combo = 0
+		print("Timer expired! Combo ended.")

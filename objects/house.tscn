@@ -10,6 +10,7 @@
 script = ExtResource("1_egi40")
 variety = 4
 hardness = 750.0
+score_value = 1000
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
