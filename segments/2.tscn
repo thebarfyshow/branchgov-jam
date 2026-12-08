@@ -10,16 +10,12 @@
 position = Vector2(1544, 397)
 rotation = 3.1415927
 scale = Vector2(0.789, -0.789)
-collision_layer = 7
-collision_mask = 7
 
 [node name="House" parent="." unique_id=574190451 instance=ExtResource("2_tokyd")]
 position = Vector2(1304, 208)
 
 [node name="Cliff2" parent="." unique_id=885561680 instance=ExtResource("1_ouajy")]
 position = Vector2(-272, 397)
-collision_layer = 7
-collision_mask = 7
 
 [node name="House2" parent="." unique_id=296841705 instance=ExtResource("2_tokyd")]
 position = Vector2(-83, 208)

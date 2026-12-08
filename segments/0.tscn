@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_h3fmu"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_bo14h"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_bo14h"]
+[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="4_xmaax"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -24,3 +25,6 @@ border_width = 5.0
 [node name="Lamppost" parent="." unique_id=159957990 instance=ExtResource("3_bo14h")]
 position = Vector2(240, 232)
 spawn_chance = 3
+
+[node name="Sign" parent="." unique_id=1478068234 instance=ExtResource("4_xmaax")]
+position = Vector2(360, 336)

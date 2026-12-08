@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bd1y2np1abqph"]
+
+[ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="1_5s5hy"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="2_4mcio"]
+[ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_5s5hy"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+visible = false
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+
+[node name="Island" parent="." unique_id=493001493 instance=ExtResource("1_5s5hy")]
+position = Vector2(216, 431.99997)
+scale = Vector2(0.99079317, 0.99079317)
+
+[node name="House" parent="." unique_id=574190451 instance=ExtResource("2_5s5hy")]
+position = Vector2(616, 208)
+
+[node name="Lamppost" parent="." unique_id=903648772 instance=ExtResource("2_4mcio")]
+position = Vector2(288, 248)
+spawn_chance = 4
+
+[node name="Lamppost2" parent="." unique_id=1342473815 instance=ExtResource("2_4mcio")]
+position = Vector2(952, 256)
+spawn_chance = 4

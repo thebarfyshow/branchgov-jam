@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://txocb6ua4y1x"]
+
+[ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="2_uelh3"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_15p4s"]
+[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="4_x4twt"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+
+[node name="Island" parent="." unique_id=493001493 instance=ExtResource("2_uelh3")]
+position = Vector2(-176, 455.99997)
+
+[node name="Island2" parent="." unique_id=1860411894 instance=ExtResource("2_uelh3")]
+position = Vector2(1471.9999, 328)
+scale = Vector2(-0.789, 0.789)
+
+[node name="Lamppost" parent="." unique_id=574190451 instance=ExtResource("3_15p4s")]
+position = Vector2(16, 248)
+spawn_chance = 3
+
+[node name="Lamppost2" parent="." unique_id=1981002224 instance=ExtResource("3_15p4s")]
+position = Vector2(272, 264)
+spawn_chance = 3
+
+[node name="Lamppost3" parent="." unique_id=1103310268 instance=ExtResource("3_15p4s")]
+position = Vector2(968, 136)
+spawn_chance = 3
+
+[node name="Lamppost4" parent="." unique_id=1729234711 instance=ExtResource("3_15p4s")]
+position = Vector2(1320, 128)
+spawn_chance = 3
+
+[node name="Sign" parent="." unique_id=413551274 instance=ExtResource("4_x4twt")]
+position = Vector2(-88, 384)
+spawn_chance = 4
+
+[node name="Sign2" parent="." unique_id=253556258 instance=ExtResource("4_x4twt")]
+position = Vector2(432, 400)
+spawn_chance = 4
+
+[node name="Sign3" parent="." unique_id=1407167294 instance=ExtResource("4_x4twt")]
+position = Vector2(1160, 248)
+spawn_chance = 4

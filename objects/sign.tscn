@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cs2afm8wkymhi"]
+
+[ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_swrs8"]
+[ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_ndhlg"]
+[ext_resource type="Texture2D" uid="uid://7xk2ocpvt3wd" path="res://images/props/sign.png" id="3_swrs8"]
+[ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="4_ipf43"]
+
+[node name="Sign" type="Node2D" unique_id=574190451 groups=["destructible"]]
+script = ExtResource("1_swrs8")
+
+[node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="Chunks" unique_id=885659359]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_ndhlg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2" unique_id=514360891]
+position = Vector2(0, -1.5258789e-05)
+scale = Vector2(0.5, 0.4999999)
+texture = ExtResource("3_swrs8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
+polygon = PackedVector2Array(7, 52, -17, 53, -16, 1, -56, 3, -58, -48, 48, -62, 50, -3, 4, 0)
+
+[node name="Main" type="Sprite2D" parent="." unique_id=965775291]
+scale = Vector2(0.5, 0.49999997)
+texture = ExtResource("3_swrs8")
+
+[node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
+stream = ExtResource("4_ipf43")
+volume_db = 4.0

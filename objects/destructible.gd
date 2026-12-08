@@ -7,7 +7,6 @@ var original_destroycount = 0
 var type = 0
 func _ready() -> void:
 	if spawn_chance > 1:
-		print(spawn_chance)
 		if randi_range(1,spawn_chance) != 1:
 			queue_free()
 		

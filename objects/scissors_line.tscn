@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cexgjdwrwigo2"]
+
+[ext_resource type="Script" uid="uid://c117dhg563h50" path="res://objects/scissors_line.gd" id="1_8beyo"]
+[ext_resource type="PackedScene" uid="uid://beiuwr7balxr0" path="res://objects/scissors.tscn" id="1_dap4h"]
+
+[sub_resource type="Gradient" id="Gradient_2orkt"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5472973)
+colors = PackedColorArray(0, 0, 0, 0.24313726, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_aicyk"]
+gradient = SubResource("Gradient_2orkt")
+width = 20
+height = 5
+
+[node name="ScissorsLine" type="Node2D" unique_id=94466556]
+script = ExtResource("1_8beyo")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=666156459]
+texture_repeat = 2
+position = Vector2(6, 0)
+points = PackedVector2Array(-344, 0, 1624, 0)
+width = 6.0
+texture = SubResource("GradientTexture2D_aicyk")
+texture_mode = 1
+
+[node name="Scissors" type="Node2D" parent="." unique_id=20814524]
+
+[node name="Scissors" parent="Scissors" unique_id=1477564376 instance=ExtResource("1_dap4h")]
+position = Vector2(-576, 0)
+
+[node name="Scissors2" parent="Scissors" unique_id=181146301 instance=ExtResource("1_dap4h")]
+position = Vector2(281, 0)
+
+[node name="Scissors3" parent="Scissors" unique_id=549929029 instance=ExtResource("1_dap4h")]
+position = Vector2(1163, 0)

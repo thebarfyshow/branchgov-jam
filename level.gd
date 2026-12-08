@@ -11,13 +11,19 @@ var mouse_prev: Vector2
 var otherframe = false
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	for i in 16:
+	for i in 20:
 		if i > 0:
-			var segment_id = randi_range(0,2)
+			var segment_id = randi_range(0,5)
 			var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
-			b.position.y = i*-640
+			b.position.y = i*-700
 			$Level.add_child(b)
-
+	var scissors_height = -100
+	for i in 30:
+		var b = load("res://objects/scissors_line.tscn").instantiate()
+		b.direction = [-1,1].pick_random()
+		scissors_height -= randi_range(400,900)
+		b.position.y = scissors_height
+		$ScissorsLines.add_child(b)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	if otherframe:
@@ -94,7 +100,7 @@ func camera_stuff():
 			camvelocity = 0.0
 	if cam_shake > 0.0:
 		cam_shake = lerp(cam_shake,0.0,0.1)
-		$Camera2D.offset.x = randf_range(-cam_shake/2,cam_shake/2)
+		$Camera2D.offset.x = randf_range(-cam_shake/4,cam_shake/4)
 		$Camera2D.offset.y = randf_range(-cam_shake,cam_shake)
 	else:
 		cam_shake = 0.0
