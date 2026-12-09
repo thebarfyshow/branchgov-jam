@@ -4,6 +4,7 @@ extends Node
 var score: int = 0
 var combo: int = 0
 var combotimer: int = 0
+var combomult: float = 0
 
 var i_frames: int = 0
 var freezeframes: int = 0
@@ -25,6 +26,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		get_tree().paused = false
 		$/root/Level/Player/Rope.pause = false
+	
+	combomult = 1 + combo * 0.2
+	print(combomult)
 	
 	if combotimer > 0:
 		combotimer -= 1
