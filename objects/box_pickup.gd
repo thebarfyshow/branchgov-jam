@@ -18,6 +18,8 @@ func _physics_process(delta: float) -> void:
 		if hover_timer >= 10:
 			$/root/Level.attachbox()
 			queue_free()
+			
+			global.i_frames = 20
 	else:
 		$AnimatedSprite2D.modulate = lerp($AnimatedSprite2D.modulate,Color(1, 1, 1),0.1)
 		$HUD.visible = false
