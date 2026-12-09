@@ -12,6 +12,7 @@ size = Vector2(58, 38)
 radius = 48.0
 
 [node name="BoxPickup" type="RigidBody2D" unique_id=200652274]
+z_index = 1
 collision_mask = 129
 mass = 2.0
 script = ExtResource("1_gpras")
