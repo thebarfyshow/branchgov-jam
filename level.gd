@@ -30,7 +30,7 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	if otherframe:
 		otherframe = false
-		$Camera2D/Noise.region_rect.position += Vector2(500,500)
+		$Camera2D/SighMedias/Noise.region_rect.position += Vector2(500,500)
 	else:
 		otherframe = true
 	$Player/Bounds.position.y = $Player/Cursor.position.y
@@ -76,7 +76,7 @@ func detachbox():
 	$Player/Box.visible = false
 	$Player/Cursor/Arrow.visible = true
 	if global.combo > 0:
-		$/root/Level/WompWomp.play()
+		whencombobreaks()
 func attachbox():
 	boxdetached = false
 	$Pop.pitch_scale = randf_range(0.6,0.8)
@@ -127,6 +127,21 @@ func camera_stuff():
 		cam_shake = 0.0
 		$Camera2D.offset = Vector2(0.0,0.0)
 
+func spawncrowd() -> void:
+	if global.combo < 5:
+		return
+	var c: Sprite2D = load("res://objects/crowdperson.tscn").instantiate()
+	c.position.x = randf_range(-1300, 1300)
+	c.position.y = randf_range(600, 750)
+	$Crowd/Tint.add_child(c)
+	if $Crowd/Tint.get_child_count() > 8:
+		$CrowdSFX.play()
+
+func whencombobreaks() -> void: # sorry man
+	$WompWomp.play()
+	for i: Sprite2D in $Crowd/Tint.get_children():
+		i.queue_free()
+	$CrowdSFX.stop()
 func _on_box_area_body_entered(body: Node2D) -> void:
 	if box_prev_vel.length_squared() > 50:
 		if box_sound_cooldown == 0:

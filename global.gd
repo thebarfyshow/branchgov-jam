@@ -12,14 +12,6 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 func _physics_process(_delta: float) -> void:
-	# convenient
-	if Input.is_action_just_pressed(&"debug"):
-		#if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		#	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		#elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
-		#	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		combo += 1
-		combotimer = 200
 	if freezeframes:
 		get_tree().paused = true
 		# replace with get_node_or_null check eventually
@@ -35,8 +27,14 @@ func _physics_process(_delta: float) -> void:
 		combotimer -= 1
 	if combotimer == 0 and combo > 0:
 		combo = 0
-		$/root/Level/WompWomp.play()
+		$/root/Level.whencombobreaks()
 		print("Timer expired! Combo ended.")
+	# convenient
+	if Input.is_action_just_pressed(&"debug"):
+		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 	if i_frames > 0:
 		i_frames -= 1

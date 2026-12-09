@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dbrpip57iyeh2"]
+
+[ext_resource type="Texture2D" uid="uid://lfhtmwc12ipi" path="res://images/crowd/basketballing.png" id="1_kvte2"]
+[ext_resource type="Script" uid="uid://baly478mgtsml" path="res://objects/crowdperson.gd" id="2_xtssc"]
+
+[node name="Crowdperson" type="Sprite2D" unique_id=1959337239]
+texture = ExtResource("1_kvte2")
+script = ExtResource("2_xtssc")

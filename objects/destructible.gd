@@ -39,6 +39,7 @@ func _physics_process(_delta: float) -> void:
 		print("Multiplier: " + str(global.combomult))
 		print("Object Score: " + str(int(score_value * global.combomult)))
 		global.combo += 1
+		$/root/Level.spawncrowd()
 		global.combotimer = 180
 
 		if original_destroycount > 3:
