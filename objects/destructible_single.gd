@@ -14,6 +14,8 @@ func _physics_process(_delta: float) -> void:
 func destroy(velocity):
 	if !destroyed:
 		global.score += score_value * global.combomult
+		print("Multiplier: " + str(global.combomult))
+		print("Object Score: " + str(score_value * global.combomult))
 		if global.combotimer > 0:
 			global.combotimer += combo_timer_refill
 		if global.combotimer > 180:

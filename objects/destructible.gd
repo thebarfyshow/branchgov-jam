@@ -34,16 +34,12 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
-		print("BAM!")
 		
-		# Score stuff
 		global.score += score_value * global.combomult
 		print("Multiplier: " + str(global.combomult))
 		print("Object Score: " + str(score_value * global.combomult))
 		global.combo += 1
 		global.combotimer = 180
-		print("Total Score: " + str(global.score))
-		print("Combo: " + str(global.combo))
 		
 		if original_destroycount > 3:
 			global.freezeframes = 2
