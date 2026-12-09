@@ -7,11 +7,13 @@ var prev_score := 0
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	score_ui.text = str(global.score)
-	combo_ui.text = "x" + str(global.combomult)
-	if global.combomult >= 3:
-		combo_ui.text = "x" + str(global.combomult) + "!"
-	if global.combomult >= 5:
-		combo_ui.text = "x" + str(global.combomult) + "!!!"
+	combo_ui.text = ""
+	if global.combo >= 1:
+		combo_ui.text = "Combo x" + str(global.combo)
+	if global.combo >= 10:
+		combo_ui.text = "Combo x" + str(global.combo) + "!"
+	if global.combo >= 20:
+		combo_ui.text = "Combo x" + str(global.combo) + "!!!"
 	if global.score != prev_score:
 		$UI.position.y = -10
 	prev_score = global.score

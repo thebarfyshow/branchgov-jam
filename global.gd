@@ -28,7 +28,6 @@ func _physics_process(delta: float) -> void:
 		$/root/Level/Player/Rope.pause = false
 	
 	combomult = 1 + combo * 0.2
-	print(combomult)
 	
 	if combotimer > 0:
 		combotimer -= 1
