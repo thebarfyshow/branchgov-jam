@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_fedht"]
 [ext_resource type="Texture2D" uid="uid://dg427lm1tp2v3" path="res://images/ui/combobar.png" id="12_8b0r0"]
 [ext_resource type="Texture2D" uid="uid://kchf43aeh5hh" path="res://images/ui/combobar2.png" id="13_h6smj"]
+[ext_resource type="Texture2D" uid="uid://s2phkfm6ns7f" path="res://images/ui/speedlines.png" id="14_4c15r"]
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="14_h6smj"]
 [ext_resource type="AudioStream" uid="uid://md3pgyqvdbol" path="res://songs/1.ogg" id="16_5pxul"]
 
@@ -290,6 +291,10 @@ rotation = 1.5707964
 scale = Vector2(1.0465745, 1.7222725)
 texture = ExtResource("10_aicyk")
 centered = false
+
+[node name="Speedlines" type="Sprite2D" parent="UI" unique_id=1781581244]
+position = Vector2(640, 360)
+texture = ExtResource("14_4c15r")
 
 [node name="UI" type="Node2D" parent="UI" unique_id=854080748]
 

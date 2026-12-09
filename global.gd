@@ -14,10 +14,12 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	# convenient
 	if Input.is_action_just_pressed(&"debug"):
-		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		#if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+		#	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		#elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
+		#	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		combo += 1
+		combotimer = 200
 	if freezeframes:
 		get_tree().paused = true
 		# replace with get_node_or_null check eventually
