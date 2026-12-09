@@ -98,11 +98,11 @@ func camera_stuff():
 	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 		if camvelocity > 0:
 			camvelocity = 0.0
-		camvelocity -= 16
+		camvelocity -= 8
 	elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
 		if camvelocity < 0:
 			camvelocity = 0.0
-		camvelocity += 16
+		camvelocity += 8
 
 	# For keyboard users, holding the key keeps moving the camera
 	if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
