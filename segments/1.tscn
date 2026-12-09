@@ -13,7 +13,6 @@ scale = Vector2(0.789, -0.789)
 
 [node name="House" parent="." unique_id=574190451 instance=ExtResource("2_w4itg")]
 position = Vector2(1304, 208)
-score_value = 0
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
 offset_left = -344.0
