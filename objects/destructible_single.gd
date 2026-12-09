@@ -13,7 +13,7 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 func destroy(velocity):
 	if !destroyed:
-		global.score += score_value * global.combomult
+		global.score += int(score_value * global.combomult)
 		print("Multiplier: " + str(global.combomult))
 		print("Object Score: " + str(score_value * global.combomult))
 		if global.combotimer > 0:

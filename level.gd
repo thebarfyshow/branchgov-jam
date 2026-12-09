@@ -57,7 +57,7 @@ func _physics_process(_delta: float) -> void:
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
 	$UI/UI/Combobar.value = global.combotimer
-	
+
 	if boxdetached:
 		$Player/Cursor/Arrow.look_at(box_pos)
 func _input(event):
@@ -75,6 +75,8 @@ func detachbox():
 	$Player/Box.enable = false
 	$Player/Box.visible = false
 	$Player/Cursor/Arrow.visible = true
+	if global.combo > 0:
+		$/root/Level/WompWomp.play()
 func attachbox():
 	boxdetached = false
 	$Pop.pitch_scale = randf_range(0.6,0.8)

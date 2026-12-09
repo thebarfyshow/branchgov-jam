@@ -34,13 +34,13 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
-		
-		global.score += score_value * global.combomult
+
+		global.score += int(score_value * global.combomult)
 		print("Multiplier: " + str(global.combomult))
-		print("Object Score: " + str(score_value * global.combomult))
+		print("Object Score: " + str(int(score_value * global.combomult)))
 		global.combo += 1
 		global.combotimer = 180
-		
+
 		if original_destroycount > 3:
 			global.freezeframes = 2
 		$Destroy.pitch_scale = randf_range(0.8,1.2)
