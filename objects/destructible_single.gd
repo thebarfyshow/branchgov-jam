@@ -1,4 +1,7 @@
 extends RigidBody2D
+
+@export var combo_timer_refill: int = 0
+
 var destroyed = false
 func _ready() -> void:
 	freeze = true
@@ -9,7 +12,11 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 func destroy(velocity):
 	if !destroyed:
-		global.score += 20
+		global.score += 20 * (1 + global.combo * 0.2)
+		if global.combotimer > 0:
+			global.combotimer += combo_timer_refill
+		if global.combotimer > 180:
+			global.combotimer = 180
 		$"../../Main".visible = false
 		$"../..".destroycount -= 1
 		destroyed = true
