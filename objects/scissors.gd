@@ -11,7 +11,7 @@ func update():
 		scale.x = -1
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group(&"ropevaguebox") && !$/root/Level.boxdetached:
+	if area.is_in_group(&"ropevaguebox") && !$/root/Level.boxdetached && global.i_frames == 0:
 		$/root/Level.detachbox()
 		$Snip.pitch_scale = randf_range(0.8,1.2)
 		$Snip.play()

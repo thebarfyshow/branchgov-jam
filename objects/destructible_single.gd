@@ -12,7 +12,7 @@ func _physics_process(_delta: float) -> void:
 			queue_free()
 func destroy(velocity):
 	if !destroyed:
-		global.score += 20 * (1 + global.combo * 0.2)
+		global.score += 20 * global.combomult
 		if global.combotimer > 0:
 			global.combotimer += combo_timer_refill
 		if global.combotimer > 180:

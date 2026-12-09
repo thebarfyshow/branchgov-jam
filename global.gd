@@ -4,7 +4,9 @@ extends Node
 var score: int = 0
 var combo: int = 0
 var combotimer: int = 0
+var combomult: float = 0
 
+var i_frames: int = 0
 var freezeframes: int = 0
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -25,8 +27,14 @@ func _physics_process(delta: float) -> void:
 		get_tree().paused = false
 		$/root/Level/Player/Rope.pause = false
 	
+	combomult = 1 + combo * 0.2
+	print(combomult)
+	
 	if combotimer > 0:
 		combotimer -= 1
 	if combotimer == 0 and combo > 0:
 		combo = 0
 		print("Timer expired! Combo ended.")
+	
+	if i_frames > 0:
+		i_frames -= 1

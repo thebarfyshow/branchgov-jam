@@ -37,9 +37,9 @@ func _physics_process(_delta: float) -> void:
 		print("BAM!")
 		
 		# Score stuff
-		global.score += score_value * (1 + global.combo * 0.2)
-		print("Multiplier: " + str(1 + global.combo * 0.2))
-		print("Object Score: " + str(score_value * (1 + global.combo * 0.2)))
+		global.score += score_value * global.combomult
+		print("Multiplier: " + str(global.combomult))
+		print("Object Score: " + str(score_value * global.combomult))
 		global.combo += 1
 		global.combotimer = 180
 		print("Total Score: " + str(global.score))
