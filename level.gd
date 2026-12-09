@@ -74,8 +74,8 @@ func detachbox():
 	boxdetached = true
 	var pi: RigidBody2D = load("res://objects/box_pickup.tscn").instantiate()
 	pi.position = $Player/Box/Sprite2D.global_position
-	pi.rotation = $Player/Box/Sprite2D.rotation
 	pi.linear_velocity = box_prev_vel * 50
+	pi.angular_velocity = box_prev_vel.x
 	add_child.call_deferred(pi)
 	$Player/Box.enable = false
 	$Player/Box.visible = false
