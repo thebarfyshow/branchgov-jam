@@ -3,10 +3,11 @@ extends CanvasLayer
 @onready var score_ui: RichTextLabel = $UI/Score
 @onready var combo_ui: RichTextLabel = $UI/Combobar/Combo
 var prev_score := 0
-
+var score_text := 0.0
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	score_ui.text = str(global.score)
+	score_text = lerp(score_text,float(global.score),0.2)
+	score_ui.text = str(ceili(score_text))
 	combo_ui.text = ""
 	if global.combo >= 1:
 		combo_ui.text = "Combo x" + str(global.combo)
