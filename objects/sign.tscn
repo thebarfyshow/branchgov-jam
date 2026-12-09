@@ -15,6 +15,7 @@ hardness = 50.0
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_ndhlg")
+combo_timer_refill = 60
 
 [node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2" unique_id=514360891]
 position = Vector2(0, -1.5258789e-05)
