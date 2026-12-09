@@ -21,4 +21,4 @@ func _physics_process(_delta: float) -> void:
 	var s: float = randf_range(1, 2)
 	$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
 	$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
-	$UI.position.y = lerp($UI.position.y,0.0,0.1) # ??? what is this line for
+	$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation

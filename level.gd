@@ -11,6 +11,7 @@ var mouse_prev: Vector2
 var otherframe = false
 var boxdetached: bool
 var box_pos: Vector2
+var position_before_softlock: Vector2
 func _ready():
 	# mouse capturing moved to global autoload
 	for i in 20:
@@ -28,6 +29,10 @@ func _ready():
 		$ScissorsLines.add_child(b)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	if $Player/Cursor/SoftlockPrevention.is_colliding():
+		$Player/Cursor.position = position_before_softlock
+	else:
+		position_before_softlock = $Player/Cursor.position
 	if otherframe:
 		otherframe = false
 		$Camera2D/SighMedias/Noise.region_rect.position += Vector2(500,500)
@@ -93,11 +98,11 @@ func camera_stuff():
 	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 		if camvelocity > 0:
 			camvelocity = 0.0
-		camvelocity -= 8
+		camvelocity -= 16
 	elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
 		if camvelocity < 0:
 			camvelocity = 0.0
-		camvelocity += 8
+		camvelocity += 16
 
 	# For keyboard users, holding the key keeps moving the camera
 	if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
@@ -128,14 +133,15 @@ func camera_stuff():
 		$Camera2D.offset = Vector2(0.0,0.0)
 
 func spawncrowd() -> void:
-	if global.combo < 5:
-		return
-	var c: Sprite2D = load("res://objects/crowdperson.tscn").instantiate()
-	c.position.x = randf_range(-1300, 1300)
-	c.position.y = randf_range(600, 750)
-	$Crowd/Tint.add_child(c)
-	if $Crowd/Tint.get_child_count() > 8:
-		$CrowdSFX.play()
+	if global.secretmode:
+		if global.combo < 5:
+			return
+		var c: Sprite2D = load("res://objects/crowdperson.tscn").instantiate()
+		c.position.x = randf_range(-1300, 1300)
+		c.position.y = randf_range(600, 750)
+		$Crowd/Tint.add_child(c)
+		if $Crowd/Tint.get_child_count() > 8:
+			$CrowdSFX.play()
 
 func whencombobreaks() -> void: # sorry man
 	$WompWomp.play()

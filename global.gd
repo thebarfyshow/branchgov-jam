@@ -8,6 +8,8 @@ var combomult: float = 0
 
 var i_frames: int = 0
 var freezeframes: int = 0
+
+var secretmode = false
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS

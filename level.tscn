@@ -199,6 +199,11 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_v5j5c")
 offset = Vector2(70, 0)
 
+[node name="SoftlockPrevention" type="RayCast2D" parent="Player/Cursor" unique_id=219438121]
+target_position = Vector2(0, 3)
+collision_mask = 7
+hit_from_inside = true
+
 [node name="RopeVaguebox" type="Marker2D" parent="Player" unique_id=1465948330]
 position = Vector2(-98, 193)
 rotation = 1.5707964
@@ -292,6 +297,7 @@ bus = &"SFX"
 
 [node name="WompWomp" type="AudioStreamPlayer" parent="." unique_id=188791264]
 stream = ExtResource("11_fedht")
+volume_db = -3.0
 bus = &"SFX"
 
 [node name="CrowdSFX" type="AudioStreamPlayer" parent="." unique_id=1881992455]
