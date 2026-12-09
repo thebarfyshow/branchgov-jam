@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://85621iljutld"]
 
 [ext_resource type="Texture2D" uid="uid://cf3k8d4rjsc5v" path="res://images/ground/cliff1.png" id="1_n1a38"]
+[ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="2_egana"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_44hle"]
+blend_mode = 1
 
 [node name="Cliff" type="StaticBody2D" unique_id=1860411894]
 scale = Vector2(0.78880036, 0.78880036)
@@ -14,3 +18,29 @@ texture = ExtResource("1_n1a38")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=677916938]
 polygon = PackedVector2Array(-104, -16, -24, -16, 96, -32, 208, -56, 288, -56, 376, -40, 448, -16, 528, 0, 622, 4, 747, -11, 821, -14, 884, 5, 820, 20, 771, 52, 696, 95, 653, 118, 551, 128, 450, 134, 369, 150, 307, 183, 229, 220, 89, 240, 29, 267, -51, 278, -112, 276)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2113047462]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_44hle")
+position = Vector2(234.53339, 220.58813)
+rotation = 4.4349136
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("2_egana")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1514488193]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_44hle")
+position = Vector2(867.1396, 2.5354939)
+rotation = 6.052631
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("2_egana")
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1153947624]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_44hle")
+position = Vector2(342.29196, -49.44216)
+rotation = 8.086828
+scale = Vector2(0.28687358, 0.59262455)
+texture = ExtResource("2_egana")
+flip_h = true

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://dcbmxvctyu5md"]
 
 [ext_resource type="Texture2D" uid="uid://cfrcuxxcx4n4k" path="res://images/ground/island.png" id="1_ipd1q"]
+[ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="2_20v4v"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5atso"]
+blend_mode = 1
 
 [node name="Island" type="StaticBody2D" unique_id=1860411894]
 scale = Vector2(0.78880036, 0.78880036)
@@ -14,3 +18,37 @@ texture = ExtResource("1_ipd1q")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=677916938]
 polygon = PackedVector2Array(-101.41983, 60.8519, -15.212975, 10.141983, 81.135864, -17.74847, 134.38127, -26.622705, 240.8721, -51.97766, 308.06274, -51.97766, 406.94708, -31.693697, 546.39935, -40.567932, 631.33844, -39.300186, 725.1518, -21.551714, 808.8231, 7.6064873, 877.28156, 24.08721, 853.19434, 49.44217, 787.2714, 88.742355, 715.0098, 98.88434, 687.1193, 122.97154, 647.81915, 140.72002, 614.8577, 188.89444, 575.55756, 205.37515, 557.8091, 228.19461, 517.24115, 267.4948, 479.2087, 237.06885, 409.48257, 206.6429, 346.09518, 195.23317, 233.26561, 158.46849, 155.93298, 131.84578, 81.135864, 111.56181, -2.5354958, 96.34884, -68.45839, 67.190636)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1794328344]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_5atso")
+position = Vector2(-73.52936, 58.31641)
+rotation = -0.12915365
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("2_20v4v")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=983947252]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_5atso")
+position = Vector2(846.8556, 34.229183)
+rotation = 0.1737214
+scale = Vector2(0.30482626, 0.34730348)
+texture = ExtResource("2_20v4v")
+flip_h = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1353531328]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_5atso")
+position = Vector2(264.95932, 169.87822)
+rotation = -1.3135607
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("2_20v4v")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=836268625]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_5atso")
+position = Vector2(649.0869, -36.76468)
+rotation = -1.3135607
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("2_20v4v")
