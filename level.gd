@@ -35,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 		position_before_softlock = $Player/Cursor.position
 	if otherframe:
 		otherframe = false
-		$Camera2D/SighMedias/Noise.region_rect.position += Vector2(500,500)
+		$Camera2D/Locked/Noise.region_rect.position += Vector2(500,500)
 	else:
 		otherframe = true
 	$Player/Bounds.position.y = $Player/Cursor.position.y
@@ -65,6 +65,9 @@ func _physics_process(_delta: float) -> void:
 
 	if boxdetached:
 		$Player/Cursor/Arrow.look_at(box_pos)
+	
+	$Camera2D/Locked/Clouds.region_rect.position.y = $Camera2D.position.y/6
+	$Camera2D/Locked/CloudsFar.region_rect.position.y = ($Camera2D.position.y/10)-700
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100

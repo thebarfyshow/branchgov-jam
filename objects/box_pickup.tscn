@@ -8,8 +8,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17qos"]
 size = Vector2(58, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gpras"]
-size = Vector2(74, 58)
+[sub_resource type="CircleShape2D" id="CircleShape2D_42xju"]
+radius = 48.0
 
 [node name="BoxPickup" type="RigidBody2D" unique_id=200652274]
 collision_mask = 129
@@ -28,7 +28,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1542427402]
-shape = SubResource("RectangleShape2D_gpras")
+shape = SubResource("CircleShape2D_42xju")
 debug_color = Color(0.6487692, 0.52089006, 5.7756904e-07, 0.41960785)
 
 [node name="HUD" type="Node2D" parent="." unique_id=465476860]

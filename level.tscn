@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="2_6uqi0"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="3_6uqi0"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_ppyta"]
+[ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_42xju"]
 [ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="4_v5j5c"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="4_ykrsh"]
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="5_km5ld"]
@@ -34,6 +35,9 @@ gradient = SubResource("Gradient_8b0r0")
 height = 256
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v7sqt"]
+blend_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
@@ -138,16 +142,41 @@ texture = ExtResource("14_h6smj")
 position = Vector2(640, 360)
 zoom = Vector2(0.65, 0.65)
 
-[node name="SighMedias" type="CanvasLayer" parent="Camera2D" unique_id=1822161905]
+[node name="Locked" type="CanvasLayer" parent="Camera2D" unique_id=1822161905]
 layer = -2
 
-[node name="Sprite2D" type="Sprite2D" parent="Camera2D/SighMedias" unique_id=100636749]
+[node name="BG" type="Sprite2D" parent="Camera2D/Locked" unique_id=100636749]
 z_index = -99
 position = Vector2(645.4999, 347.49997)
 scale = Vector2(34.386734, 4.6358232)
 texture = SubResource("GradientTexture2D_8b0r0")
 
-[node name="Noise" type="Sprite2D" parent="Camera2D/SighMedias" unique_id=563326176]
+[node name="CloudsFar" type="Sprite2D" parent="Camera2D/Locked" unique_id=127165042]
+modulate = Color(1, 1, 1, 0.22352941)
+z_index = -98
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_v7sqt")
+position = Vector2(639, 347)
+scale = Vector2(1.0612941, 1.0612941)
+texture = ExtResource("4_42xju")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="Clouds" type="Sprite2D" parent="Camera2D/Locked" unique_id=636209702]
+modulate = Color(1, 1, 1, 0.38431373)
+z_index = -98
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_v7sqt")
+position = Vector2(639, 347)
+scale = Vector2(1.0612941, 1.0612941)
+texture = ExtResource("4_42xju")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="Noise" type="Sprite2D" parent="Camera2D/Locked" unique_id=563326176]
 modulate = Color(1, 1, 1, 0.16470589)
 z_index = 99
 texture_repeat = 2
@@ -159,7 +188,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1280, 720)
 metadata/_edit_lock_ = true
 
-[node name="Vignette" type="Sprite2D" parent="Camera2D/SighMedias" unique_id=1533719952]
+[node name="Vignette" type="Sprite2D" parent="Camera2D/Locked" unique_id=1533719952]
 modulate = Color(1, 1, 1, 0.16470589)
 z_index = 99
 texture_repeat = 2

@@ -11,7 +11,7 @@
 position = Vector2(-272, 397)
 
 [node name="House" parent="." unique_id=574190451 instance=ExtResource("2_bo14h")]
-position = Vector2(-83, 208)
+position = Vector2(-40, 208)
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
 offset_left = -344.0
@@ -21,7 +21,7 @@ border_color = Color(1, 1, 1, 1)
 border_width = 5.0
 
 [node name="Lamppost" parent="." unique_id=159957990 instance=ExtResource("3_bo14h")]
-position = Vector2(240, 232)
+position = Vector2(256, 232)
 spawn_chance = 3
 
 [node name="Sign" parent="." unique_id=1478068234 instance=ExtResource("4_xmaax")]
