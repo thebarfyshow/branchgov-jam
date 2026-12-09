@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://kchf43aeh5hh" path="res://images/ui/combobar2.png" id="13_h6smj"]
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="14_h6smj"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v5j5c"]
+blend_mode = 1
+
 [sub_resource type="Gradient" id="Gradient_8b0r0"]
 interpolation_mode = 2
 interpolation_color_space = 2
@@ -90,6 +93,31 @@ texture = ExtResource("10_8cye3")
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="Ground" unique_id=1665280127]
 modulate = Color(1, 1, 1, 0.20392157)
 polygon = PackedVector2Array(32.763596, 560.62164, 185.05367, 579.43036, 270.60306, 571.54285, 496.30786, 567.9024, 577.0034, 567.9024, 642.5306, 560.62164, 832.4381, 552.1274, 888.8644, 553.9476, 942.8635, 556.9812, 1024.7726, 558.8014, 1055.1093, 560.0149, 1147.9395, 553.3408, 1271.1063, 552.1274, 1271.1063, 816.05634, -3.033661, 816.6631, -3.033661, 555.161)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Ground" unique_id=1772046849]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_v5j5c")
+position = Vector2(400.66272, 563.78546)
+rotation = 4.78568
+scale = Vector2(0.22963767, 0.24380434)
+texture = ExtResource("14_h6smj")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Ground" unique_id=2082142929]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_v5j5c")
+position = Vector2(815.01825, 545.3299)
+rotation = 4.614176
+scale = Vector2(0.23562069, 0.2790057)
+texture = ExtResource("14_h6smj")
+flip_h = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Ground" unique_id=440991488]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_v5j5c")
+position = Vector2(1023.982, 552.474)
+rotation = 4.679477
+scale = Vector2(0.22963767, 0.24380434)
+texture = ExtResource("14_h6smj")
 
 [node name="Level" type="Node" parent="." unique_id=2068811611]
 
