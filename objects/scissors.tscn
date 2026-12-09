@@ -78,6 +78,7 @@ shape = SubResource("RectangleShape2D_2orkt")
 
 [node name="Snip" type="AudioStreamPlayer2D" parent="." unique_id=1973835798]
 stream = ExtResource("3_c3xm4")
+volume_db = 4.0
 bus = &"SFX"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

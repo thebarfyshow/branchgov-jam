@@ -77,7 +77,7 @@ func detachbox():
 	$Player/Cursor/Arrow.visible = true
 func attachbox():
 	boxdetached = false
-	$Pop.pitch_scale = randf_range(0.8,1.2)
+	$Pop.pitch_scale = randf_range(0.6,0.8)
 	$Pop.play()
 	$Player/Box.enable = true
 	$Player/Box.visible = true
