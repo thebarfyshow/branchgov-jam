@@ -24,6 +24,8 @@
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v5j5c"]
 blend_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v7sqt"]
+
 [sub_resource type="Gradient" id="Gradient_8b0r0"]
 interpolation_mode = 2
 interpolation_color_space = 2
@@ -35,9 +37,6 @@ gradient = SubResource("Gradient_8b0r0")
 height = 256
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0, 0)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v7sqt"]
-blend_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
@@ -147,16 +146,16 @@ layer = -2
 
 [node name="BG" type="Sprite2D" parent="Camera2D/Locked" unique_id=100636749]
 z_index = -99
+material = SubResource("CanvasItemMaterial_v7sqt")
 position = Vector2(645.4999, 347.49997)
 scale = Vector2(34.386734, 4.6358232)
 texture = SubResource("GradientTexture2D_8b0r0")
 
 [node name="CloudsFar" type="Sprite2D" parent="Camera2D/Locked" unique_id=127165042]
-modulate = Color(1, 1, 1, 0.22352941)
+modulate = Color(1, 1, 1, 0.6666667)
 z_index = -98
 texture_filter = 2
 texture_repeat = 2
-material = SubResource("CanvasItemMaterial_v7sqt")
 position = Vector2(639, 347)
 scale = Vector2(1.0612941, 1.0612941)
 texture = ExtResource("4_42xju")
@@ -165,11 +164,10 @@ region_enabled = true
 region_rect = Rect2(0, 0, 1920, 1080)
 
 [node name="Clouds" type="Sprite2D" parent="Camera2D/Locked" unique_id=636209702]
-modulate = Color(1, 1, 1, 0.38431373)
+modulate = Color(1, 1, 1, 0.6666667)
 z_index = -98
 texture_filter = 2
 texture_repeat = 2
-material = SubResource("CanvasItemMaterial_v7sqt")
 position = Vector2(639, 347)
 scale = Vector2(1.0612941, 1.0612941)
 texture = ExtResource("4_42xju")
