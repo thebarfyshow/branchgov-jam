@@ -2,10 +2,9 @@ extends Node2D
 var direction: int = 1
 func _ready() -> void:
 	update()
-
+	$AnimatedSprite2D.frame = randi_range(0,7)
 func _physics_process(_delta: float) -> void:
 	position.x = wrapf(position.x + direction * 8, -600, 1800)
-
 func update():
 	if direction == -1:
 		scale.x = -1
