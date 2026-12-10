@@ -24,11 +24,12 @@ func destroy(velocity,score_position):
 		if global.combotimer > 180:
 			global.combotimer = 180
 		
-		var show_hit_score = hit_score_anim_scene.instantiate()
-		show_hit_score.global_position = score_position
-		show_hit_score.z_index = 5
-		show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
-		get_tree().current_scene.add_child(show_hit_score)
+		if score_position != null:
+			var show_hit_score = hit_score_anim_scene.instantiate()
+			show_hit_score.global_position = score_position
+			show_hit_score.z_index = 5
+			show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
+			get_tree().current_scene.add_child(show_hit_score)
 		
 		$"../..".start_destruction()
 		$"../..".destroycount -= 1
