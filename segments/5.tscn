@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="2_4mcio"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_5s5hy"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="2_pl3an"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_pl3an"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -19,21 +20,27 @@ border_width = 5.0
 position = Vector2(216, 431.99997)
 scale = Vector2(0.99079317, 0.99079317)
 
-[node name="Tree" parent="." unique_id=574190451 instance=ExtResource("2_pl3an")]
-position = Vector2(864, 280)
-spawn_chance = 3
-
-[node name="Tree2" parent="." unique_id=1776675783 instance=ExtResource("2_pl3an")]
-position = Vector2(384, 280)
-spawn_chance = 3
-
 [node name="House" parent="." unique_id=160517932 instance=ExtResource("2_5s5hy")]
 position = Vector2(616, 208)
 
-[node name="Lamppost" parent="." unique_id=903648772 instance=ExtResource("2_4mcio")]
-position = Vector2(288, 248)
-spawn_chance = 4
+[node name="PickRandom" parent="." unique_id=1817364862 instance=ExtResource("3_pl3an")]
+position = Vector2(312, 416)
 
-[node name="Lamppost2" parent="." unique_id=1342473815 instance=ExtResource("2_4mcio")]
-position = Vector2(952, 256)
-spawn_chance = 4
+[node name="Tree" parent="PickRandom" unique_id=574190451 instance=ExtResource("2_pl3an")]
+position = Vector2(-8, -112)
+spawn_chance = 2
+
+[node name="Lamppost" parent="PickRandom" unique_id=2043940422 instance=ExtResource("2_4mcio")]
+position = Vector2(-8, -160)
+spawn_chance = 2
+
+[node name="PickRandom2" parent="." unique_id=263019757 instance=ExtResource("3_pl3an")]
+position = Vector2(928, 408)
+
+[node name="Tree" parent="PickRandom2" unique_id=762523273 instance=ExtResource("2_pl3an")]
+position = Vector2(-8, -112)
+spawn_chance = 2
+
+[node name="Lamppost" parent="PickRandom2" unique_id=1390426072 instance=ExtResource("2_4mcio")]
+position = Vector2(-8, -160)
+spawn_chance = 2

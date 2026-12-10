@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://i1s2wk5hi1p7"]
+
+[ext_resource type="Script" uid="uid://cl1wn0q4xbw6y" path="res://objects/pick_random.gd" id="1_iabjq"]
+
+[node name="PickRandom" type="Node2D" unique_id=1817364862]
+script = ExtResource("1_iabjq")
