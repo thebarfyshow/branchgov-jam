@@ -143,7 +143,7 @@ func spawncrowd() -> void:
 		c.position.x = randf_range(-1300, 1300)
 		c.position.y = randf_range(600, 750)
 		$Crowd/Tint.add_child(c)
-		if $Crowd/Tint.get_child_count() > 8:
+		if $Crowd/Tint.get_child_count() > 8 && !$CrowdSFX.playing:
 			$CrowdSFX.play()
 
 func whencombobreaks() -> void: # sorry man
