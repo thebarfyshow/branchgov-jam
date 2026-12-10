@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Branchgov Jam"
+config/name="📦'd"
 run/main_scene="uid://06e5xgx33fc4"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
