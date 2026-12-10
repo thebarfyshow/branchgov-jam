@@ -2,10 +2,14 @@ extends Node2D
 var damage = 50000
 var destroycount = 0
 var original_destroycount = 0
+
+const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
+
 @export var variety = 0
 @export var spawn_chance = 0
 @export var hardness: float
 @export var score_value: int = 0
+
 var type = 0
 func _ready() -> void:
 	$Chunks.modulate.a = 0.0
@@ -42,7 +46,13 @@ func _physics_process(_delta: float) -> void:
 		global.combo += 1
 		$/root/Level.spawncrowd()
 		global.combotimer = 180
-
+		
+		var show_hit_score = hit_score_anim_scene.instantiate()
+		show_hit_score.global_position = global_position
+		show_hit_score.z_index = 5
+		show_hit_score.get_node("HitScore").text = str(int(score_value * global.combomult))
+		get_tree().current_scene.add_child(show_hit_score)
+	
 		if original_destroycount > 3:
 			global.freezeframes = 2
 		$Destroy.pitch_scale = randf_range(0.8,1.2)

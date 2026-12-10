@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var score_ui: RichTextLabel = $UI/Score
 @onready var combo_ui: RichTextLabel = $UI/Combobar/Combo
+
 var prev_score := 0
 var score_text := 0.0
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bfc863ut51bvi"]
+
+[ext_resource type="FontFile" uid="uid://d1q0eti017onu" path="res://fonts/regular.ttf" id="1_2hqdd"]
+[ext_resource type="Script" uid="uid://owu1hu2cs16k" path="res://objects/hit_score_anim.gd" id="1_64qcb"]
+
+[node name="Hitscoreanim" type="Node2D" unique_id=1199858485]
+script = ExtResource("1_64qcb")
+
+[node name="HitScore" type="RichTextLabel" parent="." unique_id=497783202]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.95912
+offset_top = -37.319252
+offset_right = 192.17632
+offset_bottom = 56.46209
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("1_2hqdd")
+theme_override_font_sizes/normal_font_size = 57
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
