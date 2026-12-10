@@ -65,7 +65,7 @@ func _physics_process(_delta: float) -> void:
 
 	if boxdetached:
 		$Player/Cursor/Arrow.look_at(box_pos)
-	
+
 	$Camera2D/Locked/Clouds.region_rect.position.y = $Camera2D.position.y/6
 	$Camera2D/Locked/CloudsFar.region_rect.position.y = ($Camera2D.position.y/10)-700
 func _input(event):
