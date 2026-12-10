@@ -16,15 +16,15 @@ func _physics_process(_delta: float) -> void:
 func destroy(velocity,score_position):
 	if !destroyed:
 		
-		global.score += int(snappedi((score_value * global.combomult), 10))
-		print("Multiplier: " + str(global.combomult))
-		print("Object Score: " + str(score_value * global.combomult))
-		if global.combotimer > 0:
-			global.combotimer += combo_timer_refill
-		if global.combotimer > 180:
-			global.combotimer = 180
-		
 		if score_position != null:
+			global.score += int(snappedi((score_value * global.combomult), 10))
+			print("Multiplier: " + str(global.combomult))
+			print("Object Score: " + str(score_value * global.combomult))
+			if global.combotimer > 0:
+				global.combotimer += combo_timer_refill
+			if global.combotimer > 180:
+				global.combotimer = 180
+		
 			var show_hit_score = hit_score_anim_scene.instantiate()
 			show_hit_score.global_position = score_position
 			show_hit_score.z_index = 5
