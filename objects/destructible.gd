@@ -51,6 +51,7 @@ func _physics_process(_delta: float) -> void:
 		show_hit_score.global_position = global_position
 		show_hit_score.z_index = 5
 		show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
+		show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
 		get_tree().current_scene.add_child(show_hit_score)
 	
 		if original_destroycount > 3:
