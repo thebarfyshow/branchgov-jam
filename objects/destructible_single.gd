@@ -13,7 +13,7 @@ func _physics_process(_delta: float) -> void:
 		modulate.a -= 0.005
 		if modulate.a < 0.0:
 			queue_free()
-func destroy(velocity):
+func destroy(velocity,score_position):
 	if !destroyed:
 		
 		global.score += int(score_value * global.combomult)
@@ -25,7 +25,7 @@ func destroy(velocity):
 			global.combotimer = 180
 		
 		var show_hit_score = hit_score_anim_scene.instantiate()
-		show_hit_score.global_position = global_position
+		show_hit_score.global_position = score_position
 		show_hit_score.z_index = 5
 		show_hit_score.get_node("HitScore").text = str(int(score_value * global.combomult))
 		get_tree().current_scene.add_child(show_hit_score)

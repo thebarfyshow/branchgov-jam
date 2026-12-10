@@ -168,4 +168,4 @@ func _on_box_area_body_entered(body: Node2D) -> void:
 				cam_shake = 40.0
 			if body.get_parent().is_in_group("destructible"):
 				if box_prev_vel.length_squared() > body.get_parent().get_parent().hardness:
-					body.destroy(box_prev_vel)
+					body.destroy(box_prev_vel,$Player/Box.position)

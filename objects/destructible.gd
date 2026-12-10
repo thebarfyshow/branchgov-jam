@@ -60,7 +60,7 @@ func _physics_process(_delta: float) -> void:
 		get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3
 		for i in $Chunks.get_children():
 			if !i.destroyed:
-				i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)))
+				i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)),Vector2(0,0))
 
 func start_destruction():
 	$Chunks.modulate.a = 1.0
