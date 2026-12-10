@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_ouajy"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_tokyd"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_ksw2d"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_nb76f"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_tokyd"]
 
@@ -28,18 +29,24 @@ offset_bottom = 640.0
 border_color = Color(1, 1, 1, 1)
 border_width = 5.0
 
-[node name="Lamppost" parent="." unique_id=159957990 instance=ExtResource("3_nb76f")]
-position = Vector2(944, 232)
-spawn_chance = 3
+[node name="PickRandom" parent="." unique_id=1817364862 instance=ExtResource("3_ksw2d")]
+position = Vector2(248, 392)
 
-[node name="Lamppost2" parent="." unique_id=1081486922 instance=ExtResource("3_nb76f")]
-position = Vector2(240, 232)
-spawn_chance = 3
+[node name="Tree" parent="PickRandom" unique_id=2079674563 instance=ExtResource("4_tokyd")]
+position = Vector2(-8, -112)
+spawn_chance = 2
 
-[node name="Tree" parent="." unique_id=970866377 instance=ExtResource("4_tokyd")]
-position = Vector2(1032, 280)
-spawn_chance = 3
+[node name="Lamppost" parent="PickRandom" unique_id=160880267 instance=ExtResource("3_nb76f")]
+position = Vector2(-8, -160)
+spawn_chance = 2
 
-[node name="Tree2" parent="." unique_id=1065394235 instance=ExtResource("4_tokyd")]
-position = Vector2(352, 272)
-spawn_chance = 3
+[node name="PickRandom2" parent="." unique_id=732216407 instance=ExtResource("3_ksw2d")]
+position = Vector2(1000, 384)
+
+[node name="Tree" parent="PickRandom2" unique_id=997560725 instance=ExtResource("4_tokyd")]
+position = Vector2(-8, -112)
+spawn_chance = 2
+
+[node name="Lamppost" parent="PickRandom2" unique_id=937586872 instance=ExtResource("3_nb76f")]
+position = Vector2(-8, -160)
+spawn_chance = 2
