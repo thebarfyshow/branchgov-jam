@@ -40,7 +40,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 
-		global.score += int(score_value * global.combomult)
+		global.score += int(snappedi((score_value * global.combomult), 10))
 		print("Multiplier: " + str(global.combomult))
 		print("Object Score: " + str(int(score_value * global.combomult)))
 		global.combo += 1
@@ -50,7 +50,7 @@ func _physics_process(_delta: float) -> void:
 		var show_hit_score = hit_score_anim_scene.instantiate()
 		show_hit_score.global_position = global_position
 		show_hit_score.z_index = 5
-		show_hit_score.get_node("HitScore").text = str(int(score_value * global.combomult))
+		show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
 		get_tree().current_scene.add_child(show_hit_score)
 	
 		if original_destroycount > 3:
