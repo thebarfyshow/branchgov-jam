@@ -422,14 +422,6 @@ scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
 flip_h = true
 
-[node name="Sprite2D3" type="Sprite2D" parent="UI/UI/Tape" unique_id=1078287901]
-modulate = Color(1, 1, 1, 0.3882353)
-material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(126.99999, 66.00001)
-rotation = -0.023748562
-scale = Vector2(0.3133468, 0.3133468)
-texture = ExtResource("14_h6smj")
-
 [node name="TimerUI" type="Node2D" parent="UI" unique_id=254366901]
 position = Vector2(225.00002, 17)
 scale = Vector2(0.81572866, 0.81572866)
