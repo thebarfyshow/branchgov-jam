@@ -14,6 +14,9 @@ func _physics_process(_delta: float) -> void:
 		if modulate.a < 0.0:
 			queue_free()
 func destroy(velocity,score_position):
+	if is_in_group("trashcan"):
+		if $"../..".destroycount == $"../..".original_destroycount:
+			return
 	if !destroyed:
 
 		if score_position != null:

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="4_hkfft"]
 [ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="4_xmaax"]
 [ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="7_rj634"]
+[ext_resource type="PackedScene" uid="uid://dy3gmgjj4s1p1" path="res://objects/trashcan.tscn" id="8_e35xx"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -24,7 +25,8 @@ border_color = Color(1, 1, 1, 1)
 border_width = 5.0
 
 [node name="Sign" parent="." unique_id=1478068234 instance=ExtResource("4_xmaax")]
-position = Vector2(360, 336)
+position = Vector2(392, 336)
+rotation = 0.19169758
 
 [node name="PickRandom" parent="." unique_id=1817364862 instance=ExtResource("4_hkfft")]
 position = Vector2(264, 392)
@@ -40,4 +42,8 @@ spawn_chance = 2
 [node name="Bench" parent="PickRandom" unique_id=1210871344 instance=ExtResource("7_rj634")]
 position = Vector2(24, -32)
 rotation = -0.04725627
+spawn_chance = 2
+
+[node name="Trash Can" parent="PickRandom" unique_id=1845641094 instance=ExtResource("8_e35xx")]
+position = Vector2(0, -56)
 spawn_chance = 2

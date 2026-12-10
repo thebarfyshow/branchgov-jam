@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="3_j8iqk"]
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_rbi63"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_4tg1e"]
+[ext_resource type="PackedScene" uid="uid://dy3gmgjj4s1p1" path="res://objects/trashcan.tscn" id="6_4tg1e"]
 [ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="6_rbi63"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
@@ -39,6 +40,11 @@ spawn_chance = 2
 position = Vector2(-8, -160)
 spawn_chance = 2
 
+[node name="Trash Can" parent="PickRandom" unique_id=1933852360 instance=ExtResource("6_4tg1e")]
+position = Vector2(-1, -53)
+rotation = 0.06386279
+spawn_chance = 2
+
 [node name="PickRandom2" parent="." unique_id=643902991 instance=ExtResource("3_rbi63")]
 position = Vector2(309, 301)
 
@@ -70,6 +76,11 @@ spawn_chance = 2
 
 [node name="Lamppost" parent="PickRandom4" unique_id=26783728 instance=ExtResource("2_xo4nn")]
 position = Vector2(-8, -160)
+spawn_chance = 2
+
+[node name="Trash Can" parent="PickRandom4" unique_id=1189564557 instance=ExtResource("6_4tg1e")]
+position = Vector2(3, -59)
+rotation = 0.21642342
 spawn_chance = 2
 
 [node name="PickRandom5" parent="." unique_id=985547685 instance=ExtResource("3_rbi63")]

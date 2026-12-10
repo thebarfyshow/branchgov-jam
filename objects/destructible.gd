@@ -12,6 +12,7 @@ const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
 
 var type = 0
 func _ready() -> void:
+	$Main.visible = true
 	$Chunks.modulate.a = 0.0
 	if spawn_chance > 1:
 		if randi_range(1,spawn_chance) != 1:
