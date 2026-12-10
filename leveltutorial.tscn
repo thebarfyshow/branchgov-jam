@@ -1,0 +1,469 @@
+[gd_scene format=3 uid="uid://bnh81eeebv7lc"]
+
+[ext_resource type="Script" uid="uid://1t2vmtyi4jco" path="res://level.gd" id="1_3dlfd"]
+[ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="3_0y37u"]
+[ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_5f5qc"]
+[ext_resource type="Texture2D" uid="uid://bdg0cgry2htfd" path="res://images/bg/cardboard.png" id="4_8tt5d"]
+[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="5_uxgov"]
+[ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="6_owtlp"]
+[ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="7_6nugi"]
+[ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="8_b04an"]
+[ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="9_21dlo"]
+[ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="10_wgg6a"]
+[ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="11_tq8qa"]
+[ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="12_7n5kp"]
+[ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="13_ukhy2"]
+[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="14_vmpba"]
+[ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="15_watxi"]
+[ext_resource type="Texture2D" uid="uid://s2phkfm6ns7f" path="res://images/ui/speedlines.png" id="16_fc8i4"]
+[ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="17_qogmq"]
+[ext_resource type="Texture2D" uid="uid://dg427lm1tp2v3" path="res://images/ui/combobar.png" id="18_u6413"]
+[ext_resource type="Texture2D" uid="uid://kchf43aeh5hh" path="res://images/ui/combobar2.png" id="19_vwhjg"]
+[ext_resource type="Texture2D" uid="uid://djwhnc585iu1e" path="res://images/ui/clockicon.png" id="20_dbar2"]
+[ext_resource type="AudioStream" uid="uid://17waef5naxo8" path="res://songs/0.ogg" id="21_3dlfd"]
+[ext_resource type="Texture2D" uid="uid://beeq1ja0eqdcu" path="res://images/ui/logo.png" id="23_0y37u"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8tt5d"]
+distance = 134.54645
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v7sqt"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
+
+[sub_resource type="Gradient" id="Gradient_h6smj"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8b0r0"]
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8b0r0"]
+width = 1280
+height = 720
+noise = SubResource("FastNoiseLite_8b0r0")
+color_ramp = SubResource("Gradient_h6smj")
+
+[sub_resource type="Gradient" id="Gradient_60n45"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.4, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4vsnu"]
+gradient = SubResource("Gradient_60n45")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b0r0"]
+size = Vector2(72, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cye3"]
+size = Vector2(54, 72)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5j5c"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
+blend_mode = 1
+
+[node name="Level" type="Node2D" unique_id=1586076606]
+texture_filter = 2
+script = ExtResource("1_3dlfd")
+tutorial = true
+
+[node name="Crowd" type="CanvasLayer" parent="." unique_id=262746095]
+layer = -1
+offset = Vector2(640, 360)
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 640, 360)
+
+[node name="Tint" type="CanvasGroup" parent="Crowd" unique_id=2003907152]
+self_modulate = Color(1, 1, 1, 0.21960784)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=192347464]
+position = Vector2(-425, -393)
+scale = Vector2(1.6797171, 1.6797171)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=881074003]
+position = Vector2(623.9146, 800.13477)
+shape = SubResource("WorldBoundaryShape2D_8tt5d")
+debug_color = Color(0.9654204, 5.7756904e-07, 0.48972726, 0.41960785)
+
+[node name="Level" type="Node" parent="." unique_id=2068811611]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
+position = Vector2(640, 360)
+zoom = Vector2(0.65, 0.65)
+
+[node name="Locked" type="CanvasLayer" parent="Camera2D" unique_id=1822161905]
+layer = -2
+
+[node name="BG" type="Sprite2D" parent="Camera2D/Locked" unique_id=100636749]
+z_index = -99
+texture_repeat = 3
+material = SubResource("CanvasItemMaterial_v7sqt")
+position = Vector2(640, 360)
+texture = ExtResource("4_8tt5d")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="CloudsFar" type="Sprite2D" parent="Camera2D/Locked" unique_id=127165042]
+modulate = Color(1, 1, 1, 0.6666667)
+z_index = -98
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(639, 347)
+scale = Vector2(1.0612941, 1.0612941)
+texture = ExtResource("4_5f5qc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="Clouds" type="Sprite2D" parent="Camera2D/Locked" unique_id=636209702]
+modulate = Color(1, 1, 1, 0.6666667)
+z_index = -98
+texture_filter = 2
+texture_repeat = 2
+position = Vector2(639, 347)
+scale = Vector2(1.0612941, 1.0612941)
+texture = ExtResource("4_5f5qc")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
+
+[node name="Noise" type="Sprite2D" parent="Camera2D/Locked" unique_id=563326176]
+modulate = Color(1, 1, 1, 0.078431375)
+z_index = 4096
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_h6smj")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(1.6587943, 1.6587943)
+texture = SubResource("NoiseTexture2D_8b0r0")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+metadata/_edit_lock_ = true
+
+[node name="Vignette" type="Sprite2D" parent="Camera2D/Locked" unique_id=1533719952]
+modulate = Color(1, 1, 1, 0.16470589)
+z_index = 99
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_h6smj")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(4.42662, 2.524484)
+texture = SubResource("GradientTexture2D_4vsnu")
+region_rect = Rect2(0, 0, 1280, 720)
+metadata/_edit_lock_ = true
+
+[node name="Player" type="Node" parent="." unique_id=649357998]
+
+[node name="Cursor" type="CharacterBody2D" parent="Player" unique_id=2007962389]
+position = Vector2(-98, 121)
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/Cursor" unique_id=1391977566]
+position = Vector2(0, 6.6161156e-06)
+scale = Vector2(0.375, 0.37499985)
+texture = ExtResource("5_uxgov")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Cursor" unique_id=1468074876]
+shape = SubResource("RectangleShape2D_2orkt")
+
+[node name="UpCheck" type="RayCast2D" parent="Player/Cursor" unique_id=1290192270]
+target_position = Vector2(0, -32)
+collision_mask = 2
+
+[node name="DownCheck" type="RayCast2D" parent="Player/Cursor" unique_id=232025121]
+target_position = Vector2(0, 32)
+collision_mask = 2
+
+[node name="Arrow" type="Sprite2D" parent="Player/Cursor" unique_id=788294144]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_owtlp")
+offset = Vector2(70, 0)
+
+[node name="SoftlockPrevention" type="RayCast2D" parent="Player/Cursor" unique_id=219438121]
+target_position = Vector2(0, 3)
+collision_mask = 7
+hit_from_inside = true
+
+[node name="RopeVaguebox" type="Marker2D" parent="Player" unique_id=1465948330]
+position = Vector2(-98, 193)
+rotation = 1.5707964
+script = ExtResource("7_6nugi")
+apply_angle = true
+rope_path = NodePath("../Rope")
+rope_position = 0.5
+metadata/_custom_type_script = "uid://brklaoabvl73l"
+
+[node name="RopeArea" type="Area2D" parent="Player/RopeVaguebox" unique_id=1090814839 groups=["ropevaguebox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/RopeVaguebox/RopeArea" unique_id=2120158806]
+shape = SubResource("RectangleShape2D_8b0r0")
+debug_color = Color(0.9949911, 0, 0.22060123, 0.41960785)
+
+[node name="Box" type="Marker2D" parent="Player" unique_id=503934723]
+z_index = 1
+position = Vector2(-98, 271)
+rotation = 1.5707964
+script = ExtResource("7_6nugi")
+apply_angle = true
+rope_path = NodePath("../Rope")
+precise = true
+metadata/_custom_type_script = "uid://brklaoabvl73l"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Player/Box" unique_id=344023900]
+rotation = -1.5707964
+scale = Vector2(0.204, 0.204)
+sprite_frames = ExtResource("8_b04an")
+autoplay = "default"
+frame = 2
+frame_progress = 0.67105216
+
+[node name="Hit" type="AudioStreamPlayer" parent="Player/Box" unique_id=1993619204]
+process_mode = 3
+stream = ExtResource("9_21dlo")
+bus = &"SFX"
+
+[node name="BoxArea" type="Area2D" parent="Player/Box" unique_id=2134990668]
+scale = Vector2(1.2602684, 1.2602684)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Box/BoxArea" unique_id=1259759689]
+shape = SubResource("RectangleShape2D_8cye3")
+
+[node name="Rope" type="Node2D" parent="Player" unique_id=1096176459]
+position = Vector2(-98, 121)
+script = ExtResource("10_wgg6a")
+num_segments = 25
+rope_length = 150.0
+gravity = 50.0
+damping = 2.0
+num_constraint_iterations = 150
+enable_collisions = true
+collision_radius = 20.0
+collision_damping = 2.0
+resolve_collisions_while_constraining = true
+report_contact_points = true
+metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
+
+[node name="ClipPrevention" type="RayCast2D" parent="Player" unique_id=1916721983]
+z_index = 99
+target_position = Vector2(0, 160)
+
+[node name="Bounds" type="Node2D" parent="Player" unique_id=1952011524]
+position = Vector2(0, 256)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Player/Bounds" unique_id=885309811]
+position = Vector2(-345, -216)
+collision_layer = 130
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D" unique_id=488953866]
+position = Vector2(-1, 192)
+shape = SubResource("WorldBoundaryShape2D_5pxul")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Player/Bounds" unique_id=1458041659]
+position = Vector2(1705, -216)
+collision_layer = 130
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D2" unique_id=1993032832]
+position = Vector2(-79, 192)
+shape = SubResource("WorldBoundaryShape2D_v5j5c")
+
+[node name="ScissorsLines" type="Node" parent="." unique_id=663692090]
+
+[node name="Pop" type="AudioStreamPlayer" parent="." unique_id=625486477]
+stream = ExtResource("11_tq8qa")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="WompWomp" type="AudioStreamPlayer" parent="." unique_id=188791264]
+stream = ExtResource("12_7n5kp")
+volume_db = -3.0
+bus = &"SFX"
+
+[node name="CrowdSFX" type="AudioStreamPlayer" parent="." unique_id=1881992455]
+stream = ExtResource("13_ukhy2")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1616992060]
+script = ExtResource("14_vmpba")
+
+[node name="Fade" type="Sprite2D" parent="UI" unique_id=11081665]
+modulate = Color(0, 0, 0, 0.41568628)
+position = Vector2(855.82043, -3.6973572)
+rotation = 1.5707964
+scale = Vector2(1.0465745, 1.7222725)
+texture = ExtResource("15_watxi")
+centered = false
+
+[node name="Fade2" type="Sprite2D" parent="UI" unique_id=21978925]
+modulate = Color(0, 0, 0, 0.41568628)
+position = Vector2(1285, -3.6973572)
+rotation = 1.5707964
+scale = Vector2(1.0465745, 1.7222725)
+texture = ExtResource("15_watxi")
+centered = false
+flip_v = true
+
+[node name="Speedlines" type="Sprite2D" parent="UI" unique_id=1781581244]
+position = Vector2(640, 360)
+texture = ExtResource("16_fc8i4")
+
+[node name="UI" type="Node2D" parent="UI" unique_id=854080748]
+
+[node name="Score" type="RichTextLabel" parent="UI/UI" unique_id=1018805778]
+offset_left = 24.0
+offset_top = 44.000004
+offset_right = 1284.0
+offset_bottom = 157.0
+rotation = -0.062818624
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("17_qogmq")
+theme_override_font_sizes/normal_font_size = 57
+text = "0"
+
+[node name="Combobar" type="TextureProgressBar" parent="UI/UI" unique_id=943028963]
+offset_left = 25.0
+offset_top = 116.0
+offset_right = 557.0
+offset_bottom = 204.0
+rotation = -0.062357873
+scale = Vector2(0.525225, 0.525225)
+max_value = 180.0
+value = 19.0
+texture_under = ExtResource("18_u6413")
+texture_progress = ExtResource("19_vwhjg")
+
+[node name="Combo" type="RichTextLabel" parent="UI/UI/Combobar" unique_id=1810487770]
+layout_mode = 0
+offset_left = 9.382579
+offset_top = 2.493495
+offset_right = 283.02063
+offset_bottom = 54.180706
+scale = Vector2(1.8786325, 1.8786325)
+theme_override_colors/default_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("17_qogmq")
+theme_override_font_sizes/normal_font_size = 30
+text = "Combo"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tape" type="Node2D" parent="UI/UI" unique_id=925880585]
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/UI/Tape" unique_id=1217991448]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(287, 121.00001)
+rotation = -0.12915365
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("3_0y37u")
+
+[node name="Sprite2D2" type="Sprite2D" parent="UI/UI/Tape" unique_id=1840361928]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(34, 140)
+rotation = -0.12915365
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("3_0y37u")
+flip_h = true
+
+[node name="TimerUI" type="Node2D" parent="UI" unique_id=254366901]
+position = Vector2(225.00002, 17)
+scale = Vector2(0.81572866, 0.81572866)
+
+[node name="TimeBar" type="TextureProgressBar" parent="UI/TimerUI" unique_id=863239494]
+offset_left = 987.99994
+offset_top = 17.0
+offset_right = 1520.0
+offset_bottom = 105.0
+rotation = 0.0759206
+scale = Vector2(0.525225, 0.525225)
+max_value = 180.0
+value = 19.0
+texture_under = ExtResource("18_u6413")
+texture_progress = ExtResource("19_vwhjg")
+
+[node name="Time" type="RichTextLabel" parent="UI/TimerUI/TimeBar" unique_id=607796201]
+layout_mode = 0
+offset_left = 42.232464
+offset_top = -0.56129074
+offset_right = 315.8705
+offset_bottom = 51.12592
+scale = Vector2(1.6162286, 1.6162286)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("17_qogmq")
+theme_override_font_sizes/normal_font_size = 40
+text = "Time Left"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tape" type="Node2D" parent="UI/TimerUI" unique_id=689951684]
+position = Vector2(967, -36)
+rotation = 0.13827847
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=418948097]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(294.65952, 56.928055)
+rotation = -0.07544466
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("3_0y37u")
+
+[node name="Sprite2D2" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=54563287]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(41.481068, 65.91148)
+rotation = -0.07240777
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("3_0y37u")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=191786626]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(-20.76825, 71.4177)
+rotation = 0.3627028
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("3_0y37u")
+flip_h = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI" unique_id=1072277799]
+position = Vector2(941.4895, 35.55104)
+scale = Vector2(0.6318228, 0.6318228)
+texture = ExtResource("20_dbar2")
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
+stream = ExtResource("21_3dlfd")
+volume_db = -5.0
+pitch_scale = 0.75
+autoplay = true
+bus = &"Music"
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=1404687012]
+position = Vector2(640, 0)
+texture = ExtResource("23_0y37u")
+
+[connection signal="area_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_area_entered"]
+[connection signal="body_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_body_entered"]

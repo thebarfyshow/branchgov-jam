@@ -12,21 +12,27 @@ var otherframe = false
 var boxdetached: bool
 var box_pos: Vector2
 var position_before_softlock: Vector2
+@export var tutorial: bool = false
 func _ready():
 	# mouse capturing moved to global autoload
-	for i in 20:
-		if i > 0:
-			var segment_id = randi_range(0,7)
-			var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
-			b.position.y = i*-700
-			$Level.add_child(b)
-	var scissors_height = -100
-	for i in 30:
-		var b = load("res://objects/scissors_line.tscn").instantiate()
-		b.direction = [-1,1].pick_random()
-		scissors_height -= randi_range(400,900)
-		b.position.y = scissors_height
-		$ScissorsLines.add_child(b)
+	if !tutorial:
+		# reminder that we have to replace this...
+		for i in 20:
+			if i > 0:
+				var segment_id = randi_range(0,7)
+				var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
+				b.position.y = i*-700
+				$Level.add_child(b)
+		var scissors_height = -100
+		for i in 30:
+			var b = load("res://objects/scissors_line.tscn").instantiate()
+			b.direction = [-1,1].pick_random()
+			scissors_height -= randi_range(400,900)
+			b.position.y = scissors_height
+			$ScissorsLines.add_child(b)
+	else:
+		$Camera2D/Locked/Clouds.visible = false
+		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
@@ -85,6 +91,8 @@ func detachbox():
 	$Player/Cursor/Arrow.visible = true
 	if global.combo > 0:
 		whencombobreaks()
+	if global.secretmode:
+		DisplayServer.send_toast_notification("📦", "Your package got cut off...", preload("res://images/box/box0001.png"), Callable())
 func attachbox():
 	boxdetached = false
 	$Pop.pitch_scale = randf_range(0.6,0.8)
@@ -134,6 +142,8 @@ func camera_stuff():
 	else:
 		cam_shake = 0.0
 		$Camera2D.offset = Vector2(0.0,0.0)
+	if tutorial:
+		$Camera2D/Locked/BG.region_rect.position.y = $Camera2D.position.y / 5
 
 func spawncrowd() -> void:
 	if global.secretmode:
