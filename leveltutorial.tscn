@@ -3,13 +3,8 @@
 [ext_resource type="Script" uid="uid://1t2vmtyi4jco" path="res://level.gd" id="1_3dlfd"]
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="3_0y37u"]
 [ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_5f5qc"]
+[ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="4_07vys"]
 [ext_resource type="Texture2D" uid="uid://bdg0cgry2htfd" path="res://images/bg/cardboard.png" id="4_8tt5d"]
-[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="5_uxgov"]
-[ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="6_owtlp"]
-[ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="7_6nugi"]
-[ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="8_b04an"]
-[ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="9_21dlo"]
-[ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="10_wgg6a"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="11_tq8qa"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="12_7n5kp"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="13_ukhy2"]
@@ -53,21 +48,6 @@ width = 512
 height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
-size = Vector2(48, 48)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b0r0"]
-size = Vector2(72, 6)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cye3"]
-size = Vector2(54, 72)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
-normal = Vector2(1, 0)
-
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5j5c"]
-normal = Vector2(-1, 0)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
 blend_mode = 1
@@ -161,123 +141,7 @@ texture = SubResource("GradientTexture2D_4vsnu")
 region_rect = Rect2(0, 0, 1280, 720)
 metadata/_edit_lock_ = true
 
-[node name="Player" type="Node" parent="." unique_id=649357998]
-
-[node name="Cursor" type="CharacterBody2D" parent="Player" unique_id=2007962389]
-position = Vector2(-98, 121)
-collision_layer = 2
-collision_mask = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Player/Cursor" unique_id=1391977566]
-position = Vector2(0, 6.6161156e-06)
-scale = Vector2(0.375, 0.37499985)
-texture = ExtResource("5_uxgov")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Cursor" unique_id=1468074876]
-shape = SubResource("RectangleShape2D_2orkt")
-
-[node name="UpCheck" type="RayCast2D" parent="Player/Cursor" unique_id=1290192270]
-target_position = Vector2(0, -32)
-collision_mask = 2
-
-[node name="DownCheck" type="RayCast2D" parent="Player/Cursor" unique_id=232025121]
-target_position = Vector2(0, 32)
-collision_mask = 2
-
-[node name="Arrow" type="Sprite2D" parent="Player/Cursor" unique_id=788294144]
-visible = false
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_owtlp")
-offset = Vector2(70, 0)
-
-[node name="SoftlockPrevention" type="RayCast2D" parent="Player/Cursor" unique_id=219438121]
-target_position = Vector2(0, 3)
-collision_mask = 7
-hit_from_inside = true
-
-[node name="RopeVaguebox" type="Marker2D" parent="Player" unique_id=1465948330]
-position = Vector2(-98, 193)
-rotation = 1.5707964
-script = ExtResource("7_6nugi")
-apply_angle = true
-rope_path = NodePath("../Rope")
-rope_position = 0.5
-metadata/_custom_type_script = "uid://brklaoabvl73l"
-
-[node name="RopeArea" type="Area2D" parent="Player/RopeVaguebox" unique_id=1090814839 groups=["ropevaguebox"]]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/RopeVaguebox/RopeArea" unique_id=2120158806]
-shape = SubResource("RectangleShape2D_8b0r0")
-debug_color = Color(0.9949911, 0, 0.22060123, 0.41960785)
-
-[node name="Box" type="Marker2D" parent="Player" unique_id=503934723]
-z_index = 1
-position = Vector2(-98, 271)
-rotation = 1.5707964
-script = ExtResource("7_6nugi")
-apply_angle = true
-rope_path = NodePath("../Rope")
-precise = true
-metadata/_custom_type_script = "uid://brklaoabvl73l"
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="Player/Box" unique_id=344023900]
-rotation = -1.5707964
-scale = Vector2(0.204, 0.204)
-sprite_frames = ExtResource("8_b04an")
-autoplay = "default"
-frame = 2
-frame_progress = 0.67105216
-
-[node name="Hit" type="AudioStreamPlayer" parent="Player/Box" unique_id=1993619204]
-process_mode = 3
-stream = ExtResource("9_21dlo")
-bus = &"SFX"
-
-[node name="BoxArea" type="Area2D" parent="Player/Box" unique_id=2134990668]
-scale = Vector2(1.2602684, 1.2602684)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Box/BoxArea" unique_id=1259759689]
-shape = SubResource("RectangleShape2D_8cye3")
-
-[node name="Rope" type="Node2D" parent="Player" unique_id=1096176459]
-position = Vector2(-98, 121)
-script = ExtResource("10_wgg6a")
-num_segments = 25
-rope_length = 150.0
-gravity = 50.0
-damping = 2.0
-num_constraint_iterations = 150
-enable_collisions = true
-collision_radius = 20.0
-collision_damping = 2.0
-resolve_collisions_while_constraining = true
-report_contact_points = true
-metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
-
-[node name="ClipPrevention" type="RayCast2D" parent="Player" unique_id=1916721983]
-z_index = 99
-target_position = Vector2(0, 160)
-
-[node name="Bounds" type="Node2D" parent="Player" unique_id=1952011524]
-position = Vector2(0, 256)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Player/Bounds" unique_id=885309811]
-position = Vector2(-345, -216)
-collision_layer = 130
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D" unique_id=488953866]
-position = Vector2(-1, 192)
-shape = SubResource("WorldBoundaryShape2D_5pxul")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="Player/Bounds" unique_id=1458041659]
-position = Vector2(1705, -216)
-collision_layer = 130
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Bounds/StaticBody2D2" unique_id=1993032832]
-position = Vector2(-79, 192)
-shape = SubResource("WorldBoundaryShape2D_v5j5c")
+[node name="Player" parent="." unique_id=1635092600 instance=ExtResource("4_07vys")]
 
 [node name="ScissorsLines" type="Node" parent="." unique_id=663692090]
 
@@ -464,6 +328,3 @@ bus = &"Music"
 [node name="Logo" type="Sprite2D" parent="." unique_id=1404687012]
 position = Vector2(640, 0)
 texture = ExtResource("23_0y37u")
-
-[connection signal="area_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_area_entered"]
-[connection signal="body_entered" from="Player/Box/BoxArea" to="." method="_on_box_area_body_entered"]

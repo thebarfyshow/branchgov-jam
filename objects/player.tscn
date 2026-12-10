@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://d3v2s5jumhnbc"]
+
+[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="1_3rerk"]
+[ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="2_i825w"]
+[ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_3rfka"]
+[ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="4_i8sra"]
+[ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="5_4vq5b"]
+[ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="6_3nfmf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b0r0"]
+size = Vector2(72, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cye3"]
+size = Vector2(54, 72)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5j5c"]
+normal = Vector2(-1, 0)
+
+[node name="Player" type="Node" unique_id=1635092600]
+
+[node name="Cursor" type="CharacterBody2D" parent="." unique_id=1920800984]
+position = Vector2(-98, 121)
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Cursor" unique_id=1600450447]
+position = Vector2(0, 6.6161156e-06)
+scale = Vector2(0.375, 0.37499985)
+texture = ExtResource("1_3rerk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=971007594]
+shape = SubResource("RectangleShape2D_2orkt")
+
+[node name="UpCheck" type="RayCast2D" parent="Cursor" unique_id=1598148452]
+target_position = Vector2(0, -32)
+collision_mask = 2
+
+[node name="DownCheck" type="RayCast2D" parent="Cursor" unique_id=1275955453]
+target_position = Vector2(0, 32)
+collision_mask = 2
+
+[node name="Arrow" type="Sprite2D" parent="Cursor" unique_id=1414612432]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_i825w")
+offset = Vector2(70, 0)
+
+[node name="SoftlockPrevention" type="RayCast2D" parent="Cursor" unique_id=1825806253]
+target_position = Vector2(0, 3)
+collision_mask = 7
+hit_from_inside = true
+
+[node name="RopeVaguebox" type="Marker2D" parent="." unique_id=1268046148]
+position = Vector2(-98, 193)
+rotation = 1.5707964
+script = ExtResource("3_3rfka")
+apply_angle = true
+rope_path = NodePath("../Rope")
+rope_position = 0.5
+metadata/_custom_type_script = "uid://brklaoabvl73l"
+
+[node name="RopeArea" type="Area2D" parent="RopeVaguebox" unique_id=1518126691 groups=["ropevaguebox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RopeVaguebox/RopeArea" unique_id=1866822261]
+shape = SubResource("RectangleShape2D_8b0r0")
+debug_color = Color(0.9949911, 0, 0.22060123, 0.41960785)
+
+[node name="Box" type="Marker2D" parent="." unique_id=145556795]
+z_index = 1
+position = Vector2(-98, 271)
+rotation = 1.5707964
+script = ExtResource("3_3rfka")
+apply_angle = true
+rope_path = NodePath("../Rope")
+precise = true
+metadata/_custom_type_script = "uid://brklaoabvl73l"
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Box" unique_id=273272168]
+rotation = -1.5707964
+scale = Vector2(0.204, 0.204)
+sprite_frames = ExtResource("4_i8sra")
+autoplay = "default"
+frame = 2
+frame_progress = 0.67105216
+
+[node name="Hit" type="AudioStreamPlayer" parent="Box" unique_id=1620951501]
+process_mode = 3
+stream = ExtResource("5_4vq5b")
+bus = &"SFX"
+
+[node name="BoxArea" type="Area2D" parent="Box" unique_id=886376229]
+scale = Vector2(1.2602684, 1.2602684)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box/BoxArea" unique_id=1376012776]
+shape = SubResource("RectangleShape2D_8cye3")
+
+[node name="Rope" type="Node2D" parent="." unique_id=806312104]
+position = Vector2(-98, 121)
+script = ExtResource("6_3nfmf")
+num_segments = 25
+rope_length = 150.0
+gravity = 50.0
+damping = 2.0
+num_constraint_iterations = 150
+enable_collisions = true
+collision_radius = 20.0
+collision_damping = 2.0
+resolve_collisions_while_constraining = true
+report_contact_points = true
+metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
+
+[node name="ClipPrevention" type="RayCast2D" parent="." unique_id=1278200061]
+z_index = 99
+target_position = Vector2(0, 160)
+
+[node name="Bounds" type="Node2D" parent="." unique_id=1567810826]
+position = Vector2(0, 256)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Bounds" unique_id=891871296]
+position = Vector2(-345, -216)
+collision_layer = 130
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D" unique_id=443560348]
+position = Vector2(-1, 192)
+shape = SubResource("WorldBoundaryShape2D_5pxul")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Bounds" unique_id=83596316]
+position = Vector2(1705, -216)
+collision_layer = 130
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/StaticBody2D2" unique_id=533332680]
+position = Vector2(-79, 192)
+shape = SubResource("WorldBoundaryShape2D_v5j5c")

@@ -35,10 +35,10 @@ func _physics_process(_delta: float) -> void:
 		print("Timer expired! Combo ended.")
 	# convenient
 	if Input.is_action_just_pressed(&"debug"):
-		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-		elif Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		if is_equal_approx($/root/Level/Camera2D.zoom.x, 0.65):
+			$/root/Level/Camera2D.zoom = Vector2(0.25, 0.25)
+		else:
+			$/root/Level/Camera2D.zoom = Vector2(0.65, 0.65)
 
 	if i_frames > 0:
 		i_frames -= 1

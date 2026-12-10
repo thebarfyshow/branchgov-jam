@@ -12,6 +12,8 @@ var otherframe = false
 var boxdetached: bool
 var box_pos: Vector2
 var position_before_softlock: Vector2
+var camsegprev: float = -1
+var camsegmin: float = 170
 @export var tutorial: bool = false
 func _ready():
 	# mouse capturing moved to global autoload
@@ -74,6 +76,22 @@ func _physics_process(_delta: float) -> void:
 
 	$Camera2D/Locked/Clouds.region_rect.position.y = $Camera2D.position.y/6
 	$Camera2D/Locked/CloudsFar.region_rect.position.y = ($Camera2D.position.y/10)-700
+
+	# new generation code
+	var camsegpos: float = ceilf(($Camera2D.position.y - 700) / -640)
+	#print(camsegpos)
+	#if camsegpos != camsegprev:
+	#	# add new chunks
+	#	camsegmin = $Camera2D.position.y
+	#	var segment_id = randi_range(0, 7)
+	#	var b: Node2D = load(str("res://segments/", segment_id, ".tscn")).instantiate()
+	#	b.name = str(int(camsegpos))
+	#	b.position.y = camsegpos * -700
+	#	$Level.add_child(b)
+	#	if ceilf(($Camera2D.position.y - 700) / -640) > 4:
+	#		$Level.get_node(str(int(camsegpos) - 4)).queue_free()
+	camsegprev = camsegpos
+
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
@@ -130,9 +148,9 @@ func camera_stuff():
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
-	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,170.0)
+	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,camsegmin)
 
-	if $Camera2D.position.y == 170:
+	if $Camera2D.position.y == camsegmin:
 		if camvelocity > 0.0:
 			camvelocity = 0.0
 	if cam_shake > 0.0:
