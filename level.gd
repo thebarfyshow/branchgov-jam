@@ -97,6 +97,7 @@ func _input(event):
 		$Player/Cursor.velocity = event.relative*100
 		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-8000,8000)
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
+
 func detachbox():
 	boxdetached = true
 	var pi: RigidBody2D = load("res://objects/box_pickup.tscn").instantiate()
@@ -111,6 +112,7 @@ func detachbox():
 		whencombobreaks()
 	if global.secretmode:
 		DisplayServer.send_toast_notification("📦", "Your package got cut off...", preload("res://images/box/box0001.png"), Callable())
+
 func attachbox():
 	boxdetached = false
 	$Pop.pitch_scale = randf_range(0.6,0.8)
@@ -122,8 +124,8 @@ func attachbox():
 	box_prev_vel = Vector2.ZERO
 	box_vel = Vector2.ZERO
 	$Player/Cursor/Arrow.visible = false
+	
 func camera_stuff():
-
 	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 		if camvelocity > 0:
 			camvelocity = 0.0
@@ -179,7 +181,8 @@ func whencombobreaks() -> void: # sorry man
 	for i: Sprite2D in $Crowd/Tint.get_children():
 		i.queue_free()
 	$CrowdSFX.stop()
-func _on_box_area_body_entered(body: Node2D) -> void:
+
+func box_area_entered(body):
 	if box_prev_vel.length_squared() > 50:
 		if box_sound_cooldown == 0:
 			var volume: float = minf(box_prev_vel.length_squared() / 500 - 8, 8)
