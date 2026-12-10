@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfc863ut51bvi"]
 
-[ext_resource type="FontFile" uid="uid://d1q0eti017onu" path="res://fonts/regular.ttf" id="1_2hqdd"]
 [ext_resource type="Script" uid="uid://owu1hu2cs16k" path="res://objects/hit_score_anim.gd" id="1_64qcb"]
+[ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="2_64qcb"]
 
 [node name="Hitscoreanim" type="Node2D" unique_id=1199858485]
 script = ExtResource("1_64qcb")
@@ -22,7 +22,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
 theme_override_constants/shadow_outline_size = -22
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("1_2hqdd")
+theme_override_fonts/normal_font = ExtResource("2_64qcb")
 theme_override_font_sizes/normal_font_size = 57
 text = "0"
 horizontal_alignment = 1

@@ -10,7 +10,6 @@
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="5_km5ld"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
-[ext_resource type="FontFile" uid="uid://d1q0eti017onu" path="res://fonts/regular.ttf" id="10_2orkt"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
 [ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="10_aicyk"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_fedht"]
@@ -20,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://s2phkfm6ns7f" path="res://images/ui/speedlines.png" id="14_4c15r"]
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="14_h6smj"]
 [ext_resource type="AudioStream" uid="uid://md3pgyqvdbol" path="res://songs/1.ogg" id="16_5pxul"]
+[ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="17_v7sqt"]
+[ext_resource type="Texture2D" uid="uid://djwhnc585iu1e" path="res://images/ui/clockicon.png" id="20_v7sqt"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v5j5c"]
 blend_mode = 1
@@ -343,6 +344,15 @@ scale = Vector2(1.0465745, 1.7222725)
 texture = ExtResource("10_aicyk")
 centered = false
 
+[node name="Fade2" type="Sprite2D" parent="UI" unique_id=21978925]
+modulate = Color(0, 0, 0, 0.41568628)
+position = Vector2(1285, -3.6973572)
+rotation = 1.5707964
+scale = Vector2(1.0465745, 1.7222725)
+texture = ExtResource("10_aicyk")
+centered = false
+flip_v = true
+
 [node name="Speedlines" type="Sprite2D" parent="UI" unique_id=1781581244]
 position = Vector2(640, 360)
 texture = ExtResource("14_4c15r")
@@ -359,7 +369,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
 theme_override_constants/shadow_outline_size = -22
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("10_2orkt")
+theme_override_fonts/normal_font = ExtResource("17_v7sqt")
 theme_override_font_sizes/normal_font_size = 57
 text = "0"
 
@@ -377,18 +387,18 @@ texture_progress = ExtResource("13_h6smj")
 
 [node name="Combo" type="RichTextLabel" parent="UI/UI/Combobar" unique_id=1810487770]
 layout_mode = 0
-offset_left = 7.6157837
-offset_top = -3.8078911
-offset_right = 281.25385
-offset_bottom = 47.87932
+offset_left = 9.382579
+offset_top = 2.493495
+offset_right = 283.02063
+offset_bottom = 54.180706
 scale = Vector2(1.8786325, 1.8786325)
 theme_override_colors/default_color = Color(1, 1, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
 theme_override_constants/shadow_outline_size = -22
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("10_2orkt")
-theme_override_font_sizes/normal_font_size = 40
+theme_override_fonts/normal_font = ExtResource("17_v7sqt")
+theme_override_font_sizes/normal_font_size = 30
 text = "Combo"
 scroll_active = false
 horizontal_alignment = 1
@@ -419,6 +429,75 @@ position = Vector2(126.99999, 66.00001)
 rotation = -0.023748562
 scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
+
+[node name="TimerUI" type="Node2D" parent="UI" unique_id=254366901]
+position = Vector2(225.00002, 17)
+scale = Vector2(0.81572866, 0.81572866)
+
+[node name="TimeBar" type="TextureProgressBar" parent="UI/TimerUI" unique_id=863239494]
+offset_left = 987.99994
+offset_top = 17.0
+offset_right = 1520.0
+offset_bottom = 105.0
+rotation = 0.0759206
+scale = Vector2(0.525225, 0.525225)
+max_value = 180.0
+value = 19.0
+texture_under = ExtResource("12_8b0r0")
+texture_progress = ExtResource("13_h6smj")
+
+[node name="Time" type="RichTextLabel" parent="UI/TimerUI/TimeBar" unique_id=607796201]
+layout_mode = 0
+offset_left = 42.232464
+offset_top = -0.56129074
+offset_right = 315.8705
+offset_bottom = 51.12592
+scale = Vector2(1.6162286, 1.6162286)
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("17_v7sqt")
+theme_override_font_sizes/normal_font_size = 40
+text = "Time Left"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Tape" type="Node2D" parent="UI/TimerUI" unique_id=689951684]
+position = Vector2(967, -36)
+rotation = 0.13827847
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=418948097]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(294.65952, 56.928055)
+rotation = -0.07544466
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("14_h6smj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=54563287]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(41.481068, 65.91148)
+rotation = -0.07240777
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("14_h6smj")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=191786626]
+modulate = Color(1, 1, 1, 0.3882353)
+material = SubResource("CanvasItemMaterial_8b0r0")
+position = Vector2(-20.76825, 71.4177)
+rotation = 0.3627028
+scale = Vector2(0.3133468, 0.3133468)
+texture = ExtResource("14_h6smj")
+flip_h = true
+
+[node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI" unique_id=1072277799]
+position = Vector2(941.4895, 35.55104)
+scale = Vector2(0.6318228, 0.6318228)
+texture = ExtResource("20_v7sqt")
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("16_5pxul")
