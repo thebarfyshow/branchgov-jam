@@ -176,7 +176,7 @@ region_rect = Rect2(0, 0, 1920, 1080)
 
 [node name="Noise" type="Sprite2D" parent="Camera2D/Locked" unique_id=563326176]
 modulate = Color(1, 1, 1, 0.16470589)
-z_index = 99
+z_index = 4096
 texture_repeat = 2
 material = SubResource("CanvasItemMaterial_h6smj")
 position = Vector2(645.4999, 347.49997)

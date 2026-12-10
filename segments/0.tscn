@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_h3fmu"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_bo14h"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="2_h41qw"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_bo14h"]
 [ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="4_xmaax"]
 
@@ -10,7 +11,11 @@
 [node name="Cliff" parent="." unique_id=1860411894 instance=ExtResource("1_h3fmu")]
 position = Vector2(-272, 397)
 
-[node name="House" parent="." unique_id=574190451 instance=ExtResource("2_bo14h")]
+[node name="Tree" parent="." unique_id=574190451 instance=ExtResource("2_h41qw")]
+position = Vector2(168, 280)
+spawn_chance = 3
+
+[node name="House" parent="." unique_id=542638157 instance=ExtResource("2_bo14h")]
 position = Vector2(-40, 208)
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="1_5s5hy"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="2_4mcio"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_5s5hy"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="2_pl3an"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -18,7 +19,15 @@ border_width = 5.0
 position = Vector2(216, 431.99997)
 scale = Vector2(0.99079317, 0.99079317)
 
-[node name="House" parent="." unique_id=574190451 instance=ExtResource("2_5s5hy")]
+[node name="Tree" parent="." unique_id=574190451 instance=ExtResource("2_pl3an")]
+position = Vector2(864, 280)
+spawn_chance = 3
+
+[node name="Tree2" parent="." unique_id=1776675783 instance=ExtResource("2_pl3an")]
+position = Vector2(384, 280)
+spawn_chance = 3
+
+[node name="House" parent="." unique_id=160517932 instance=ExtResource("2_5s5hy")]
 position = Vector2(616, 208)
 
 [node name="Lamppost" parent="." unique_id=903648772 instance=ExtResource("2_4mcio")]

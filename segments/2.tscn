@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_ouajy"]
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_tokyd"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_nb76f"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_tokyd"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -33,4 +34,12 @@ spawn_chance = 3
 
 [node name="Lamppost2" parent="." unique_id=1081486922 instance=ExtResource("3_nb76f")]
 position = Vector2(240, 232)
+spawn_chance = 3
+
+[node name="Tree" parent="." unique_id=970866377 instance=ExtResource("4_tokyd")]
+position = Vector2(1032, 280)
+spawn_chance = 3
+
+[node name="Tree2" parent="." unique_id=1065394235 instance=ExtResource("4_tokyd")]
+position = Vector2(352, 272)
 spawn_chance = 3
