@@ -20,7 +20,7 @@ func destroy(velocity):
 			global.combotimer += combo_timer_refill
 		if global.combotimer > 180:
 			global.combotimer = 180
-		$"../../Main".visible = false
+		$"../..".start_destruction()
 		$"../..".destroycount -= 1
 		destroyed = true
 		set_deferred("freeze",false)

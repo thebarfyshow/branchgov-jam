@@ -8,6 +8,7 @@ var original_destroycount = 0
 @export var score_value: int = 0
 var type = 0
 func _ready() -> void:
+	$Chunks.modulate.a = 0.0
 	if spawn_chance > 1:
 		if randi_range(1,spawn_chance) != 1:
 			queue_free()
@@ -50,3 +51,7 @@ func _physics_process(_delta: float) -> void:
 		for i in $Chunks.get_children():
 			if !i.destroyed:
 				i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)))
+
+func start_destruction():
+	$Chunks.modulate.a = 1.0
+	$Main.visible = false
