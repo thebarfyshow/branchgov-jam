@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://qclmb8bav0fe"]
+
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_jrrw6"]
+[ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="1_s2ww8"]
+[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="3_kcqfh"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="4_qduaf"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="5_p1ren"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="6_vqs7n"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Island" parent="." unique_id=1860411894 instance=ExtResource("1_s2ww8")]
+position = Vector2(709, 308)
+
+[node name="Cliff" parent="." unique_id=119638574 instance=ExtResource("1_jrrw6")]
+position = Vector2(-300, 387)
+
+[node name="PickRandom" parent="." unique_id=1817364862 instance=ExtResource("4_qduaf")]
+position = Vector2(205, 385)
+
+[node name="Tree" parent="PickRandom" unique_id=574190451 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Lamppost" parent="PickRandom" unique_id=2112453617 instance=ExtResource("6_vqs7n")]
+position = Vector2(-8, -160)
+spawn_chance = 1
+
+[node name="PickRandom2" parent="." unique_id=1066014299 instance=ExtResource("4_qduaf")]
+position = Vector2(-3, 354)
+
+[node name="Tree" parent="PickRandom2" unique_id=256428687 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Sign" parent="PickRandom2" unique_id=1422053848 instance=ExtResource("3_kcqfh")]
+position = Vector2(-3, -48)
+spawn_chance = 1
+
+[node name="PickRandom3" parent="." unique_id=1206425132 instance=ExtResource("4_qduaf")]
+position = Vector2(-214, 356)
+
+[node name="Tree" parent="PickRandom3" unique_id=92544939 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Lamppost" parent="PickRandom3" unique_id=39030270 instance=ExtResource("6_vqs7n")]
+position = Vector2(-8, -160)
+spawn_chance = 1
+
+[node name="PickRandom4" parent="." unique_id=1007946071 instance=ExtResource("4_qduaf")]
+position = Vector2(1239, 281)
+
+[node name="Tree" parent="PickRandom4" unique_id=1362038964 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Lamppost" parent="PickRandom4" unique_id=1298035039 instance=ExtResource("6_vqs7n")]
+position = Vector2(-8, -160)
+spawn_chance = 1
+
+[node name="PickRandom5" parent="." unique_id=2144773624 instance=ExtResource("4_qduaf")]
+position = Vector2(1020, 280)
+
+[node name="Tree" parent="PickRandom5" unique_id=1031346719 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Sign" parent="PickRandom5" unique_id=1614112668 instance=ExtResource("3_kcqfh")]
+position = Vector2(-3, -48)
+spawn_chance = 1
+
+[node name="PickRandom6" parent="." unique_id=6902585 instance=ExtResource("4_qduaf")]
+position = Vector2(805, 290)
+
+[node name="Tree" parent="PickRandom6" unique_id=1225265194 instance=ExtResource("5_p1ren")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Lamppost" parent="PickRandom6" unique_id=209062855 instance=ExtResource("6_vqs7n")]
+position = Vector2(-8, -160)
+spawn_chance = 1

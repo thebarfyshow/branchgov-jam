@@ -16,7 +16,7 @@ func _ready():
 	# mouse capturing moved to global autoload
 	for i in 20:
 		if i > 0:
-			var segment_id = randi_range(0,5)
+			var segment_id = randi_range(0,7)
 			var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
 			b.position.y = i*-700
 			$Level.add_child(b)
