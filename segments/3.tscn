@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_dtsee"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_15p4s"]
 [ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="4_x4twt"]
+[ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="6_15p4s"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -28,10 +29,6 @@ spawn_chance = 4
 
 [node name="Sign2" parent="." unique_id=253556258 instance=ExtResource("4_x4twt")]
 position = Vector2(432, 400)
-spawn_chance = 4
-
-[node name="Sign3" parent="." unique_id=1407167294 instance=ExtResource("4_x4twt")]
-position = Vector2(1160, 248)
 spawn_chance = 4
 
 [node name="PickRandom" parent="." unique_id=1817364862 instance=ExtResource("3_dtsee")]
@@ -76,4 +73,9 @@ spawn_chance = 2
 
 [node name="Lamppost" parent="PickRandom4" unique_id=1438223038 instance=ExtResource("3_15p4s")]
 position = Vector2(-8, -160)
+spawn_chance = 2
+
+[node name="Bench" parent="." unique_id=1636054713 instance=ExtResource("6_15p4s")]
+position = Vector2(1152, 256)
+rotation = -0.04725627
 spawn_chance = 2

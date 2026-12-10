@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_0eulp"]
 [ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_gmgfg"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_w4itg"]
+[ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="6_0eulp"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -32,4 +33,9 @@ spawn_chance = 2
 
 [node name="Lamppost" parent="PickRandom" unique_id=596970644 instance=ExtResource("3_gmgfg")]
 position = Vector2(-8, -160)
+spawn_chance = 2
+
+[node name="Bench" parent="PickRandom" unique_id=1690060538 instance=ExtResource("6_0eulp")]
+position = Vector2(-11.000015, -36)
+rotation = 0.07853982
 spawn_chance = 2

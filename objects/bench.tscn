@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://djhv0qxtwq5ox"]
+
+[ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_2i1w4"]
+[ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_s8r3v"]
+[ext_resource type="Texture2D" uid="uid://ljeqw3hbw86j" path="res://images/props/bench.png" id="3_2i1w4"]
+[ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="4_n2whr"]
+
+[node name="Bench" type="Node2D" unique_id=574190451 groups=["destructible"]]
+script = ExtResource("1_2i1w4")
+hardness = 150.0
+score_value = 300
+
+[node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="Chunks" unique_id=885659359]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_s8r3v")
+
+[node name="Sprite2D2" type="Polygon2D" parent="Chunks/RigidBody2D2" unique_id=1674783594]
+clip_children = 1
+scale = Vector2(1.4797229, 1.2664957)
+polygon = PackedVector2Array(-64.877014, -42.637333, -20.274067, -42.637333, -26.356287, -19.739506, -20.274067, -9.474962, -26.356287, 1.5791605, -20.94987, 21.318666, -20.94987, 37.89985, -68.25603, 37.89985)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2/Sprite2D2" unique_id=514360891]
+position = Vector2(0, -1.2048038e-05)
+scale = Vector2(0.33790112, 0.39479005)
+texture = ExtResource("3_2i1w4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
+polygon = PackedVector2Array(-77, -43, -33, -43, -39, -25, -30, -12, -39, 3, -34, 18, -64, 18, -64, 38, -77, 42, -87, 42, -91, 18, -80, -1, -80, -15)
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=807979687]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_s8r3v")
+
+[node name="Sprite2D2" type="Polygon2D" parent="Chunks/RigidBody2D3" unique_id=1803268010]
+clip_children = 1
+scale = Vector2(1.4797229, 1.2664957)
+polygon = PackedVector2Array(-20.274067, -42.637333, -26.356287, -19.739506, -20.274067, -9.474962, -26.356287, 1.5791605, -20.94987, 21.318666, -20.94987, 37.89985, 19.598265, 19.739506, 14.867649, 1.5791605, 17.570858, -9.474962, 12.840242, -18.949924, 18.922462, -42.637333)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D3/Sprite2D2" unique_id=1896725479]
+position = Vector2(0, -1.2048038e-05)
+scale = Vector2(0.33790112, 0.39479005)
+texture = ExtResource("3_2i1w4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=541924375]
+polygon = PackedVector2Array(-34, -43, -39, -25, -30, -12, -39, 3, -34, 18, 27, 18, 22, 1, 26, -12, 19, -23, 25, -43)
+
+[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=1155771355]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_s8r3v")
+
+[node name="Sprite2D2" type="Polygon2D" parent="Chunks/RigidBody2D4" unique_id=657779956]
+clip_children = 1
+scale = Vector2(1.4797229, 1.2664957)
+polygon = PackedVector2Array(75.014046, -45.795654, 71.63504, 42.637333, 20.274067, 39.47901, 19.598265, 19.739506, 14.867649, 1.5791605, 17.570858, -9.474962, 12.840242, -18.949924, 18.922462, -42.637333)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4/Sprite2D2" unique_id=2087671893]
+position = Vector2(0, -1.2048038e-05)
+scale = Vector2(0.33790112, 0.39479005)
+texture = ExtResource("3_2i1w4")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=404246344]
+polygon = PackedVector2Array(25, -43, 19, -24, 26, -12, 22, 2, 27, 18, 63, 18, 63, 38, 76, 42, 86, 42, 91, 18, 82, 4, 80, -1, 75, -43)
+
+[node name="Main" type="Sprite2D" parent="." unique_id=965775291]
+scale = Vector2(0.5, 0.49999997)
+texture = ExtResource("3_2i1w4")
+
+[node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
+process_mode = 3
+stream = ExtResource("4_n2whr")
+volume_db = 4.0
+bus = &"SFX"
