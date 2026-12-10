@@ -20,7 +20,6 @@
 [ext_resource type="Texture2D" uid="uid://s2phkfm6ns7f" path="res://images/ui/speedlines.png" id="14_4c15r"]
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="14_h6smj"]
 [ext_resource type="AudioStream" uid="uid://md3pgyqvdbol" path="res://songs/1.ogg" id="16_5pxul"]
-[ext_resource type="PackedScene" uid="uid://bfc863ut51bvi" path="res://objects/hit_score_anim.tscn" id="20_v7sqt"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v5j5c"]
 blend_mode = 1
@@ -419,9 +418,6 @@ position = Vector2(126.99999, 66.00001)
 rotation = -0.023748562
 scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
-
-[node name="Hitscoreanim" parent="." unique_id=1199858485 instance=ExtResource("20_v7sqt")]
-position = Vector2(-250, 421)
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("16_5pxul")
