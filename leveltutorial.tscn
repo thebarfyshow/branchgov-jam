@@ -52,7 +52,7 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
 blend_mode = 1
 
-[node name="Level2" type="Node2D" unique_id=1586076606]
+[node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
 script = ExtResource("1_3dlfd")
 tutorial = true
@@ -321,7 +321,6 @@ texture = ExtResource("20_dbar2")
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("21_3dlfd")
 volume_db = -5.0
-pitch_scale = 0.75
 autoplay = true
 bus = &"Music"
 
