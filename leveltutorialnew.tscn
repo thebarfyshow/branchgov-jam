@@ -178,7 +178,7 @@ region_rect = Rect2(0, 0, 1922.265, 200)
 [node name="Level" type="Node" parent="." unique_id=2068811611]
 
 [node name="Icons" type="AnimatedSprite2D" parent="Level" unique_id=893349885]
-position = Vector2(1293.9999, 263)
+position = Vector2(1175.9999, 263)
 rotation = 0.06837256
 scale = Vector2(0.863, 0.863)
 sprite_frames = ExtResource("3_c4q0n")
@@ -194,9 +194,9 @@ animation = &"movement"
 autoplay = "movement"
 
 [node name="Logo" type="Sprite2D" parent="Level" unique_id=1404687012]
-position = Vector2(640, 0)
+position = Vector2(305.9999, 46.000004)
 rotation = -0.09881627
-scale = Vector2(0.707, 0.707)
+scale = Vector2(0.8913856, 0.8913856)
 texture = ExtResource("4_ntcio")
 
 [node name="Label" type="Label" parent="Level/Logo" unique_id=1140550817]
@@ -214,6 +214,7 @@ libraries/ = SubResource("AnimationLibrary_70ak2")
 autoplay = &"new_animation"
 
 [node name="Label2" type="Label" parent="Level/Logo" unique_id=2077024976]
+visible = false
 offset_left = -293.75
 offset_top = 290.72
 offset_right = 881.25
@@ -250,28 +251,54 @@ texture = ExtResource("6_5h513")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Cliff2" unique_id=173925244]
 polygon = PackedVector2Array(-498, -135, 426, -170, 455, -83, 332, 28, -500, 43)
 
-[node name="SensitivityMoment" type="Area2D" parent="Level" unique_id=2103654382]
+[node name="CameraSensitivity" type="Area2D" parent="Level" unique_id=2103654382]
 position = Vector2(1345, -763)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/SensitivityMoment" unique_id=197069299]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/CameraSensitivity" unique_id=197069299]
 shape = SubResource("RectangleShape2D_x5sl8")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/SensitivityMoment" unique_id=1387778151]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/CameraSensitivity" unique_id=1387778151]
 sprite_frames = SubResource("SpriteFrames_lkpkn")
 autoplay = "default"
 frame_progress = 0.22022222
 
-[node name="Label" type="Label" parent="Level/SensitivityMoment" unique_id=756120231]
+[node name="Label" type="Label" parent="Level/CameraSensitivity" unique_id=756120231]
 offset_left = -105.0
 offset_top = 69.0
 offset_right = 110.0
 offset_bottom = 156.0
 theme_override_fonts/font = ExtResource("5_pkuur")
 text = "Adjust camera
+sensitivity"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="MouseSensitivity" type="Area2D" parent="Level" unique_id=642023249]
+position = Vector2(1345, -1143)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level/MouseSensitivity" unique_id=709062183]
+shape = SubResource("RectangleShape2D_x5sl8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/MouseSensitivity" unique_id=98348211]
+sprite_frames = SubResource("SpriteFrames_lkpkn")
+autoplay = "default"
+frame_progress = 0.22022222
+
+[node name="Label" type="Label" parent="Level/MouseSensitivity" unique_id=1349687647]
+offset_left = -105.0
+offset_top = 69.0
+offset_right = 110.0
+offset_bottom = 156.0
+theme_override_fonts/font = ExtResource("5_pkuur")
+text = "Adjust mouse
 sensitivity"
 horizontal_alignment = 1
 resize_font_to_fit = true
@@ -391,7 +418,7 @@ bus = &"SFX"
 stream = ExtResource("16_q7p0n")
 bus = &"SFX"
 
-[node name="HolyFuckingShit" type="AudioStreamPlayer" parent="." unique_id=1180590406]
+[node name="SecretMode" type="AudioStreamPlayer" parent="." unique_id=1180590406]
 stream = ExtResource("14_ntcio")
 bus = &"SFX"
 
@@ -554,16 +581,18 @@ position = Vector2(941.4895, 35.55104)
 scale = Vector2(0.6318228, 0.6318228)
 texture = ExtResource("19_v75xe")
 
-[node name="SensitivityAdjust" type="CanvasLayer" parent="." unique_id=1413407498]
-visible = false
+[node name="SettingAdjust" type="CanvasLayer" parent="." unique_id=1413407498]
 
-[node name="Sprite2D" type="Sprite2D" parent="SensitivityAdjust" unique_id=1307356193]
-modulate = Color(1, 1, 1, 0.43137255)
-position = Vector2(640, 566.5)
-scale = Vector2(1, 2.8425925)
+[node name="Fade" type="Sprite2D" parent="SettingAdjust" unique_id=1307356193]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(640, 406.07443)
+scale = Vector2(1.5579733, 6.112489)
 texture = ExtResource("25_q7p0n")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="SensitivityAdjust" unique_id=2045106623]
+[node name="UI" type="Node2D" parent="SettingAdjust" unique_id=1181439033]
+position = Vector2(0, 600)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="SettingAdjust/UI" unique_id=2045106623]
 offset_left = 150.0
 offset_top = 593.0
 offset_right = 1150.0
@@ -578,27 +607,49 @@ texture_under = ExtResource("16_j1iig")
 texture_progress = ExtResource("26_8l7fg")
 tint_progress = Color(0.5529412, 0.36078432, 1, 1)
 
-[node name="Label" type="Label" parent="SensitivityAdjust" unique_id=2013322597]
+[node name="Main" type="Label" parent="SettingAdjust/UI" unique_id=2013322597]
 offset_left = 80.0
-offset_top = 533.0
+offset_top = 539.0
 offset_right = 1198.0
-offset_bottom = 581.0
+offset_bottom = 593.0
 theme_override_fonts/font = ExtResource("5_pkuur")
-text = "(Instant)      Camera Sensitivity     (Cinematic)"
-horizontal_alignment = 3
+text = "Camera Sensitivity"
+horizontal_alignment = 1
 resize_font_to_fit = true
 
-[node name="Secret" type="Label" parent="SensitivityAdjust" unique_id=1261746263]
+[node name="Left" type="Label" parent="SettingAdjust/UI" unique_id=679912254]
+modulate = Color(1, 1, 1, 0.537)
+offset_left = 80.0
+offset_top = 551.0
+offset_right = 1198.0
+offset_bottom = 586.0
+theme_override_fonts/font = ExtResource("5_pkuur")
+text = "(Instant)"
+resize_font_to_fit = true
+
+[node name="Right" type="Label" parent="SettingAdjust/UI" unique_id=1153143981]
+modulate = Color(1, 1, 1, 0.537)
+offset_left = 80.0
+offset_top = 551.0
+offset_right = 1198.0
+offset_bottom = 586.0
+theme_override_fonts/font = ExtResource("5_pkuur")
+text = "(Cinematic)"
+horizontal_alignment = 2
+resize_font_to_fit = true
+
+[node name="Secret" type="Label" parent="SettingAdjust/UI" unique_id=1261746263]
 visible = false
+modulate = Color(1, 1, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -249.0
-offset_top = -30.0
-offset_right = 249.0
-offset_bottom = 30.0
+offset_left = 226.0
+offset_top = 268.0
+offset_right = 1054.0
+offset_bottom = 446.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_pkuur")
@@ -606,6 +657,34 @@ text = "Secret mode enabled!"
 horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
+maximum_font_size = 80
+
+[node name="Percentage" type="Label" parent="SettingAdjust/UI" unique_id=316549286]
+offset_left = 80.0
+offset_top = 442.0
+offset_right = 1198.0
+offset_bottom = 553.0
+theme_override_fonts/font = ExtResource("5_pkuur")
+text = "100%"
+horizontal_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 120
+
+[node name="MouseIcon" type="ColorRect" parent="SettingAdjust/UI" unique_id=1674486214]
+clip_children = 1
+offset_left = 591.0
+offset_top = 603.00006
+offset_right = 754.0
+offset_bottom = 787.00006
+scale = Vector2(0.6008777, 0.6008777)
+
+[node name="Icon" type="AnimatedSprite2D" parent="SettingAdjust/UI/MouseIcon" unique_id=1631202335]
+position = Vector2(248, 98)
+rotation = 0.0019652694
+scale = Vector2(0.8629999, 0.8629999)
+sprite_frames = ExtResource("3_c4q0n")
+animation = &"scrolling"
+autoplay = "scrolling"
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("20_37npl")

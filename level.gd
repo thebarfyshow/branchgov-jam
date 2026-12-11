@@ -29,8 +29,8 @@ var segments = [
 	preload("res://segments/6.tscn"),
 	preload("res://segments/7.tscn"),
 ]
-var sensitiviting: bool
-var TEMPORARY_camsens: float = 50
+var changing_setting: bool
+var current_setting := "camera_sensitivity"
 func _ready():
 	print("fuck\nfuck\nfuck\nfuck\nfuck\n")
 	# mouse capturing moved to global autoload
@@ -41,7 +41,6 @@ func _ready():
 		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-
 	#procedural stuff
 	if !tutorial:
 		height = mini(int(($Camera2D.position.y - 720) / 4200), height)
@@ -92,34 +91,47 @@ func _physics_process(_delta: float) -> void:
 		#	$ScissorsLines.add_child(s)
 		#	if height < -1:
 		#		$Level.get_child(0).queue_free()
-	else:
-		if $Level/SensitivityMoment.get_overlapping_bodies():
-			if !sensitiviting:
-				sensitiviting = true
+	else: #if tutorial
+		if changing_setting:
+			$SettingAdjust/UI/Percentage.text = str(int(min(global.settings[current_setting],100)),"%")
+			$SettingAdjust/Fade.modulate.a = lerp($SettingAdjust/Fade.modulate.a,1.0,0.2)
+			$SettingAdjust/UI.position.y = lerp($SettingAdjust/UI.position.y,0.0,0.2)
+		else:
+			$SettingAdjust/Fade.modulate.a = lerp($SettingAdjust/Fade.modulate.a,0.0,0.2)
+			$SettingAdjust/UI.position.y = lerp($SettingAdjust/UI.position.y,410.0,0.2)
+		if $Level/CameraSensitivity.get_overlapping_bodies() or $Level/MouseSensitivity.get_overlapping_bodies():
+			if $Level/CameraSensitivity.get_overlapping_bodies():
+				$SettingAdjust/UI/Main.text = "Camera Sensitivity"
+				current_setting = "camera_sensitivity"
+			elif $Level/MouseSensitivity.get_overlapping_bodies():
+				$SettingAdjust/UI/Main.text = "Mouse Sensitivity"
+				current_setting = "mouse_sensitivity"
+			if !changing_setting:
+				$SettingAdjust/UI/TextureProgressBar.value = global.settings[current_setting]
+				changing_setting = true
 				$BongoIn.play()
-				$SensitivityAdjust.visible = true
 				camvelocity = 0.0
-			TEMPORARY_camsens = max(TEMPORARY_camsens + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
-			$SensitivityAdjust/TextureProgressBar.value = lerpf($SensitivityAdjust/TextureProgressBar.value, TEMPORARY_camsens, 0.25)
-			print(TEMPORARY_camsens)
-			if TEMPORARY_camsens > 100:
+			global.settings[current_setting] = max(global.settings[current_setting] + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
+			$SettingAdjust/UI/TextureProgressBar.value = lerpf($SettingAdjust/UI/TextureProgressBar.value, global.settings[current_setting], 0.25)
+			print(global.settings[current_setting])
+			if global.settings[current_setting] > 130:
 				if Input.is_action_just_pressed(&"up"):
-					$Beep.pitch_scale = TEMPORARY_camsens / 100
+					$Beep.pitch_scale = global.settings[current_setting] / 100
 					$Beep.play()
-					if TEMPORARY_camsens == 200:
-						$HolyFuckingShit.play()
+					if global.settings[current_setting] == 200:
+						$SecretMode.play()
 						cam_shake = 300.0
-						$SensitivityAdjust/Secret.visible = !$SensitivityAdjust/Secret.visible
-						TEMPORARY_camsens = 50
+						$SettingAdjust/UI/Secret.visible = !$SettingAdjust/UI/Secret.visible
+						global.settings[current_setting] = 50
 						global.secretmode = !global.secretmode
 				if Input.is_action_just_pressed(&"down"):
-					TEMPORARY_camsens = 100
-			$SensitivityAdjust/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, TEMPORARY_camsens / 100 - 1)
+					global.settings[current_setting] = 100
+			if global.settings[current_setting] < 100 or global.settings[current_setting] > 130:
+				$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, float(global.settings[current_setting]) / 100 - 1)
 		else:
-			if sensitiviting:
-				sensitiviting = false
+			if changing_setting:
+				changing_setting = false
 				$BongoOut.play()
-				$SensitivityAdjust.visible = false
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -199,7 +211,7 @@ func attachbox():
 	$Player/Cursor/Arrow.visible = false
 
 func camera_stuff():
-	if !sensitiviting:
+	if !changing_setting:
 		if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 			if camvelocity > 0:
 				camvelocity = 0.0
