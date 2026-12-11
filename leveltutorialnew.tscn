@@ -263,7 +263,7 @@ shape = SubResource("RectangleShape2D_x5sl8")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/SensitivityMoment" unique_id=1387778151]
 sprite_frames = SubResource("SpriteFrames_lkpkn")
 autoplay = "default"
-frame_progress = 0.3335512
+frame_progress = 0.9828649
 
 [node name="Label" type="Label" parent="Level/SensitivityMoment" unique_id=756120231]
 offset_left = -105.0

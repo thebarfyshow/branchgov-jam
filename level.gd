@@ -109,9 +109,9 @@ func _physics_process(_delta: float) -> void:
 					if TEMPORARY_camsens == 200:
 						$HolyFuckingShit.play()
 						cam_shake = 300.0
-						$SensitivityAdjust/Secret.visible = true
+						$SensitivityAdjust/Secret.visible = !$SensitivityAdjust/Secret.visible
 						TEMPORARY_camsens = 50
-						global.secretmode = true
+						global.secretmode = !global.secretmode
 				if Input.is_action_just_pressed(&"down"):
 					TEMPORARY_camsens = 100
 			$SensitivityAdjust/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, TEMPORARY_camsens / 100 - 1)
