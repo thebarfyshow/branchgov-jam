@@ -92,7 +92,10 @@ func _physics_process(_delta: float) -> void:
 		#		$Level.get_child(0).queue_free()
 	else: #if tutorial
 		if changing_setting:
-			$SettingAdjust/UI/Percentage.text = str(int(min(global.settings[current_setting],100)),"%")
+			if global.settings[current_setting] == 0:
+				$SettingAdjust/UI/Percentage.text = "...why?"
+			else:
+				$SettingAdjust/UI/Percentage.text = str(int(min(global.settings[current_setting],100)),"%")
 			$SettingAdjust/Fade.modulate.a = lerp($SettingAdjust/Fade.modulate.a,1.0,0.2)
 			$SettingAdjust/UI.position.y = lerp($SettingAdjust/UI.position.y,0.0,0.2)
 		else:
@@ -129,6 +132,8 @@ func _physics_process(_delta: float) -> void:
 				$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, float(global.settings[current_setting]) / 100 - 1)
 		else:
 			if changing_setting:
+				if global.settings[current_setting] > 100:
+					global.settings[current_setting] = 100.0
 				changing_setting = false
 				$BongoOut.play()
 	if $Player/Cursor/SoftlockPrevention.is_colliding():

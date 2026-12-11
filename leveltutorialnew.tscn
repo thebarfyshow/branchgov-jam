@@ -71,6 +71,9 @@ _data = {
 &"new_animation": SubResource("Animation_q8sxj")
 }
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8l7fg"]
+blend_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5sl8"]
 size = Vector2(128, 128)
 
@@ -238,6 +241,30 @@ texture = ExtResource("6_5h513")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Cliff" unique_id=1773213968]
 polygon = PackedVector2Array(-498, -135, 426, -170, 455, -83, 332, 28, -500, 43)
 
+[node name="Sprite2D2" type="Sprite2D" parent="Level/Cliff" unique_id=199003251]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(219.3703, 27.631905)
+rotation = 1.4777668
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Level/Cliff" unique_id=311989409]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(-158.55469, -151.31784)
+rotation = 1.4777668
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Level/Cliff" unique_id=1245956366]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(443.08447, -80.26424)
+rotation = 0.25997186
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
+
 [node name="Cliff2" type="StaticBody2D" parent="Level" unique_id=1425649146]
 position = Vector2(-100, -875.947)
 scale = Vector2(0.921, 0.76)
@@ -250,6 +277,30 @@ texture = ExtResource("6_5h513")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Level/Cliff2" unique_id=173925244]
 polygon = PackedVector2Array(-498, -135, 426, -170, 455, -83, 332, 28, -500, 43)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Level/Cliff2" unique_id=657431039]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(219.3703, 27.631905)
+rotation = 1.4777668
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Level/Cliff2" unique_id=1452228881]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(-158.55469, -151.31784)
+rotation = 1.4777668
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Level/Cliff2" unique_id=2123447553]
+modulate = Color(1, 1, 1, 0.21960784)
+material = SubResource("CanvasItemMaterial_8l7fg")
+position = Vector2(443.08447, -80.26424)
+rotation = 0.25997186
+scale = Vector2(0.3025141, 0.3998964)
+texture = ExtResource("18_qcvde")
 
 [node name="CameraSensitivity" type="Area2D" parent="Level" unique_id=2103654382]
 position = Vector2(1345, -763)
@@ -624,7 +675,7 @@ offset_top = 551.0
 offset_right = 1198.0
 offset_bottom = 586.0
 theme_override_fonts/font = ExtResource("5_pkuur")
-text = "(Instant)"
+text = "(Slow)"
 resize_font_to_fit = true
 
 [node name="Right" type="Label" parent="SettingAdjust/UI" unique_id=1153143981]
@@ -634,7 +685,7 @@ offset_top = 551.0
 offset_right = 1198.0
 offset_bottom = 586.0
 theme_override_fonts/font = ExtResource("5_pkuur")
-text = "(Cinematic)"
+text = "(Fast)"
 horizontal_alignment = 2
 resize_font_to_fit = true
 
