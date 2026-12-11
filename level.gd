@@ -15,28 +15,49 @@ var position_before_softlock: Vector2
 var camsegprev: float = -1
 var camsegmin: float = 170
 @export var tutorial: bool = false
+var height = 0
+var farthest_height = 0
+var segments = [
+	preload("res://segments/0.tscn"),
+	preload("res://segments/1.tscn"),
+	preload("res://segments/2.tscn"),
+	preload("res://segments/3.tscn"),
+	preload("res://segments/4.tscn"),
+	preload("res://segments/5.tscn"),
+	preload("res://segments/6.tscn"),
+	preload("res://segments/7.tscn"),
+]
 func _ready():
 	# mouse capturing moved to global autoload
 	if !tutorial:
-		# reminder that we have to replace this...
-		for i in 20:
-			if i > 0:
-				var segment_id = randi_range(0,7)
-				var b = load(str("res://segments/",segment_id,".tscn")).instantiate()
-				b.position.y = i*-700
-				$Level.add_child(b)
-		var scissors_height = -100
-		for i in 30:
-			var b = load("res://objects/scissors_line.tscn").instantiate()
-			b.direction = [-1,1].pick_random()
-			scissors_height -= randi_range(400,900)
-			b.position.y = scissors_height
-			$ScissorsLines.add_child(b)
+		pass
 	else:
 		$Camera2D/Locked/Clouds.visible = false
 		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	
+	#procedural stuff
+	height = int($Camera2D.position.y/700)
+	if height-2 < farthest_height:
+		farthest_height -= 1
+		var segment_id = randi_range(0,7)
+		var b = segments.pick_random().instantiate()
+		b.position.y = farthest_height*700
+		$Level.add_child(b)
+		var scissors_height = farthest_height*700
+		var s = preload("res://objects/scissors_line.tscn").instantiate()
+		s.direction = [-1,1].pick_random()
+		scissors_height -= randi_range(400,900)
+		s.position.y = scissors_height
+		if height < -8:
+			s.count = 3
+		elif height < -4:
+			s.count = 2
+		else:
+			s.count = 1
+		$ScissorsLines.add_child(s)
+		
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -80,20 +101,7 @@ func _physics_process(_delta: float) -> void:
 	$Camera2D/Locked/Clouds.region_rect.position.y = $Camera2D.position.y/6
 	$Camera2D/Locked/CloudsFar.region_rect.position.y = ($Camera2D.position.y/10)-700
 
-	# new generation code
-	var camsegpos: float = ceilf(($Camera2D.position.y - 700) / -640)
-	#print(camsegpos)
-	#if camsegpos != camsegprev:
-	#	# add new chunks
-	#	camsegmin = $Camera2D.position.y
-	#	var segment_id = randi_range(0, 7)
-	#	var b: Node2D = load(str("res://segments/", segment_id, ".tscn")).instantiate()
-	#	b.name = str(int(camsegpos))
-	#	b.position.y = camsegpos * -700
-	#	$Level.add_child(b)
-	#	if ceilf(($Camera2D.position.y - 700) / -640) > 4:
-	#		$Level.get_node(str(int(camsegpos) - 4)).queue_free()
-	camsegprev = camsegpos
+	
 
 func _input(event):
 	if event is InputEventMouseMotion:

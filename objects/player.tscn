@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b21xax5lq50uy" path="res://images/player/body.png" id="2_3rfka"]
 [ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="2_i825w"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_3rfka"]
-[ext_resource type="Texture2D" uid="uid://ixf02rlrvvia" path="res://images/player/eye.png" id="3_i8sra"]
+[ext_resource type="Texture2D" uid="uid://rwtwsfqg6mim" path="res://images/player/eye.png" id="3_i8sra"]
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="4_i8sra"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="5_4vq5b"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="6_3nfmf"]
@@ -188,8 +188,8 @@ _data = {
 &"RESET": SubResource("Animation_i8sra")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
-size = Vector2(48, 48)
+[sub_resource type="CircleShape2D" id="CircleShape2D_5pxul"]
+radius = 17.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8b0r0"]
 size = Vector2(72, 6)
@@ -231,7 +231,7 @@ libraries/ = SubResource("AnimationLibrary_4vq5b")
 autoplay = &"Move"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=971007594]
-shape = SubResource("RectangleShape2D_2orkt")
+shape = SubResource("CircleShape2D_5pxul")
 
 [node name="UpCheck" type="RayCast2D" parent="Cursor" unique_id=1598148452]
 target_position = Vector2(0, -32)
