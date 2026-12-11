@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://dfi2mplmkq658"]
+
+[ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_8uxvd"]
+[ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_y6hld"]
+[ext_resource type="Texture2D" uid="uid://ljeqw3hbw86j" path="res://images/props/bench.png" id="3_0wtbc"]
+[ext_resource type="Texture2D" uid="uid://d0kl36hv7wpwi" path="res://images/props/car_body.png" id="3_5hpga"]
+[ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="4_5hpga"]
+[ext_resource type="Texture2D" uid="uid://xmq243ayh1my" path="res://images/props/car_details.png" id="4_nb46o"]
+[ext_resource type="Texture2D" uid="uid://b1d02i8e23vrq" path="res://images/props/car_mirror.png" id="5_tgntg"]
+[ext_resource type="Texture2D" uid="uid://bkkvmqu5ondw" path="res://images/props/car_wheels.png" id="6_nb46o"]
+[ext_resource type="AudioStream" uid="uid://r8uogm3h0bnb" path="res://sounds/carhonk.wav" id="9_tgntg"]
+
+[node name="Car" type="Node2D" unique_id=574190451 groups=["car", "destructible"]]
+script = ExtResource("1_8uxvd")
+hardness = 500.0
+score_value = 600
+
+[node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
+
+[node name="1" type="RigidBody2D" parent="Chunks" unique_id=885659359 groups=["car"]]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_y6hld")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/1" unique_id=2074140824]
+clip_children = 1
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(-45, -72, -56, -32, -32, -13, -43, 15, -27, 41, -43, 46, -131, 41, -107, -58)
+
+[node name="color" type="Sprite2D" parent="Chunks/1/Polygon2D" unique_id=514360891]
+position = Vector2(0, -1.1967678e-05)
+scale = Vector2(0.3921569, 0.39215684)
+texture = ExtResource("3_5hpga")
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/1/Polygon2D/color" unique_id=2087671893]
+texture = ExtResource("4_nb46o")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/1" unique_id=940403097]
+position = Vector2(0.45498663, 0.7850038)
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(-50, -55, -71, -55, -106, -21, -105, 32, -32, 33, -43, 16, -32, -14, -55, -32)
+
+[node name="2" type="RigidBody2D" parent="Chunks" unique_id=2010715614 groups=["car"]]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_y6hld")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/2" unique_id=13881964]
+clip_children = 1
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(-45, -72, -56, -32, -32, -13, -43, 15, -27, 41, -27, 49, 40, 48, 23, 13, 37, -10, 12, -37, 34, -69, -14, -78)
+
+[node name="color" type="Sprite2D" parent="Chunks/2/Polygon2D" unique_id=475118797]
+position = Vector2(0, -1.1967678e-05)
+scale = Vector2(0.3921569, 0.39215684)
+texture = ExtResource("3_5hpga")
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/2/Polygon2D/color" unique_id=1149510791]
+texture = ExtResource("4_nb46o")
+
+[node name="color" type="Sprite2D" parent="Chunks/2/Polygon2D/color" unique_id=1920837766]
+texture = ExtResource("5_tgntg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/2" unique_id=84380540]
+position = Vector2(0.45498663, 0.7850038)
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(-50, -55, 24, -55, 12, -37, 37, -10, 23, 13, 32, 32, -33, 32, -43, 15, -32, -13, -56, -32)
+
+[node name="3" type="RigidBody2D" parent="Chunks" unique_id=444596438 groups=["car"]]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_y6hld")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/3" unique_id=1861617635]
+clip_children = 1
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(34, -69, 12, -37, 37, -10, 23, 13, 40, 48, 120, 53, 117, -13, 75, -49)
+
+[node name="color" type="Sprite2D" parent="Chunks/3/Polygon2D" unique_id=227921512]
+position = Vector2(0, -1.1967678e-05)
+scale = Vector2(0.3921569, 0.39215684)
+texture = ExtResource("3_5hpga")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Chunks/3/Polygon2D/color" unique_id=286167033]
+texture = ExtResource("4_nb46o")
+
+[node name="color" type="Sprite2D" parent="Chunks/3/Polygon2D/color" unique_id=1151766395]
+texture = ExtResource("5_tgntg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/3" unique_id=241507739]
+position = Vector2(0.45498663, 0.7850038)
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(12, -37, 25, -55, 35, -55, 103, -3, 105, 32, 32, 32, 23, 13, 37, -10)
+
+[node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=1260512062 groups=["car"]]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_y6hld")
+
+[node name="ColorRect" type="ColorRect" parent="Chunks/RigidBody2D5" unique_id=2060083939]
+clip_children = 1
+offset_left = -131.0
+offset_top = -7.0
+offset_right = -38.0
+offset_bottom = 84.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D5/ColorRect" unique_id=137581930]
+position = Vector2(131, 6.9999847)
+scale = Vector2(0.5, 0.4999999)
+texture = ExtResource("6_nb46o")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D5" unique_id=759638877]
+position = Vector2(-0.99999994, 1)
+scale = Vector2(1.27, 1.27)
+polygon = PackedVector2Array(-81, 11, -66, 8, -51, 16, -46, 31, -51, 47, -65, 54, -81, 52, -91, 39, -91, 23)
+
+[node name="RigidBody2D6" type="RigidBody2D" parent="Chunks" unique_id=287722047 groups=["car"]]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_y6hld")
+
+[node name="ColorRect" type="ColorRect" parent="Chunks/RigidBody2D6" unique_id=119959306]
+clip_children = 1
+offset_left = 35.0
+offset_top = -7.0
+offset_right = 132.0
+offset_bottom = 80.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D6/ColorRect" unique_id=123448814]
+position = Vector2(-35, 6.9999847)
+scale = Vector2(0.5, 0.4999999)
+texture = ExtResource("6_nb46o")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D6" unique_id=1625741306]
+position = Vector2(0, 1.0000001)
+scale = Vector2(1.275, 1.275)
+polygon = PackedVector2Array(44, 39, 54, 51, 70, 54, 85, 46, 90, 31, 85, 16, 71, 8, 54, 11, 45, 23)
+
+[node name="Main" type="Sprite2D" parent="." unique_id=965775291]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.5, 0.49999997)
+texture = ExtResource("3_0wtbc")
+
+[node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
+process_mode = 3
+stream = ExtResource("4_5hpga")
+volume_db = 4.0
+bus = &"SFX"
+
+[node name="Honk" type="AudioStreamPlayer2D" parent="." unique_id=965325476]
+process_mode = 3
+stream = ExtResource("9_tgntg")
+bus = &"SFX"

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_w4itg"]
 [ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="6_0eulp"]
 [ext_resource type="PackedScene" uid="uid://dy3gmgjj4s1p1" path="res://objects/trashcan.tscn" id="7_wmgud"]
+[ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="8_wkfg1"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -44,4 +45,9 @@ spawn_chance = 2
 [node name="Trash Can" parent="PickRandom" unique_id=617134908 instance=ExtResource("7_wmgud")]
 position = Vector2(0, -56)
 rotation = 0.1430121
+spawn_chance = 2
+
+[node name="Car" parent="PickRandom" unique_id=2058683480 instance=ExtResource("8_wkfg1")]
+position = Vector2(-5, -58)
+rotation = 0.09531755
 spawn_chance = 2

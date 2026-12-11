@@ -12,8 +12,32 @@ const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
 
 var type = 0
 func _ready() -> void:
-	$Main.visible = true
-	$Chunks.modulate.a = 0.0
+	randomize()
+	if is_in_group("car"):
+		$Chunks.modulate.a = 1.0
+		$Main.visible = false
+		var car_color = [
+			Color(1.0, 0.629, 0.629, 1.0),
+			Color(1.0, 0.986, 0.629, 1.0),
+			Color(0.452, 0.844, 0.495, 1.0),
+			Color(0.629, 0.957, 1.0, 1.0),
+			Color(0.632, 0.629, 1.0, 1.0),
+			Color(0.954, 0.629, 1.0, 1.0),
+			Color(1.0, 1.0, 1.0, 1.0),
+			Color(0.719, 0.719, 0.719, 1.0),
+			Color(0.445, 0.445, 0.445, 1.0),
+			Color(0.293, 0.293, 0.293, 1.0),
+			Color(0.613, 0.473, 0.34, 1.0),
+			Color(0.547, 0.25, 0.25, 1.0),
+			Color(0.656, 0.349, 0.349, 1.0)
+		].pick_random()
+		for i in [$"Chunks/1/Polygon2D/color",$"Chunks/2/Polygon2D/color",$"Chunks/2/Polygon2D/color/color",$"Chunks/3/Polygon2D/color",$"Chunks/3/Polygon2D/color/color"]:
+			i.self_modulate = car_color
+	
+	else:
+		$Main.visible = true
+		$Chunks.modulate.a = 0.0
+	
 	if spawn_chance > 1:
 		if randi_range(1,spawn_chance) != 1:
 			queue_free()

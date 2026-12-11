@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="2_5s5hy"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="2_pl3an"]
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_pl3an"]
+[ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="6_y76gx"]
 
 [node name="Segment" type="Node2D" unique_id=532789537]
 
@@ -44,3 +45,7 @@ spawn_chance = 2
 [node name="Lamppost" parent="PickRandom2" unique_id=1390426072 instance=ExtResource("2_4mcio")]
 position = Vector2(-8, -160)
 spawn_chance = 2
+
+[node name="Car" parent="PickRandom2" unique_id=992841928 instance=ExtResource("6_y76gx")]
+position = Vector2(8, -56)
+rotation = 0.22447078
