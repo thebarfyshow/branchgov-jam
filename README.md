@@ -2,6 +2,13 @@ Used resources:
 - [Ropesim](https://github.com/mphe/GDNative-Ropesim)
 - http://www.nonscandinavia.com/silhouettes
 - https://unsplash.com/photos/brown-corrugated-cardboard-texture-background-l29EA7qvSoI
+- https://www.texturecan.com/details/513/
+- https://www.texturecan.com/details/620/
 - Freesound
 - - https://freesound.org/people/mglennsound/sounds/678545
 - - https://freesound.org/people/falcospizaetus/sounds/489993
+- Pixabay
+- - https://pixabay.com/sound-effects/nature-rock-smash-6304/
+- - https://pixabay.com/sound-effects/film-special-effects-wood-smash-3-170418/
+- - https://pixabay.com/sound-effects/household-box-crash-106687/
+- - https://pixabay.com/sound-effects/city-boedie-alfa-romeo-mito-honking-car-horn-7138/
