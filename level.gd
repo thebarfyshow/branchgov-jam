@@ -12,11 +12,13 @@ var otherframe = false
 var boxdetached: bool
 var box_pos: Vector2
 var position_before_softlock: Vector2
-var camsegprev: float = -1
-var camsegmin: float = 170
-@export var tutorial: bool = false
-var height = 0
-var farthest_height = 0
+var lowestcamera: float = 170
+@export var tutorial: bool = false # fsdfsdf
+var height: int = 0
+var prevheight: int = -1
+var heightofs: int = 0
+var prevheightofs: int
+#var farthest_height = 0
 var segments = [
 	preload("res://segments/0.tscn"),
 	preload("res://segments/1.tscn"),
@@ -28,6 +30,7 @@ var segments = [
 	preload("res://segments/7.tscn"),
 ]
 func _ready():
+	print("fuck\nfuck\nfuck\nfuck\nfuck\n")
 	# mouse capturing moved to global autoload
 	if !tutorial:
 		pass
@@ -39,28 +42,53 @@ func _physics_process(_delta: float) -> void:
 
 	#procedural stuff
 	if !tutorial:
-		height = int($Camera2D.position.y/700)
-		if height-2 < farthest_height:
-			farthest_height -= 1
-			var b = segments.pick_random().instantiate()
-			b.position.y = farthest_height*700
-			$Level.add_child(b)
-			var scissors_height = farthest_height*700
-			var s = preload("res://objects/scissors_line.tscn").instantiate()
-			s.direction = [-1,1].pick_random()
-			scissors_height -= randi_range(400,900)
-			s.position.y = scissors_height
-			if height < -8:
-				s.count = 3
-			elif height < -4:
-				s.count = 2
-			else:
-				s.count = 1
-			$ScissorsLines.add_child(s)
-			if height < -1:
-				$Level.get_child(0).queue_free()
-
-
+		height = mini(int(($Camera2D.position.y - 720) / 4200), height)
+		heightofs = mini(int(($Camera2D.position.y + 720) / 4200), heightofs)
+		if heightofs != prevheightofs:
+			for i: int in range(6):
+				$Level.get_child(i).queue_free()
+				$ScissorsLines.get_child(i).queue_free()
+			lowestcamera = $Camera2D.position.y + 500
+			print("removed old chunk")
+		prevheightofs = heightofs
+		if height != prevheight:
+			for i: int in range(6):
+				var b = segments.pick_random().instantiate()
+				b.position.y = (height - 1) * 4200 + 720 * i
+				$Level.add_child(b)
+				var s = preload("res://objects/scissors_line.tscn").instantiate()
+				s.direction = [-1, 1].pick_random()
+				s.position.y = height * 4200 - 720 * i + randi_range(-300, 300)
+				if height < -8:
+					s.count = 3
+				elif height < -4:
+					s.count = 2
+				else:
+					s.count = 1
+				$ScissorsLines.add_child(s)
+			print("generated new chunk")
+		prevheight = height
+		# OLD GENERATION SYSTEM: generates all segments individually instead of chunking them
+		#height = int($Camera2D.position.y/700)
+		#if height-2 < farthest_height:
+		#	farthest_height -= 1
+		#	var b = segments.pick_random().instantiate()
+		#	b.position.y = farthest_height*700
+		#	$Level.add_child(b)
+		#	var scissors_height = farthest_height*700
+		#	var s = preload("res://objects/scissors_line.tscn").instantiate()
+		#	s.direction = [-1,1].pick_random()
+		#	scissors_height -= randi_range(400,900)
+		#	s.position.y = scissors_height
+		#	if height < -8:
+		#		s.count = 3
+		#	elif height < -4:
+		#		s.count = 2
+		#	else:
+		#		s.count = 1
+		#	$ScissorsLines.add_child(s)
+		#	if height < -1:
+		#		$Level.get_child(0).queue_free()
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -164,9 +192,9 @@ func camera_stuff():
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
-	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,camsegmin)
+	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,lowestcamera)
 
-	if $Camera2D.position.y == camsegmin:
+	if $Camera2D.position.y == lowestcamera:
 		if camvelocity > 0.0:
 			camvelocity = 0.0
 	if cam_shake > 0.0:
