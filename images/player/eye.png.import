@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsubvudt5hhk7"
-path="res://.godot/imported/eyeopen.png-8883ddb0c4b0e22525a3594a0abeb57e.ctex"
+uid="uid://ixf02rlrvvia"
+path="res://.godot/imported/eye.png-4e5cfa1c51edc0bc72f5b63c0cf21952.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/player/eyeopen.png"
-dest_files=["res://.godot/imported/eyeopen.png-8883ddb0c4b0e22525a3594a0abeb57e.ctex"]
+source_file="res://images/player/eye.png"
+dest_files=["res://.godot/imported/eye.png-4e5cfa1c51edc0bc72f5b63c0cf21952.ctex"]
 
 [params]
 

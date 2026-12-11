@@ -69,6 +69,9 @@ func _physics_process(_delta: float) -> void:
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
+	
+	mouse_vel = $Player/Cursor.position - mouse_prev
+	mouse_prev = $Player/Cursor.position
 	$UI/UI/Combobar.value = global.combotimer
 
 	if boxdetached:

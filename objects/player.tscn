@@ -1,12 +1,192 @@
 [gd_scene format=3 uid="uid://d3v2s5jumhnbc"]
 
-[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="1_3rerk"]
 [ext_resource type="Script" uid="uid://ns1i5qy7vdhd" path="res://objects/player.gd" id="1_i825w"]
+[ext_resource type="Texture2D" uid="uid://b21xax5lq50uy" path="res://images/player/body.png" id="2_3rfka"]
 [ext_resource type="Texture2D" uid="uid://dbl7yb3ob68y6" path="res://images/ui/arrow.png" id="2_i825w"]
 [ext_resource type="Script" uid="uid://brklaoabvl73l" path="res://addons/ropesim/RopeAnchor.gd" id="3_3rfka"]
+[ext_resource type="Texture2D" uid="uid://ixf02rlrvvia" path="res://images/player/eye.png" id="3_i8sra"]
 [ext_resource type="SpriteFrames" uid="uid://cvc385rm0g3h4" path="res://images/box/sf.tres" id="4_i8sra"]
 [ext_resource type="AudioStream" uid="uid://c703ew0ntvg27" path="res://sounds/box/hit1.wav" id="5_4vq5b"]
 [ext_resource type="Script" uid="uid://b2shq2gjd4fvt" path="res://addons/ropesim/Rope.gd" id="6_3nfmf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rfka"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(0, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8sra"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(338, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vq5b"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(676, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3nfmf"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(1014, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42cpl"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(1352, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqq2l"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(1690, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r673r"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(2028, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqnmn"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(2366, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5esnd"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(2704, 0, 338, 348)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w1o2u"]
+atlas = ExtResource("2_3rfka")
+region = Rect2(3042, 0, 338, 348)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2sux5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rfka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8sra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vq5b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3nfmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42cpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqq2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r673r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqnmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5esnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w1o2u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
+
+[sub_resource type="Animation" id="Animation_4vq5b"]
+resource_name = "Eye"
+length = 4.0
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6666667, 1.4166666, 2.5833333, 3.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [1, 1, 1, 1]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../..")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.75, 1.5, 2.6666665, 3.3333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"blink"
+}, {
+"args": [],
+"method": &"blink"
+}, {
+"args": [],
+"method": &"blink"
+}, {
+"args": [],
+"method": &"blink"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_3nfmf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3nfmf"]
+_data = {
+&"Eye": SubResource("Animation_4vq5b"),
+&"RESET": SubResource("Animation_3nfmf")
+}
+
+[sub_resource type="Animation" id="Animation_3rfka"]
+resource_name = "Move"
+length = 0.41666666
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20833333, 0.41666666),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(17, 5), Vector2(17, -5), Vector2(17, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_i8sra"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(17, -10.000001)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4vq5b"]
+_data = {
+&"Move": SubResource("Animation_3rfka"),
+&"RESET": SubResource("Animation_i8sra")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
 size = Vector2(48, 48)
@@ -31,10 +211,24 @@ position = Vector2(-98, 121)
 collision_layer = 2
 collision_mask = 2
 
-[node name="Sprite2D" type="Sprite2D" parent="Cursor" unique_id=1600450447]
-position = Vector2(0, 6.6161156e-06)
-scale = Vector2(0.375, 0.37499985)
-texture = ExtResource("1_3rerk")
+[node name="Dird" type="AnimatedSprite2D" parent="Cursor" unique_id=1037272538]
+z_index = 1
+position = Vector2(17, -10.000001)
+scale = Vector2(0.33039224, 0.33039224)
+sprite_frames = SubResource("SpriteFrames_2sux5")
+autoplay = "default"
+
+[node name="Eye" type="Sprite2D" parent="Cursor/Dird" unique_id=872517298]
+texture = ExtResource("3_i8sra")
+hframes = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cursor/Dird/Eye" unique_id=1819199992]
+libraries/ = SubResource("AnimationLibrary_3nfmf")
+autoplay = &"Eye"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cursor/Dird" unique_id=198185236]
+libraries/ = SubResource("AnimationLibrary_4vq5b")
+autoplay = &"Move"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cursor" unique_id=971007594]
 shape = SubResource("RectangleShape2D_2orkt")

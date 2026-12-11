@@ -1,7 +1,15 @@
 extends Node
 
-
-
+func _ready() -> void:
+	$Cursor/Dird/Eye.frame = 0
+	
+func _physics_process(delta: float) -> void:
+	$Cursor/Dird/Eye.position.y = lerp($Cursor/Dird/Eye.position.y,0.0,0.1)
+	$Cursor/Dird.rotation_degrees = lerp($Cursor/Dird.rotation_degrees,$"..".mouse_vel.x*2,0.1)
 
 func _on_box_area_body_entered(body: Node2D) -> void:
 	$"..".box_area_entered(body)
+
+func blink():
+	$Cursor/Dird/Eye.frame = [0,2,3].pick_random()
+	$Cursor/Dird/Eye.position.y = -3
