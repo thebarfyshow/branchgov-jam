@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://1t2vmtyi4jco" path="res://level.gd" id="1_8uh7m"]
 [ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_42xju"]
 [ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="5_5pxul"]
-[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="9_8cye3"]
+[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
 [ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="10_aicyk"]
@@ -225,9 +225,9 @@ texture = ExtResource("14_4c15r")
 
 [node name="Score" type="RichTextLabel" parent="UI/UI" unique_id=1018805778]
 offset_left = 24.0
-offset_top = 44.000004
+offset_top = 24.0
 offset_right = 1284.0
-offset_bottom = 157.0
+offset_bottom = 137.0
 rotation = -0.062818624
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
 theme_override_constants/shadow_outline_size = -22
@@ -236,18 +236,20 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/normal_font = ExtResource("17_v7sqt")
 theme_override_font_sizes/normal_font_size = 57
 text = "0"
+metadata/_edit_use_anchors_ = true
 
 [node name="Combobar" type="TextureProgressBar" parent="UI/UI" unique_id=943028963]
 offset_left = 25.0
-offset_top = 116.0
+offset_top = 96.0
 offset_right = 557.0
-offset_bottom = 204.0
+offset_bottom = 184.0
 rotation = -0.062357873
 scale = Vector2(0.525225, 0.525225)
 max_value = 180.0
 value = 19.0
 texture_under = ExtResource("12_8b0r0")
 texture_progress = ExtResource("13_h6smj")
+metadata/_edit_use_anchors_ = true
 
 [node name="Combo" type="RichTextLabel" parent="UI/UI/Combobar" unique_id=1810487770]
 layout_mode = 0
@@ -266,13 +268,14 @@ theme_override_font_sizes/normal_font_size = 30
 text = "Combo"
 scroll_active = false
 horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Tape" type="Node2D" parent="UI/UI" unique_id=925880585]
 
 [node name="Sprite2D" type="Sprite2D" parent="UI/UI/Tape" unique_id=1217991448]
 modulate = Color(1, 1, 1, 0.3882353)
 material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(287, 121.00001)
+position = Vector2(287, 101)
 rotation = -0.12915365
 scale = Vector2(0.3025141, 0.3998964)
 texture = ExtResource("14_h6smj")
@@ -280,7 +283,7 @@ texture = ExtResource("14_h6smj")
 [node name="Sprite2D2" type="Sprite2D" parent="UI/UI/Tape" unique_id=1840361928]
 modulate = Color(1, 1, 1, 0.3882353)
 material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(34, 140)
+position = Vector2(34, 120)
 rotation = -0.12915365
 scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
@@ -291,14 +294,15 @@ position = Vector2(225.00002, 17)
 scale = Vector2(0.81572866, 0.81572866)
 
 [node name="TimeBar" type="TextureProgressBar" parent="UI/TimerUI" unique_id=863239494]
-offset_left = 987.99994
-offset_top = 17.0
+offset_left = 988.0
+offset_top = 37.0
 offset_right = 1520.0
-offset_bottom = 105.0
+offset_bottom = 125.0
 rotation = 0.0759206
 scale = Vector2(0.525225, 0.525225)
-max_value = 180.0
-value = 19.0
+max_value = 121.0
+step = 0.0
+value = 121.0
 texture_under = ExtResource("12_8b0r0")
 texture_progress = ExtResource("13_h6smj")
 
@@ -316,7 +320,7 @@ theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/normal_font = ExtResource("17_v7sqt")
 theme_override_font_sizes/normal_font_size = 40
-text = "Time Left"
+text = "2:00"
 scroll_active = false
 horizontal_alignment = 1
 
@@ -327,7 +331,7 @@ rotation = 0.13827847
 [node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=418948097]
 modulate = Color(1, 1, 1, 0.3882353)
 material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(294.65952, 56.928055)
+position = Vector2(294.66, 76.928)
 rotation = -0.07544466
 scale = Vector2(0.3025141, 0.3998964)
 texture = ExtResource("14_h6smj")
@@ -335,7 +339,7 @@ texture = ExtResource("14_h6smj")
 [node name="Sprite2D2" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=54563287]
 modulate = Color(1, 1, 1, 0.3882353)
 material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(41.481068, 65.91148)
+position = Vector2(41.481, 85.911)
 rotation = -0.07240777
 scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
@@ -344,14 +348,14 @@ flip_h = true
 [node name="Sprite2D3" type="Sprite2D" parent="UI/TimerUI/Tape" unique_id=191786626]
 modulate = Color(1, 1, 1, 0.3882353)
 material = SubResource("CanvasItemMaterial_8b0r0")
-position = Vector2(-20.76825, 71.4177)
+position = Vector2(-20.768, 91.418)
 rotation = 0.3627028
 scale = Vector2(0.3133468, 0.3133468)
 texture = ExtResource("14_h6smj")
 flip_h = true
 
 [node name="Sprite2D" type="Sprite2D" parent="UI/TimerUI" unique_id=1072277799]
-position = Vector2(941.4895, 35.55104)
+position = Vector2(941.49, 55.551)
 scale = Vector2(0.6318228, 0.6318228)
 texture = ExtResource("20_v7sqt")
 

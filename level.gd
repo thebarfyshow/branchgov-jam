@@ -106,8 +106,8 @@ func _physics_process(_delta: float) -> void:
 func _input(event):
 	if event is InputEventMouseMotion:
 		$Player/Cursor.velocity = event.relative*100
-		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-8000,8000)
-		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-8000,8000)
+		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-16000,16000)
+		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-16000,16000)
 
 func detachbox():
 	boxdetached = true

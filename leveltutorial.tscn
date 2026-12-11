@@ -8,7 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="11_tq8qa"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="12_7n5kp"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="13_ukhy2"]
-[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://score.gd" id="14_vmpba"]
+[ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="14_vmpba"]
 [ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="15_watxi"]
 [ext_resource type="Texture2D" uid="uid://s2phkfm6ns7f" path="res://images/ui/speedlines.png" id="16_fc8i4"]
 [ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="17_qogmq"]

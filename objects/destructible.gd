@@ -77,6 +77,7 @@ func _physics_process(_delta: float) -> void:
 		show_hit_score.z_index = 5
 		show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
 		show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
+		show_hit_score.get_node("HitScore").add_theme_font_size_override("normal_font_size", 84)
 		get_tree().current_scene.add_child(show_hit_score)
 
 		if original_destroycount > 3:

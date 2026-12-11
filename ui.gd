@@ -3,10 +3,19 @@ extends CanvasLayer
 @onready var score_ui: RichTextLabel = $UI/Score
 @onready var combo_ui: RichTextLabel = $UI/Combobar/Combo
 
+@onready var timer_bar_ui: TextureProgressBar = $TimerUI/TimeBar
+@onready var timer_ui: RichTextLabel = $TimerUI/TimeBar/Time
+
 var prev_score := 0
 var score_text := 0.0
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+var time_left: float = 121
+var minutes: int = 0
+var seconds: int = 0
+
 func _physics_process(_delta: float) -> void:
+	
+	# Score and combo
 	score_text = lerp(score_text,float(global.score),0.2)
 	score_ui.text = str(ceili(score_text))
 	combo_ui.text = ""
@@ -14,8 +23,10 @@ func _physics_process(_delta: float) -> void:
 		combo_ui.text = "Combo x" + str(global.combo)
 	if global.combo >= 10:
 		combo_ui.text = "Combo x" + str(global.combo) + "!"
-	if global.combo >= 20:
+	if global.combo >= 25:
 		combo_ui.text = "Combo x" + str(global.combo) + "!!!"
+	if global.combo >= 50:
+		combo_ui.text = "Combo x" + str(global.combo) + "!!!!!"
 	if global.score != prev_score:
 		$UI.position.y = -10
 	prev_score = global.score
@@ -23,3 +34,14 @@ func _physics_process(_delta: float) -> void:
 	$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
 	$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
 	$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
+	
+	# Timer
+	time_left -= _delta
+	minutes = int(time_left) / 60
+	seconds = int(time_left) % 60
+	timer_bar_ui.value = time_left
+	timer_ui.text = "%d:%02d" % [minutes, seconds]
+	if time_left < 31:
+		timer_ui.add_theme_color_override("default_color", Color.RED)
+	if time_left < 0:
+		timer_ui.text = "Time up!"
