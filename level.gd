@@ -36,13 +36,12 @@ func _ready():
 		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	
+
 	#procedural stuff
 	if !tutorial:
 		height = int($Camera2D.position.y/700)
 		if height-2 < farthest_height:
 			farthest_height -= 1
-			var segment_id = randi_range(0,7)
 			var b = segments.pick_random().instantiate()
 			b.position.y = farthest_height*700
 			$Level.add_child(b)
@@ -58,7 +57,10 @@ func _physics_process(_delta: float) -> void:
 			else:
 				s.count = 1
 			$ScissorsLines.add_child(s)
-		
+			if height < -1:
+				$Level.get_child(0).queue_free()
+
+
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -91,7 +93,7 @@ func _physics_process(_delta: float) -> void:
 	box_vel = $Player/Box.position - box_prev
 	box_prev = $Player/Box.position
 	box_prev_vel = box_vel
-	
+
 	mouse_vel = $Player/Cursor.position - mouse_prev
 	mouse_prev = $Player/Cursor.position
 	$UI/UI/Combobar.value = global.combotimer
@@ -102,7 +104,7 @@ func _physics_process(_delta: float) -> void:
 	$Camera2D/Locked/Clouds.region_rect.position.y = $Camera2D.position.y/6
 	$Camera2D/Locked/CloudsFar.region_rect.position.y = ($Camera2D.position.y/10)-700
 
-	
+
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -136,7 +138,7 @@ func attachbox():
 	box_prev_vel = Vector2.ZERO
 	box_vel = Vector2.ZERO
 	$Player/Cursor/Arrow.visible = false
-	
+
 func camera_stuff():
 	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 		if camvelocity > 0:

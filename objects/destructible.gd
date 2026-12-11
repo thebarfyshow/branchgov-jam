@@ -33,11 +33,11 @@ func _ready() -> void:
 		].pick_random()
 		for i in [$"Chunks/1/Polygon2D/color",$"Chunks/2/Polygon2D/color",$"Chunks/2/Polygon2D/color/color",$"Chunks/3/Polygon2D/color",$"Chunks/3/Polygon2D/color/color"]:
 			i.self_modulate = car_color
-	
+
 	else:
 		$Main.visible = true
 		$Chunks.modulate.a = 0.0
-	
+
 	if spawn_chance > 1:
 		if randi_range(1,spawn_chance) != 1:
 			queue_free()

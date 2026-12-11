@@ -14,7 +14,7 @@ var minutes: int = 0
 var seconds: int = 0
 
 func _physics_process(_delta: float) -> void:
-	
+
 	# Score and combo
 	score_text = lerp(score_text,float(global.score),0.2)
 	score_ui.text = str(ceili(score_text))
@@ -34,10 +34,10 @@ func _physics_process(_delta: float) -> void:
 	$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
 	$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
 	$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
-	
+
 	# Timer
 	time_left -= _delta
-	minutes = int(time_left) / 60
+	minutes = int(floor(time_left) / 60)
 	seconds = int(time_left) % 60
 	timer_bar_ui.value = time_left
 	timer_ui.text = "%d:%02d" % [minutes, seconds]
