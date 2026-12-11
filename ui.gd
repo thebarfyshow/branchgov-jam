@@ -27,6 +27,8 @@ func _physics_process(_delta: float) -> void:
 		combo_ui.text = "Combo x" + str(global.combo) + "!!!"
 	if global.combo >= 50:
 		combo_ui.text = "Combo x" + str(global.combo) + "!!!!!"
+	if global.combo >= 100:
+		combo_ui.text = "Combo x" + str(global.combo) + "!?!?!"
 	if global.score != prev_score:
 		$UI.position.y = -10
 	prev_score = global.score
