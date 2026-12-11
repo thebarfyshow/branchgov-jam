@@ -1,0 +1,72 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://orss240ukmmh"]
+
+[ext_resource type="Texture2D" uid="uid://3duekq13q2ap" path="res://images/ui/tutorialicons.png" id="1_o6b21"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6b21"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(0, 0, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tc8nu"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(561, 0, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nhj5"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(1122, 0, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2kjn"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(1683, 0, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he627"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(0, 240, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o5leo"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(561, 240, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kclhn"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(1122, 240, 561, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb5o3"]
+atlas = ExtResource("1_o6b21")
+region = Rect2(1683, 240, 561, 240)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6b21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tc8nu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nhj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2kjn")
+}],
+"loop": 1,
+"name": &"movement",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he627")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o5leo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kclhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bb5o3")
+}],
+"loop": 1,
+"name": &"scrolling",
+"speed": 12.0
+}]

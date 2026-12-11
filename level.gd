@@ -29,6 +29,8 @@ var segments = [
 	preload("res://segments/6.tscn"),
 	preload("res://segments/7.tscn"),
 ]
+var sensitiviting: bool
+var TEMPORARY_camsens: float = 50
 func _ready():
 	print("fuck\nfuck\nfuck\nfuck\nfuck\n")
 	# mouse capturing moved to global autoload
@@ -90,6 +92,33 @@ func _physics_process(_delta: float) -> void:
 		#	$ScissorsLines.add_child(s)
 		#	if height < -1:
 		#		$Level.get_child(0).queue_free()
+	else:
+		if $Level/SensitivityMoment.get_overlapping_bodies():
+			if !sensitiviting:
+				sensitiviting = true
+				$BongoIn.play()
+				$SensitivityAdjust.visible = true
+				camvelocity = 0.0
+			TEMPORARY_camsens = max(TEMPORARY_camsens + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
+			$SensitivityAdjust/TextureProgressBar.value = lerpf($SensitivityAdjust/TextureProgressBar.value, TEMPORARY_camsens, 0.25)
+			print(TEMPORARY_camsens)
+			if TEMPORARY_camsens > 100:
+				if Input.is_action_just_pressed(&"up"):
+					$Beep.pitch_scale = TEMPORARY_camsens / 100
+					$Beep.play()
+					if TEMPORARY_camsens == 200:
+						$HolyFuckingShit.play()
+						cam_shake = 300.0
+						$SensitivityAdjust/Secret.visible = true
+						TEMPORARY_camsens = 50
+				if Input.is_action_just_pressed(&"down"):
+					TEMPORARY_camsens = 100
+			$SensitivityAdjust/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, TEMPORARY_camsens / 100 - 1)
+		else:
+			if sensitiviting:
+				sensitiviting = false
+				$BongoOut.play()
+				$SensitivityAdjust.visible = false
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -169,20 +198,21 @@ func attachbox():
 	$Player/Cursor/Arrow.visible = false
 
 func camera_stuff():
-	if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
-		if camvelocity > 0:
-			camvelocity = 0.0
-		camvelocity -= 8
-	elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
-		if camvelocity < 0:
-			camvelocity = 0.0
-		camvelocity += 8
+	if !sensitiviting:
+		if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
+			if camvelocity > 0:
+				camvelocity = 0.0
+			camvelocity -= 8
+		elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
+			if camvelocity < 0:
+				camvelocity = 0.0
+			camvelocity += 8
 
-	# For keyboard users, holding the key keeps moving the camera
-	if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
-		camvelocity -= 1.5
-	if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
-		camvelocity += 1.5
+		# For keyboard users, holding the key keeps moving the camera
+		if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
+			camvelocity -= 1.5
+		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
+			camvelocity += 1.5
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
