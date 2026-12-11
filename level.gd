@@ -32,7 +32,6 @@ var segments = [
 var changing_setting: bool
 var current_setting := "camera_sensitivity"
 func _ready():
-	print("fuck\nfuck\nfuck\nfuck\nfuck\n")
 	# mouse capturing moved to global autoload
 	if !tutorial:
 		pass
@@ -179,7 +178,7 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event):
 	if event is InputEventMouseMotion:
-		$Player/Cursor.velocity = event.relative*100
+		$Player/Cursor.velocity = event.relative * 100 * global.settings["mouse_sensitivity"] / 50
 		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-16000,16000)
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-16000,16000)
 
@@ -215,17 +214,17 @@ func camera_stuff():
 		if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 			if camvelocity > 0:
 				camvelocity = 0.0
-			camvelocity -= 8
+			camvelocity -= 8 * global.settings["camera_sensitivity"] / 50
 		elif Input.is_action_just_pressed("down") and not Input.is_action_pressed("up"):
 			if camvelocity < 0:
 				camvelocity = 0.0
-			camvelocity += 8
+			camvelocity += 8 * global.settings["camera_sensitivity"] / 50
 
 		# For keyboard users, holding the key keeps moving the camera
 		if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
-			camvelocity -= 1.5
+			camvelocity -= 1.5 * global.settings["camera_sensitivity"] / 50
 		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
-			camvelocity += 1.5
+			camvelocity += 1.5 * global.settings["camera_sensitivity"] / 50
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
