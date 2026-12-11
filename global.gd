@@ -12,10 +12,13 @@ var settings = {
 	"camera_sensitivity":50.0,
 	"mouse_sensitivity":50.0
 }
+
 var secretmode = false
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
+
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("click"):
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -29,20 +32,23 @@ func _physics_process(_delta: float) -> void:
 		get_tree().paused = false
 		$/root/Level/Player/Rope.pause = false
 
-	combomult = 1 + combo * 0.2
-
-	if combotimer > 0:
-		combotimer -= 1
-	if combotimer == 0 and combo > 0:
-		combo = 0
-		$/root/Level.whencombobreaks()
-		print("Timer expired! Combo ended.")
 	# convenient
 	if Input.is_action_just_pressed(&"debug"):
 		if is_equal_approx($/root/Level/Camera2D.zoom.x, 0.65):
 			$/root/Level/Camera2D.zoom = Vector2(0.25, 0.25)
-		else:
-			$/root/Level/Camera2D.zoom = Vector2(0.65, 0.65)
+	else:
+		$/root/Level/Camera2D.zoom = Vector2(0.65, 0.65)
 
 	if i_frames > 0:
 		i_frames -= 1
+
+	if get_tree().current_scene.scene_file_path == "res://level.tscn":
+
+		combomult = 1 + combo * 0.2
+
+		if combotimer > 0:
+			combotimer -= 1
+		if combotimer == 0 and combo > 0:
+			combo = 0
+			$/root/Level.whencombobreaks()
+			print("Timer expired! Combo ended.")

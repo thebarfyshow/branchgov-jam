@@ -65,20 +65,21 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
 
-		global.score += int(snappedi((score_value * global.combomult), 10))
-		print("Multiplier: " + str(global.combomult))
-		print("Object Score: " + str(int(score_value * global.combomult)))
-		global.combo += 1
-		$/root/Level.spawncrowd()
-		global.combotimer = 180
+		if get_tree().current_scene.scene_file_path == "res://level.tscn":
+			global.score += int(snappedi((score_value * global.combomult), 10))
+			print("Multiplier: " + str(global.combomult))
+			print("Object Score: " + str(int(score_value * global.combomult)))
+			global.combo += 1
+			$/root/Level.spawncrowd()
+			global.combotimer = 180
 
-		var show_hit_score = hit_score_anim_scene.instantiate()
-		show_hit_score.global_position = global_position
-		show_hit_score.z_index = 5
-		show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
-		show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
-		show_hit_score.get_node("HitScore").add_theme_font_size_override("normal_font_size", 84)
-		get_tree().current_scene.add_child(show_hit_score)
+			var show_hit_score = hit_score_anim_scene.instantiate()
+			show_hit_score.global_position = global_position
+			show_hit_score.z_index = 5
+			show_hit_score.get_node("HitScore").text = str(int(snappedi((score_value * global.combomult), 10)))
+			show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
+			show_hit_score.get_node("HitScore").add_theme_font_size_override("normal_font_size", 84)
+			get_tree().current_scene.add_child(show_hit_score)
 
 		if original_destroycount > 3:
 			global.freezeframes = 2
