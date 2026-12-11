@@ -203,11 +203,11 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5j5c"]
 normal = Vector2(-1, 0)
 
-[node name="Player" type="Node" unique_id=1635092600]
+[node name="Player" type="Node2D" unique_id=576878153]
 script = ExtResource("1_i825w")
 
 [node name="Cursor" type="CharacterBody2D" parent="." unique_id=1920800984]
-position = Vector2(-98, 121)
+position = Vector2(642, 271)
 collision_layer = 2
 collision_mask = 2
 
@@ -254,7 +254,7 @@ collision_mask = 7
 hit_from_inside = true
 
 [node name="RopeVaguebox" type="Marker2D" parent="." unique_id=1268046148]
-position = Vector2(-98, 193)
+position = Vector2(642, 343)
 rotation = 1.5707964
 script = ExtResource("3_3rfka")
 apply_angle = true
@@ -270,7 +270,7 @@ debug_color = Color(0.9949911, 0, 0.22060123, 0.41960785)
 
 [node name="Box" type="Marker2D" parent="." unique_id=145556795]
 z_index = 1
-position = Vector2(-98, 271)
+position = Vector2(642, 421)
 rotation = 1.5707964
 script = ExtResource("3_3rfka")
 apply_angle = true
@@ -298,7 +298,7 @@ scale = Vector2(1.2602684, 1.2602684)
 shape = SubResource("RectangleShape2D_8cye3")
 
 [node name="Rope" type="Node2D" parent="." unique_id=806312104]
-position = Vector2(-98, 121)
+position = Vector2(642, 271)
 script = ExtResource("6_3nfmf")
 num_segments = 25
 rope_length = 150.0

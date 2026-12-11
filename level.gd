@@ -49,6 +49,7 @@ func _physics_process(_delta: float) -> void:
 				$Level.get_child(i).queue_free()
 				$ScissorsLines.get_child(i).queue_free()
 			lowestcamera = $Camera2D.position.y + 500
+			$SaveArea.position.y = lowestcamera + 556
 			print("removed old chunk")
 		prevheightofs = heightofs
 		if height != prevheight:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1t2vmtyi4jco" path="res://level.gd" id="1_8uh7m"]
 [ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_42xju"]
 [ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="5_5pxul"]
+[ext_resource type="Texture2D" uid="uid://twiv6nelkci7" path="res://images/ui/fadeout.png" id="6_fedht"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
@@ -59,6 +60,8 @@ width = 512
 height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
 blend_mode = 1
@@ -131,6 +134,7 @@ material = SubResource("CanvasItemMaterial_v7sqt")
 position = Vector2(645.4999, 347.49997)
 scale = Vector2(34.386734, 4.6358232)
 texture = SubResource("GradientTexture2D_8b0r0")
+metadata/_edit_lock_ = true
 
 [node name="CloudsFar" type="Sprite2D" parent="Camera2D/Locked" unique_id=127165042]
 modulate = Color(1, 1, 1, 0.6666667)
@@ -143,6 +147,7 @@ texture = ExtResource("4_42xju")
 flip_h = true
 region_enabled = true
 region_rect = Rect2(0, 0, 1920, 1080)
+metadata/_edit_lock_ = true
 
 [node name="Clouds" type="Sprite2D" parent="Camera2D/Locked" unique_id=636209702]
 modulate = Color(1, 1, 1, 0.6666667)
@@ -154,6 +159,7 @@ scale = Vector2(1.0612941, 1.0612941)
 texture = ExtResource("4_42xju")
 region_enabled = true
 region_rect = Rect2(0, 0, 1920, 1080)
+metadata/_edit_lock_ = true
 
 [node name="Noise" type="Sprite2D" parent="Camera2D/Locked" unique_id=563326176]
 modulate = Color(1, 1, 1, 0.078431375)
@@ -181,6 +187,24 @@ metadata/_edit_lock_ = true
 [node name="Player" parent="." unique_id=1635092600 instance=ExtResource("5_5pxul")]
 
 [node name="ScissorsLines" type="Node" parent="." unique_id=663692090]
+
+[node name="SaveArea" type="Area2D" parent="." unique_id=706113076]
+position = Vector2(640, 784)
+gravity_space_override = 3
+gravity_point_center = Vector2(0, -1)
+gravity_direction = Vector2(0, -1)
+gravity = 3920.0
+linear_damp_space_override = 3
+linear_damp = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SaveArea" unique_id=1159473903]
+shape = SubResource("WorldBoundaryShape2D_5pxul")
+debug_color = Color(0.97671264, 0.39678687, 1, 0.41960785)
+
+[node name="Fadeout" type="Sprite2D" parent="SaveArea" unique_id=2142636922]
+position = Vector2(0, -25)
+scale = Vector2(1.57, 1.57)
+texture = ExtResource("6_fedht")
 
 [node name="Pop" type="AudioStreamPlayer" parent="." unique_id=625486477]
 stream = ExtResource("9_i2t4f")
