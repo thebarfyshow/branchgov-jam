@@ -38,25 +38,26 @@ func _ready():
 func _physics_process(_delta: float) -> void:
 	
 	#procedural stuff
-	height = int($Camera2D.position.y/700)
-	if height-2 < farthest_height:
-		farthest_height -= 1
-		var segment_id = randi_range(0,7)
-		var b = segments.pick_random().instantiate()
-		b.position.y = farthest_height*700
-		$Level.add_child(b)
-		var scissors_height = farthest_height*700
-		var s = preload("res://objects/scissors_line.tscn").instantiate()
-		s.direction = [-1,1].pick_random()
-		scissors_height -= randi_range(400,900)
-		s.position.y = scissors_height
-		if height < -8:
-			s.count = 3
-		elif height < -4:
-			s.count = 2
-		else:
-			s.count = 1
-		$ScissorsLines.add_child(s)
+	if !tutorial:
+		height = int($Camera2D.position.y/700)
+		if height-2 < farthest_height:
+			farthest_height -= 1
+			var segment_id = randi_range(0,7)
+			var b = segments.pick_random().instantiate()
+			b.position.y = farthest_height*700
+			$Level.add_child(b)
+			var scissors_height = farthest_height*700
+			var s = preload("res://objects/scissors_line.tscn").instantiate()
+			s.direction = [-1,1].pick_random()
+			scissors_height -= randi_range(400,900)
+			s.position.y = scissors_height
+			if height < -8:
+				s.count = 3
+			elif height < -4:
+				s.count = 2
+			else:
+				s.count = 1
+			$ScissorsLines.add_child(s)
 		
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock

@@ -19,6 +19,7 @@ func _physics_process(_delta: float) -> void:
 	if freezeframes:
 		get_tree().paused = true
 		# replace with get_node_or_null check eventually
+		
 		$/root/Level/Player/Rope.pause = true
 		freezeframes -= 1
 	else:
