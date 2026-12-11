@@ -212,7 +212,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="Dird" type="AnimatedSprite2D" parent="Cursor" unique_id=1037272538]
-z_index = 1
+z_index = 2
 position = Vector2(17, -10.000001)
 scale = Vector2(0.33039224, 0.33039224)
 sprite_frames = SubResource("SpriteFrames_2sux5")
@@ -298,6 +298,7 @@ scale = Vector2(1.2602684, 1.2602684)
 shape = SubResource("RectangleShape2D_8cye3")
 
 [node name="Rope" type="Node2D" parent="." unique_id=806312104]
+z_index = 1
 position = Vector2(642, 271)
 script = ExtResource("6_3nfmf")
 num_segments = 25
