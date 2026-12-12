@@ -7,6 +7,9 @@ extends CanvasLayer
 @onready var timer_bar_ui: TextureProgressBar = $TimerUI/TimeBar
 @onready var timer_ui: RichTextLabel = $TimerUI/TimeBar/Time
 
+@onready var music_normal: AudioStreamPlayer = $"../BGM"
+@onready var music_intense: AudioStreamPlayer = $"../BGMIntense"
+
 var prev_score := 0
 var score_text := 0.0
 
@@ -47,6 +50,7 @@ func _physics_process(_delta: float) -> void:
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:
 			rank_ui.scale = Vector2(1.3, 1.3)
+			# play sound
 			current_rank = global.rank
 		
 		combo_ui.text = ""
@@ -82,6 +86,14 @@ func _physics_process(_delta: float) -> void:
 					show_stats()
 					opened_results = true
 				timer_ui.text = "Time's up!"
+		
+		# Dynamic music
+		if global.combo >= 25:
+			music_normal.volume_db = -80
+			music_intense.volume_db = -5
+		else:
+			music_normal.volume_db = -5
+			music_intense.volume_db = -80
 
 func show_stats():
 	$UI.visible = false
