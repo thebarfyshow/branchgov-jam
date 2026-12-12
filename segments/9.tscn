@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_fwl0v"]
 [ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="4_fwl0v"]
 [ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_yc7ag"]
-[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="5_64umv"]
 [ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="7_yc7ag"]
 [ext_resource type="PackedScene" uid="uid://bbi04b4rmeltx" path="res://objects/knife.tscn" id="8_64umv"]
 
@@ -20,7 +19,7 @@ border_width = 5.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Island" parent="." unique_id=1860411894 instance=ExtResource("1_0siyv")]
-position = Vector2(237, 411.00006)
+position = Vector2(440.00003, 409)
 scale = Vector2(-0.789, 0.789)
 
 [node name="Cliff" parent="." unique_id=1075146581 instance=ExtResource("2_2lp8n")]
@@ -39,10 +38,6 @@ spawn_chance = 1
 position = Vector2(-8, -112)
 spawn_chance = 1
 
-[node name="Sign" parent="PickRandom2" unique_id=1112306159 instance=ExtResource("5_64umv")]
-position = Vector2(-2, -48)
-spawn_chance = 1
-
 [node name="PickRandom" parent="." unique_id=1248280296 instance=ExtResource("3_fwl0v")]
 position = Vector2(76, 382)
 
@@ -50,16 +45,16 @@ position = Vector2(76, 382)
 position = Vector2(-8, -112)
 spawn_chance = 1
 
-[node name="Sign" parent="PickRandom" unique_id=1786164269 instance=ExtResource("5_64umv")]
-position = Vector2(-2, -48)
+[node name="Car" parent="PickRandom" unique_id=1633026652 instance=ExtResource("4_fwl0v")]
+position = Vector2(-13, -61)
 spawn_chance = 1
 
 [node name="Bench" parent="." unique_id=1670398496 instance=ExtResource("7_yc7ag")]
-position = Vector2(1386, 388)
+position = Vector2(1385, 382)
+rotation = 0.034906585
 
 [node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("8_64umv")]
 position = Vector2(341, 109)
 
 [node name="Knife2" parent="." unique_id=642755925 instance=ExtResource("8_64umv")]
 position = Vector2(885, 107)
-direction = -1.0
