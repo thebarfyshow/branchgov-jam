@@ -50,7 +50,7 @@ func _physics_process(_delta: float) -> void:
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:
 			rank_ui.scale = Vector2(1.3, 1.3)
-			# play sound
+			# play sound here
 			current_rank = global.rank
 		
 		combo_ui.text = ""

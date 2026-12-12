@@ -27,7 +27,6 @@
 [ext_resource type="Texture2D" uid="uid://jp505mu7hepn" path="res://images/ui/stats/sign.png" id="24_mleqk"]
 [ext_resource type="AudioStream" uid="uid://dk4is8papcs3t" path="res://sounds/results.wav" id="25_2h3vt"]
 [ext_resource type="AudioStream" uid="uid://dqterc23kpyjb" path="res://songs/2.ogg" id="27_yjxuc"]
-[ext_resource type="PackedScene" uid="uid://bbi04b4rmeltx" path="res://objects/knife.tscn" id="28_hvubb"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_v5j5c"]
 blend_mode = 1
@@ -907,6 +906,3 @@ stream = ExtResource("27_yjxuc")
 volume_db = -80.0
 autoplay = true
 bus = &"Music"
-
-[node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("28_hvubb")]
-position = Vector2(333, 263)

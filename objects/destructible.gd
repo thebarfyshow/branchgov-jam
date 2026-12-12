@@ -4,6 +4,7 @@ var destroycount = 0
 var original_destroycount = 0
 @export var object = ""
 const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
+const explosion = preload("res://objects/explosion.tscn")
 
 @export var variety = 0
 @export var spawn_chance = 0
@@ -74,6 +75,7 @@ func _physics_process(_delta: float) -> void:
 			global.combotimer = 180
 			if object != "":
 				global.stats[object] += 1
+			
 			var show_hit_score = hit_score_anim_scene.instantiate()
 			show_hit_score.global_position = global_position
 			show_hit_score.z_index = 5
@@ -81,6 +83,12 @@ func _physics_process(_delta: float) -> void:
 			show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
 			show_hit_score.get_node("HitScore").add_theme_font_size_override("normal_font_size", 84)
 			get_tree().current_scene.add_child(show_hit_score)
+			
+			if global.combo >= 25:
+				var show_explosion = explosion.instantiate()
+				show_explosion.global_position = global_position
+				show_explosion.z_index = 0
+				get_tree().current_scene.add_child(show_explosion)
 
 		if original_destroycount > 3:
 			global.freezeframes = 2
@@ -89,7 +97,12 @@ func _physics_process(_delta: float) -> void:
 		get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3
 		for i in $Chunks.get_children():
 			if !i.destroyed:
-				i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)),null)
+				if global.combo < 25:
+					i.destroy(Vector2(randf_range(-20.0,20.0),randf_range(-20.0,-20.0)),null)
+				if global.combo >= 25 and global.combo < 50:
+					i.destroy(Vector2(randf_range(-100.0,100.0),randf_range(-100.0,-100.0)),null)
+				if global.combo >= 50:
+					i.destroy(Vector2(randf_range(-150.0,150.0),randf_range(-150.0,-150.0)),null)
 
 func start_destruction():
 	$Chunks.modulate.a = 1.0
