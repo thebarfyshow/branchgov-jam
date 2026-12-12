@@ -266,7 +266,11 @@ func camera_stuff():
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
-	$Camera2D.position.y = clamp($Camera2D.position.y,-INF,lowestcamera)
+	
+	if !tutorial:
+		$Camera2D.position.y = clamp($Camera2D.position.y,-INF,lowestcamera)
+	else:
+		$Camera2D.position.y = clamp($Camera2D.position.y,-2100,lowestcamera)
 
 	if $Camera2D.position.y == lowestcamera:
 		if camvelocity > 0.0:

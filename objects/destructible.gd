@@ -14,7 +14,10 @@ const explosion = preload("res://objects/explosion.tscn")
 var type = 0
 func _ready() -> void:
 	randomize()
-	if object == "car":
+	if object == "ceiling":
+		$Chunks.modulate.a = 1.0
+		$Main.visible = false
+	elif object == "car":
 		$Chunks.modulate.a = 1.0
 		$Main.visible = false
 		var car_color = [

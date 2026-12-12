@@ -368,8 +368,6 @@ position = Vector2(170, -1051)
 
 [node name="Ceiling" parent="Level" unique_id=430120112 instance=ExtResource("10_lkpkn")]
 position = Vector2(744, -2702)
-scale = Vector2(2, 1)
-object = "ceiling"
 hardness = 500.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]

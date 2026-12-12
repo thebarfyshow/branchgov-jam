@@ -7,7 +7,7 @@
 
 [node name="Ceiling" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_rllfd")
-object = "Ceiling"
+object = "ceiling"
 hardness = 300.0
 score_value = 300
 
@@ -18,74 +18,464 @@ collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_0ipjr")
 
-[node name="Sprite2D2" type="ColorRect" parent="Chunks/RigidBody2D2" unique_id=187942905]
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D2" unique_id=1179628826]
 clip_children = 1
-offset_left = -691.0486
-offset_top = -241.53656
-offset_right = 206.29047
-offset_bottom = 165.68256
-rotation = 0.5235988
-scale = Vector2(1.4797229, 1.2664957)
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-612, 358, -616, 325, -598, 272, -589, 185, -571, 206, -553, 176, -531, 225, -514, 250, -509, 341, -516, 351, -518, 360)
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2/Sprite2D2" unique_id=130780869]
-position = Vector2(486.0599, -107.657295)
-rotation = -0.59344244
-scale = Vector2(0.70596796, 0.7627285)
-skew = 0.13448215
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D2/Polygon2D" unique_id=130780869]
 texture = ExtResource("3_rllfd")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
-polygon = PackedVector2Array(-640, -213, -641, 357, 348, 360)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=708526399]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-612, 358, -616, 325, -598, 272, -589, 185, -571, 206, -553, 176, -531, 225, -514, 250, -509, 341, -516, 351, -518, 360)
 
-[node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=746023441]
+[node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=356987481]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_0ipjr")
 
-[node name="Sprite2D2" type="ColorRect" parent="Chunks/RigidBody2D3" unique_id=1761000819]
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D3" unique_id=1118012551]
 clip_children = 1
-offset_left = 247.99998
-offset_top = -584.9998
-offset_right = 903.5373
-offset_bottom = 21.588745
-rotation = 0.5235988
-scale = Vector2(1.4797229, 1.2664957)
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-520, 359, -508, 343, -512, 248, -452, 189, -425, 252, -420, 303, -407, 309, -398, 303, -394, 327, -404, 360)
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D3/Sprite2D2" unique_id=1995034795]
-position = Vector2(52.527126, 497.92877)
-rotation = -0.59344244
-scale = Vector2(0.70596796, 0.7627285)
-skew = 0.13448215
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D3/Polygon2D" unique_id=1169405538]
 texture = ExtResource("3_rllfd")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=508959732]
-polygon = PackedVector2Array(-139, 80, 118, -359, 640, -360, 640, 358, 349, 360)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=1492303727]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-520, 359, -508, 343, -512, 248, -452, 189, -425, 252, -420, 303, -407, 309, -398, 303, -394, 327, -404, 360)
 
-[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=1140916742]
+[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=65094302]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_0ipjr")
 
-[node name="Sprite2D2" type="ColorRect" parent="Chunks/RigidBody2D4" unique_id=381487796]
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D4" unique_id=150626794]
 clip_children = 1
-offset_left = -657.0002
-offset_top = -928.99994
-offset_right = -10.933228
-offset_bottom = -444.19766
-rotation = 0.5235988
-scale = Vector2(1.4797229, 1.2664957)
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-439, 214, -358, 97, -310, 188, -311, 213, -348, 252, -326, 292, -317, 314, -335, 359, -403, 361, -394, 328, -404, 306, -418, 298, -426, 248)
 
-[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4/Sprite2D2" unique_id=869087615]
-position = Vector2(698.4274, 375.8697)
-rotation = -0.5934424
-scale = Vector2(0.70596796, 0.7627285)
-skew = 0.13448203
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4/Polygon2D" unique_id=1360686733]
 texture = ExtResource("3_rllfd")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=796351274]
-polygon = PackedVector2Array(115, -359, -140, 79, -642, -213, -642, -360)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=448227208]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-439, 214, -358, 97, -310, 188, -311, 213, -348, 252, -326, 292, -317, 314, -335, 359, -403, 361, -394, 328, -404, 306, -418, 298, -426, 248)
+
+[node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=416463237]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D5" unique_id=1360572414]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-334, 359, -315, 313, -346, 252, -310, 212, -309, 187, -328, 147, -314, 141, -296, 113, -272, 141, -260, 202, -223, 235, -195, 296, -220, 362)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D5/Polygon2D" unique_id=1551762563]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D5" unique_id=1612667144]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-334, 359, -315, 313, -346, 252, -310, 212, -309, 187, -328, 147, -314, 141, -296, 113, -272, 141, -260, 202, -223, 235, -195, 296, -220, 362)
+
+[node name="RigidBody2D6" type="RigidBody2D" parent="Chunks" unique_id=250553647]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D6" unique_id=1911727005]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-218, 359, -194, 298, -155, 223, -123, 161, -86, 228, -76, 251, -63, 264, -60, 311, -70, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D6/Polygon2D" unique_id=1077451952]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D6" unique_id=1280141197]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-218, 359, -194, 298, -155, 223, -123, 161, -86, 228, -76, 251, -63, 264, -60, 311, -70, 360)
+
+[node name="RigidBody2D7" type="RigidBody2D" parent="Chunks" unique_id=2136934199]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D7" unique_id=318439683]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(206, 360, 188, 288, 226, 257, 233, 239, 286, 234, 339, 253, 343, 275, 333, 290, 336, 317, 331, 361)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D7/Polygon2D" unique_id=1794012256]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D7" unique_id=178322535]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(206, 360, 188, 288, 226, 257, 233, 239, 286, 234, 339, 253, 343, 275, 333, 290, 336, 317, 331, 361)
+
+[node name="RigidBody2D8" type="RigidBody2D" parent="Chunks" unique_id=1557611487]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D8" unique_id=2131682246]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-68, 357, -58, 310, -61, 262, -75, 249, -110, 181, -71, 139, -55, 194, -42, 214, -24, 221, -16, 236, 62, 231, 79, 232, 89, 290, 73, 300, 75, 326, 85, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D8/Polygon2D" unique_id=1285893620]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D8" unique_id=1755644078]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-68, 357, -58, 310, -61, 262, -75, 249, -110, 181, -71, 139, -55, 194, -42, 214, -24, 221, -16, 236, 62, 231, 79, 232, 89, 290, 73, 300, 75, 326, 85, 360)
+
+[node name="RigidBody2D9" type="RigidBody2D" parent="Chunks" unique_id=1484538171]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D9" unique_id=858753752]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(86, 359, 76, 326, 74, 299, 90, 291, 88, 267, 111, 255, 126, 220, 137, 213, 160, 198, 171, 204, 188, 296, 204, 361)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D9/Polygon2D" unique_id=817815483]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D9" unique_id=172667199]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(86, 359, 76, 326, 74, 299, 90, 291, 88, 267, 111, 255, 126, 220, 137, 213, 160, 198, 171, 204, 188, 296, 204, 361)
+
+[node name="RigidBody2D10" type="RigidBody2D" parent="Chunks" unique_id=757583449]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D10" unique_id=854061905]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(331, 359, 338, 314, 334, 290, 345, 274, 341, 253, 353, 236, 362, 256, 372, 268, 382, 290, 395, 293, 430, 331, 438, 359)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D10/Polygon2D" unique_id=863771902]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D10" unique_id=2106008354]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(331, 359, 338, 314, 334, 290, 345, 274, 341, 253, 353, 236, 362, 256, 372, 268, 382, 290, 395, 293, 430, 331, 438, 359)
+
+[node name="RigidBody2D11" type="RigidBody2D" parent="Chunks" unique_id=1844720885]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D11" unique_id=1483671029]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(438, 358, 431, 329, 396, 291, 383, 289, 373, 266, 363, 255, 354, 235, 354, 200, 372, 200, 379, 192, 387, 201, 430, 168, 456, 236, 460, 285, 488, 286, 528, 324, 511, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D11/Polygon2D" unique_id=963288518]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D11" unique_id=1204284839]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(438, 358, 431, 329, 396, 291, 383, 289, 373, 266, 363, 255, 354, 235, 354, 200, 372, 200, 379, 192, 387, 201, 430, 168, 456, 236, 460, 285, 488, 286, 528, 324, 511, 360)
+
+[node name="RigidBody2D12" type="RigidBody2D" parent="Chunks" unique_id=1537416034]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D12" unique_id=1841396026]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(512, 359, 531, 323, 490, 284, 461, 284, 457, 235, 432, 170, 479, 139, 501, 93, 530, 152, 551, 181, 543, 276, 579, 325, 639, 332, 639, 360)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D12/Polygon2D" unique_id=1002295436]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D12" unique_id=19560233]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(512, 359, 531, 323, 490, 284, 461, 284, 457, 235, 432, 170, 479, 139, 501, 93, 530, 152, 551, 181, 543, 276, 579, 325, 639, 332, 639, 360)
+
+[node name="RigidBody2D13" type="RigidBody2D" parent="Chunks" unique_id=2041727649]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D13" unique_id=712647818]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(638, 330, 579, 324, 545, 276, 553, 180, 531, 151, 503, 93, 492, 51, 599, 101, 640, 116)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D13/Polygon2D" unique_id=1086872635]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D13" unique_id=1733604009]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(638, 330, 579, 324, 545, 276, 553, 180, 531, 151, 503, 93, 492, 51, 599, 101, 640, 116)
+
+[node name="RigidBody2D14" type="RigidBody2D" parent="Chunks" unique_id=2093910298]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D14" unique_id=1686783620]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-195, 291, -223, 231, -259, 200, -271, 137, -292, 112, -237, 111, -224, 142, -203, 108, -169, 152, -127, 157, -127, 165)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D14/Polygon2D" unique_id=2147074914]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D14" unique_id=688634648]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-195, 291, -223, 231, -259, 200, -271, 137, -292, 112, -237, 111, -224, 142, -203, 108, -169, 152, -127, 157, -127, 165)
+
+[node name="RigidBody2D15" type="RigidBody2D" parent="Chunks" unique_id=128361215]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D15" unique_id=1723155687]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-69, 139, -54, 194, -42, 212, -22, 221, -15, 234, 80, 230, 87, 265, 111, 252, 126, 217, 155, 199, 151, 174, 154, 148, 137, 160, 117, 198, 105, 183, 93, 186, 82, 168, 66, 165, 64, 140, 40, 138, 7, 123, -2, 127)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D15/Polygon2D" unique_id=701094228]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D15" unique_id=1161273978]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-69, 139, -54, 194, -42, 212, -22, 221, -15, 234, 80, 230, 87, 265, 111, 252, 126, 217, 155, 199, 151, 174, 154, 148, 137, 160, 117, 198, 105, 183, 93, 186, 82, 168, 66, 165, 64, 140, 40, 138, 7, 123, -2, 127)
+
+[node name="RigidBody2D16" type="RigidBody2D" parent="Chunks" unique_id=231715354]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D16" unique_id=1180624445]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(188, 283, 172, 202, 157, 196, 152, 172, 155, 148, 210, 133, 252, 144, 240, 191, 232, 222, 233, 236, 227, 255)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D16/Polygon2D" unique_id=1829503052]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D16" unique_id=1703526994]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(188, 283, 172, 202, 157, 196, 152, 172, 155, 148, 210, 133, 252, 144, 240, 191, 232, 222, 233, 236, 227, 255)
+
+[node name="RigidBody2D17" type="RigidBody2D" parent="Chunks" unique_id=1231427026]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D17" unique_id=1355265918]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(234, 237, 234, 222, 254, 143, 280, 153, 327, 141, 350, 168, 354, 199, 353, 235, 341, 251, 288, 232)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D17/Polygon2D" unique_id=2041455610]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D17" unique_id=1543430129]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(234, 237, 234, 222, 254, 143, 280, 153, 327, 141, 350, 168, 354, 199, 353, 235, 341, 251, 288, 232)
+
+[node name="RigidBody2D18" type="RigidBody2D" parent="Chunks" unique_id=987848674]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D18" unique_id=1748123520]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(371, 198, 355, 199, 352, 167, 329, 140, 314, 88, 339, 94, 359, 85, 366, 86, 373, 73, 383, 70, 419, 88, 470, 79, 501, 93, 478, 139, 432, 169, 387, 200, 379, 190)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D18/Polygon2D" unique_id=1523411236]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D18" unique_id=641133808]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(371, 198, 355, 199, 352, 167, 329, 140, 314, 88, 339, 94, 359, 85, 366, 86, 373, 73, 383, 70, 419, 88, 470, 79, 501, 93, 478, 139, 432, 169, 387, 200, 379, 190)
+
+[node name="RigidBody2D19" type="RigidBody2D" parent="Chunks" unique_id=1480021131]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D19" unique_id=1409254330]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-613, 358, -640, 359, -639, 165, -607, 152, -590, 187, -599, 271, -617, 323)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D19/Polygon2D" unique_id=580879080]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D19" unique_id=266103934]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-613, 358, -640, 359, -639, 165, -607, 152, -590, 187, -599, 271, -617, 323)
+
+[node name="RigidBody2D20" type="RigidBody2D" parent="Chunks" unique_id=73757809]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D20" unique_id=1192625283]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-555, 175, -571, 205, -590, 183, -605, 150, -639, 165, -640, 74, -604, 87, -579, 70, -557, 89, -527, 75, -482, 118, -463, 113, -452, 188, -513, 249, -533, 220)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D20/Polygon2D" unique_id=238464352]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D20" unique_id=1298219412]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-555, 175, -571, 205, -590, 183, -605, 150, -639, 165, -640, 74, -604, 87, -579, 70, -557, 89, -527, 75, -482, 118, -463, 113, -452, 188, -513, 249, -533, 220)
+
+[node name="RigidBody2D21" type="RigidBody2D" parent="Chunks" unique_id=586171217]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D21" unique_id=225943126]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-440, 212, -451, 187, -462, 113, -463, 93, -469, 17, -424.5, 7, -390, 4, -341.5, 7, -368, 61, -358, 97)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D21/Polygon2D" unique_id=1099809430]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D21" unique_id=2099972163]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-440, 212, -451, 187, -462, 113, -463, 93, -469, 17, -424.5, 7, -390, 4, -341.5, 7, -368, 61, -358, 97)
+
+[node name="RigidBody2D22" type="RigidBody2D" parent="Chunks" unique_id=906877088]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D22" unique_id=1318731632]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-368, 63, -330, 146, -313, 140, -295, 110, -240, 109, -242, 16, -237.5, -23, -251, -28, -262, -39, -276.5, -36, -298.5, -38, -337, -2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D22/Polygon2D" unique_id=1340432682]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D22" unique_id=1275637688]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-368, 63, -330, 146, -313, 140, -295, 110, -240, 109, -242, 16, -237.5, -23, -251, -28, -262, -39, -276.5, -36, -298.5, -38, -337, -2)
+
+[node name="RigidBody2D23" type="RigidBody2D" parent="Chunks" unique_id=1735819009]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D23" unique_id=1123548647]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-527, 75, -482, 117, -462, 112, -464, 92, -453, 44, -470, 18, -503, 34, -574, 10, -640, 16, -639, 74, -604, 86, -579, 69, -557, 88)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D23/Polygon2D" unique_id=1625185044]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D23" unique_id=567937102]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-527, 75, -482, 117, -462, 112, -464, 92, -453, 44, -470, 18, -503, 34, -574, 10, -640, 16, -639, 74, -604, 86, -579, 69, -557, 88)
+
+[node name="RigidBody2D24" type="RigidBody2D" parent="Chunks" unique_id=1944769283]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D24" unique_id=1877520980]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-239, 107, -224, 141, -204, 107, -169, 151, -127, 156, -111, 181, -70, 137, -71, 109, -42, 67, -7, 2, -37, -18, -74.5, -13, -86.5, -35, -105.5, -13, -117, -26, -125, -61, -155.5, -77, -183.5, -83, -192, -76, -215, -70, -232.5, -68, -241, 18)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D24/Polygon2D" unique_id=408243316]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D24" unique_id=762531399]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-239, 107, -224, 141, -204, 107, -169, 151, -127, 156, -111, 181, -70, 137, -71, 109, -42, 67, -7, 2, -37, -18, -74.5, -13, -86.5, -35, -105.5, -13, -117, -26, -125, -61, -155.5, -77, -183.5, -83, -192, -76, -215, -70, -232.5, -68, -241, 18)
+
+[node name="RigidBody2D25" type="RigidBody2D" parent="Chunks" unique_id=1753846965]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D25" unique_id=1624888899]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-70, 108, -69, 138, 0, 125, 7, 122, 39, 136, 65, 139, 67, 164, 83, 167, 94, 185, 106, 182, 117, 196, 137, 159, 155, 146, 165, 112, 169, 79, 162, 53, 175, 49, 226.5, 59, 120.5, -41, 110.5, -31, 100.5, -31, 80, -12, 65.5, -7, 60.5, -18, 54.5, 5, 30, 3, 19, -16, -1.5, -6, -33, 53)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D25/Polygon2D" unique_id=1196326586]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D25" unique_id=1212534251]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(-70, 108, -69, 138, 0, 125, 7, 122, 39, 136, 65, 139, 67, 164, 83, 167, 94, 185, 106, 182, 117, 196, 137, 159, 155, 146, 165, 112, 169, 79, 158, 44, 121, 44, 116, 47, 75, 41, 64, 45, 61, 53, 35, 55, 25, 41, 13, 44, 0, 64, -6, 70, -33, 53)
+
+[node name="RigidBody2D26" type="RigidBody2D" parent="Chunks" unique_id=283463690]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D26" unique_id=980540022]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(156, 145, 167, 113, 170, 78, 162, 54, 175, 50, 227, 61, 180, 14, 251.5, -18, 270.5, -16, 295.5, -6, 307, -16, 314.5, -9, 346.5, -29, 374, 31, 331.5, 11, 325, 37, 332, 44, 349, 64, 358, 85, 339, 93, 314, 87, 327, 138, 282, 152, 251, 141, 207, 131)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D26/Polygon2D" unique_id=288838634]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D26" unique_id=936276621]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(156, 145, 167, 113, 170, 78, 162, 54, 175, 50, 227, 61, 240, 49, 246, 41, 266, 48, 290, 46, 300, 43, 309, 43, 321, 36, 332, 44, 349, 64, 358, 85, 339, 93, 314, 87, 327, 138, 282, 152, 251, 141, 207, 131)
+
+[node name="RigidBody2D27" type="RigidBody2D" parent="Chunks" unique_id=1177116000]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D27" unique_id=439929681]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(365, 84, 359, 85, 351, 63, 332, 41, 325, 37, 331.5, 12, 374, 32, 413, 24, 440, 48, 490, 48, 501, 92, 471, 78, 419, 87, 383, 68, 373, 72)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D27/Polygon2D" unique_id=1386181404]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D27" unique_id=1005884234]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(365, 84, 359, 85, 351, 63, 332, 41, 325, 37, 331, 15, 374, 32, 413, 24, 440, 48, 490, 48, 501, 92, 471, 78, 419, 87, 383, 68, 373, 72)
+
+[node name="RigidBody2D28" type="RigidBody2D" parent="Chunks" unique_id=707595812]
+collision_layer = 3
+collision_mask = 4
+script = ExtResource("2_0ipjr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Chunks/RigidBody2D28" unique_id=1379375719]
+clip_children = 1
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(440, 47, 414, 23, 421, 7, 425, -3, 459, -5, 464, -20, 507, -11, 553, 17, 600, 2, 608, 25, 641, 2, 641, 115, 493, 50, 487, 46)
+
+[node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D28/Polygon2D" unique_id=1366802600]
+texture = ExtResource("3_rllfd")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D28" unique_id=322902949]
+scale = Vector2(2, 1)
+polygon = PackedVector2Array(440, 47, 414, 23, 421, 7, 425, -3, 459, -5, 464, -20, 507, -11, 553, 17, 600, 2, 608, 25, 641, 2, 641, 115, 493, 50, 487, 46)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(2, 1)
 texture = ExtResource("3_rllfd")
 
 [node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
