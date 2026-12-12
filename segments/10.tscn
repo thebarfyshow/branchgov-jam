@@ -39,16 +39,14 @@ position = Vector2(-38, -101)
 spawn_chance = 1
 
 [node name="Knife2" parent="." unique_id=230258828 instance=ExtResource("6_0es0j")]
-position = Vector2(466, 377)
+position = Vector2(187, 443)
 
 [node name="Knife3" parent="." unique_id=1154142834 instance=ExtResource("6_0es0j")]
-position = Vector2(1160, 368)
+position = Vector2(1019, 434)
 
 [node name="Knife4" parent="." unique_id=310210793 instance=ExtResource("6_0es0j")]
-position = Vector2(833, 176)
-
-[node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("6_0es0j")]
-position = Vector2(127, 187)
+position = Vector2(604, 170)
+direction = -1.0
 
 [node name="Cliff" parent="." unique_id=1860411894 instance=ExtResource("1_y54be")]
 position = Vector2(2075, 466)
