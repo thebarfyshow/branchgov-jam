@@ -11,6 +11,7 @@
 [ext_resource type="SpriteFrames" uid="uid://c7agisw2sl08q" path="res://images/ui/hovery.tres" id="8_lkpkn"]
 [ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="9_lkpkn"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="10_kuxea"]
+[ext_resource type="PackedScene" uid="uid://cxu3t3f7ywvtx" path="res://objects/ceiling.tscn" id="10_lkpkn"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_6l51g"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="12_uuy26"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="13_8elhq"]
@@ -25,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://coujkdhqyaitu" path="res://images/ui/tape.png" id="18_qcvde"]
 [ext_resource type="Texture2D" uid="uid://djwhnc585iu1e" path="res://images/ui/clockicon.png" id="19_v75xe"]
 [ext_resource type="AudioStream" uid="uid://17waef5naxo8" path="res://songs/0.ogg" id="20_37npl"]
+[ext_resource type="AudioStream" uid="uid://6i7k05yrkpan" path="res://sounds/scratchepic.ogg" id="20_kuxea"]
+[ext_resource type="AudioStream" uid="uid://c1t67bkieff3e" path="res://sounds/songintro.ogg" id="21_6l51g"]
 [ext_resource type="Texture2D" uid="uid://twiv6nelkci7" path="res://images/ui/fadeout.png" id="25_q7p0n"]
 [ext_resource type="Texture2D" uid="uid://p1ghsecb3jwe" path="res://images/ui/combobar2white.png" id="26_8l7fg"]
 
@@ -320,11 +323,17 @@ sensitivity"
 horizontal_alignment = 1
 resize_font_to_fit = true
 
-[node name="Sign" parent="." unique_id=574190451 instance=ExtResource("7_uli3c")]
+[node name="Sign" parent="Level" unique_id=574190451 instance=ExtResource("7_uli3c")]
 position = Vector2(1437, -368)
 
-[node name="Sign2" parent="." unique_id=1169580198 instance=ExtResource("7_uli3c")]
+[node name="Sign2" parent="Level" unique_id=1169580198 instance=ExtResource("7_uli3c")]
 position = Vector2(170, -1051)
+
+[node name="Ceiling" parent="Level" unique_id=430120112 instance=ExtResource("10_lkpkn")]
+position = Vector2(744, -2702)
+scale = Vector2(2, 1)
+object = "ceiling"
+hardness = 500.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
@@ -392,6 +401,15 @@ texture = SubResource("GradientTexture2D_4vsnu")
 region_rect = Rect2(0, 0, 1280, 720)
 metadata/_edit_lock_ = true
 
+[node name="Ggg" type="CanvasLayer" parent="Camera2D" unique_id=997484354]
+
+[node name="Fade" type="ColorRect" parent="Camera2D/Ggg" unique_id=494303696]
+offset_left = -27.0
+offset_top = -27.0
+offset_right = 1478.0
+offset_bottom = 794.0
+color = Color(1, 1, 1, 0)
+
 [node name="Player" parent="." unique_id=1635092600 instance=ExtResource("9_lkpkn")]
 
 [node name="Cursor" parent="Player" index="0" unique_id=1920800984]
@@ -441,6 +459,16 @@ bus = &"SFX"
 [node name="SecretMode" type="AudioStreamPlayer" parent="." unique_id=1180590406]
 stream = ExtResource("14_ntcio")
 bus = &"SFX"
+
+[node name="WaitAMinute" type="AudioStreamPlayer" parent="." unique_id=1357705581]
+stream = ExtResource("20_kuxea")
+volume_db = -5.0
+bus = &"SFX"
+
+[node name="ReverseCymbal" type="AudioStreamPlayer" parent="." unique_id=1265710853]
+stream = ExtResource("21_6l51g")
+volume_db = -5.0
+bus = &"Music"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1616992060]
 visible = false

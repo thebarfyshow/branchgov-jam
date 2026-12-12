@@ -32,7 +32,6 @@ var stats = {
 
 var secretmode = false
 var paused: bool
-
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -53,11 +52,15 @@ func _physics_process(_delta: float) -> void:
 			get_tree().paused = true
 			# replace with get_node_or_null check eventually
 
-			$/root/Level/Player/Rope.pause = true
+			var r: Node = get_node_or_null("/root/Level/Player/Rope")
+			if r:
+				r.pause = true
 			freezeframes -= 1
 		else:
 			get_tree().paused = false
-			$/root/Level/Player/Rope.pause = false
+			var r: Node = get_node_or_null("/root/Level/Player/Rope")
+			if r:
+				r.pause = false
 
 	# convenient
 	#if Input.is_action_just_pressed(&"debug"):
@@ -66,7 +69,7 @@ func _physics_process(_delta: float) -> void:
 		if i_frames > 0:
 			i_frames -= 1
 
-		if get_tree().current_scene.scene_file_path == "res://level.tscn":
+		if get_tree().current_scene && get_tree().current_scene.scene_file_path == "res://level.tscn":
 
 			# Calculate rank
 			if score >= 0 and score <= 49999:

@@ -901,6 +901,12 @@ texture = ExtResource("24_mleqk")
 stream = ExtResource("25_2h3vt")
 volume_db = 3.0
 
+[node name="ScreenFade" type="ColorRect" parent="UI" unique_id=1310352731]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 1312.0
+offset_bottom = 747.0
+
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("16_5pxul")
 volume_db = -5.0

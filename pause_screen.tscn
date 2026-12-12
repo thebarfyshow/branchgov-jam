@@ -25,6 +25,7 @@ animations = [{
 
 [node name="PauseScreen" type="CanvasLayer" unique_id=1309038064]
 process_mode = 3
+layer = 15
 script = ExtResource("1_rbgr5")
 
 [node name="Hi" type="AudioStreamPlayer" parent="." unique_id=1525620048]
