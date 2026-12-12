@@ -113,10 +113,9 @@ func _physics_process(_delta: float) -> void:
 				changing_setting = true
 				$BongoIn.play()
 				camvelocity = 0.0
-			global.settings[current_setting] = max(global.settings[current_setting] + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
+			global.settings[current_setting] = maxf(global.settings[current_setting] + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
 			$SettingAdjust/UI/TextureProgressBar.value = lerpf($SettingAdjust/UI/TextureProgressBar.value, global.settings[current_setting], 0.25)
-			print(global.settings[current_setting])
-			if global.settings[current_setting] > 130:
+			if global.settings[current_setting] > 100:
 				if Input.is_action_just_pressed(&"up"):
 					$Beep.pitch_scale = global.settings[current_setting] / 100
 					$Beep.play()
@@ -124,18 +123,18 @@ func _physics_process(_delta: float) -> void:
 						$SecretMode.play()
 						cam_shake = 300.0
 						$SettingAdjust/UI/Secret.visible = !$SettingAdjust/UI/Secret.visible
-						global.settings[current_setting] = 50
+						global.settings[current_setting] = 50.0
 						global.secretmode = !global.secretmode
 				if Input.is_action_just_pressed(&"down"):
-					global.settings[current_setting] = 100
-			if global.settings[current_setting] < 100 or global.settings[current_setting] > 130:
-				$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, float(global.settings[current_setting]) / 100 - 1)
+					global.settings[current_setting] = 100.0
+				$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, (global.settings[current_setting] - 100) / 100)
 		else:
 			if changing_setting:
 				if global.settings[current_setting] > 100:
 					global.settings[current_setting] = 100.0
 				changing_setting = false
 				$BongoOut.play()
+		print(global.settings[current_setting])
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
