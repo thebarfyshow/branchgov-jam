@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bvcwsun561l7r"]
+
+[ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="1_mild0"]
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="2_07u7q"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_8eixp"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_iuuwk"]
+[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="5_bfdv1"]
+[ext_resource type="PackedScene" uid="uid://4yevrh7m6ywn" path="res://objects/house.tscn" id="6_574t5"]
+[ext_resource type="PackedScene" uid="uid://bbi04b4rmeltx" path="res://objects/knife.tscn" id="6_bfdv1"]
+[ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="7_574t5"]
+[ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="9_l3yqa"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Cliff" parent="." unique_id=1075146581 instance=ExtResource("2_07u7q")]
+position = Vector2(1687.0001, 384)
+rotation = -3.1415925
+scale = Vector2(0.789, -0.789)
+
+[node name="PickRandom2" parent="." unique_id=1817364862 instance=ExtResource("3_8eixp")]
+position = Vector2(1509, 355)
+
+[node name="Lamppost" parent="PickRandom2" unique_id=574190451 instance=ExtResource("3_iuuwk")]
+position = Vector2(-4, -166)
+spawn_chance = 2
+
+[node name="Sign" parent="PickRandom2" unique_id=1112306159 instance=ExtResource("5_bfdv1")]
+position = Vector2(-2, -48)
+spawn_chance = 1
+
+[node name="PickRandom" parent="." unique_id=1248280296 instance=ExtResource("3_8eixp")]
+position = Vector2(-208, 297)
+
+[node name="Lamppost" parent="PickRandom" unique_id=938814111 instance=ExtResource("3_iuuwk")]
+position = Vector2(-31, -146)
+spawn_chance = 2
+
+[node name="Sign" parent="PickRandom" unique_id=1786164269 instance=ExtResource("5_bfdv1")]
+position = Vector2(-29, -51)
+spawn_chance = 2
+
+[node name="House" parent="." unique_id=684918974 instance=ExtResource("6_574t5")]
+position = Vector2(515, 154)
+
+[node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("6_bfdv1")]
+position = Vector2(963, 51)
+
+[node name="Car" parent="." unique_id=1388871114 instance=ExtResource("7_574t5")]
+position = Vector2(1292, 308)
+rotation = -0.116937056
+
+[node name="Island2" parent="." unique_id=1860411894 instance=ExtResource("1_mild0")]
+position = Vector2(65, 347)
+
+[node name="Bench" parent="." unique_id=1565407198 instance=ExtResource("9_l3yqa")]
+position = Vector2(176, 289)
+rotation = -0.16580628
+
+[node name="Cliff2" parent="." unique_id=1311615932 instance=ExtResource("2_07u7q")]
+position = Vector2(-899, 317)
