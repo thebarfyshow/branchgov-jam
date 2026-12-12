@@ -134,7 +134,6 @@ func _physics_process(_delta: float) -> void:
 					global.settings[current_setting] = 100.0
 				changing_setting = false
 				$BongoOut.play()
-		print(global.settings[current_setting])
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
