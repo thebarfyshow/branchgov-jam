@@ -31,17 +31,23 @@ var segments = [
 ]
 var changing_setting: bool
 var current_setting := "camera_sensitivity"
+var doingintro: bool
+var doingfade: bool
+var fadetimer: float
 func _ready():
 	# mouse capturing moved to global autoload
 	if !tutorial:
-		pass
+		$BGM.seek(1.2)
+		$BGMIntense.seek(1.2)
+		cam_shake = 60.0
 	else:
 		$Camera2D/Locked/Clouds.visible = false
 		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
-	#procedural stuff
 	if !tutorial:
+		$UI/ScreenFade.color = $UI/ScreenFade.color.lerp(Color.TRANSPARENT, 0.05)
+		# procedural stuff
 		height = mini(int(($Camera2D.position.y - 720) / 4200), height)
 		heightofs = mini(int(($Camera2D.position.y + 720) / 4200), heightofs)
 		if heightofs != prevheightofs:
@@ -134,6 +140,20 @@ func _physics_process(_delta: float) -> void:
 					global.settings[current_setting] = 100.0
 				changing_setting = false
 				$BongoOut.play()
+		if $Level/Ceiling/Destroy.playing && !doingintro:
+			doingintro = true
+			$WaitAMinute.play()
+			$BGM.stop()
+			cam_shake = 100.0
+			await get_tree().create_timer(1.5).timeout
+			$ReverseCymbal.play()
+			doingfade = true
+			await get_tree().create_timer(1.2).timeout
+			get_tree().change_scene_to_file("res://level.tscn")
+		if doingfade:
+			fadetimer += 1
+			cam_shake = fadetimer * 0.5
+			$Camera2D/Ggg/Fade.color = $Camera2D/Ggg/Fade.color.lerp(Color.WHITE, 0.05)
 	if $Player/Cursor/SoftlockPrevention.is_colliding():
 		$Player/Cursor.position = position_before_softlock
 	else:
@@ -211,7 +231,7 @@ func attachbox():
 	$Player/Cursor/Arrow.visible = false
 
 func camera_stuff():
-	if !changing_setting:
+	if !changing_setting && !doingintro:
 		if Input.is_action_just_pressed("up") and not Input.is_action_pressed("down"):
 			if camvelocity > 0:
 				camvelocity = 0.0
