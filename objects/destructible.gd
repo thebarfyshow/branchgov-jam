@@ -99,7 +99,7 @@ func _physics_process(_delta: float) -> void:
 		if global.combo >= 25 and global.combo < 50:
 			get_tree().get_root().get_node("Level").cam_shake = 60.0 + original_destroycount * 3
 		if global.combo >= 50:
-			get_tree().get_root().get_node("Level").cam_shake = 90.0 + original_destroycount * 3
+			get_tree().get_root().get_node("Level").cam_shake = 120.0 + original_destroycount * 3
 		for i in $Chunks.get_children():
 			if !i.destroyed:
 				if global.combo < 25:
