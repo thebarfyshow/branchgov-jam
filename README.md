@@ -7,6 +7,7 @@ Used resources:
 - Freesound
 - - https://freesound.org/people/mglennsound/sounds/678545
 - - https://freesound.org/people/falcospizaetus/sounds/489993
+- - https://freesound.org/people/JohnsonBrandEditing/sounds/173932/
 - Pixabay
 - - https://pixabay.com/sound-effects/nature-rock-smash-6304/
 - - https://pixabay.com/sound-effects/film-special-effects-wood-smash-3-170418/

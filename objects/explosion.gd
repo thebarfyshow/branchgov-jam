@@ -5,15 +5,15 @@ extends Node2D
 var start_transparency: int = 0
 
 func _ready() -> void:
-	explosion.scale = Vector2(2,2)
+	explosion.scale = Vector2(1.5,1.5)
 	# play sound here
 
 func _process(_delta: float) -> void:
 	
 	if global.combo >= 25 and global.combo < 50:
-		explosion.scale = explosion.scale.lerp(Vector2(3,3), 5 * _delta)
+		explosion.scale = explosion.scale.lerp(Vector2(2.5,2.5), 5 * _delta)
 	if global.combo >= 50:
-		explosion.scale = explosion.scale.lerp(Vector2(4,4), 5 * _delta)
+		explosion.scale = explosion.scale.lerp(Vector2(3.5,3.5), 5 * _delta)
 	
 	start_transparency += 1
 	

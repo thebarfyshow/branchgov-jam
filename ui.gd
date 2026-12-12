@@ -10,6 +10,8 @@ extends CanvasLayer
 @onready var music_normal: AudioStreamPlayer = $"../BGM"
 @onready var music_intense: AudioStreamPlayer = $"../BGMIntense"
 
+@onready var ding_sfx: AudioStreamPlayer = $"../DingSFX"
+
 var prev_score := 0
 var score_text := 0.0
 
@@ -50,7 +52,7 @@ func _physics_process(_delta: float) -> void:
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:
 			rank_ui.scale = Vector2(1.3, 1.3)
-			# play sound here
+			ding_sfx.play()
 			current_rank = global.rank
 		
 		combo_ui.text = ""

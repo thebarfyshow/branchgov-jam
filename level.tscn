@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://xrdj7wdhcq1t" path="res://images/ground/ground.png" id="10_8cye3"]
 [ext_resource type="Texture2D" uid="uid://c2acedoin1afj" path="res://images/ui/cornerfade.png" id="10_aicyk"]
+[ext_resource type="AudioStream" uid="uid://c5e4sagnlyt3s" path="res://sounds/ding.wav" id="10_hvubb"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_fedht"]
 [ext_resource type="Texture2D" uid="uid://dg427lm1tp2v3" path="res://images/ui/combobar.png" id="12_8b0r0"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="12_ait7k"]
@@ -469,6 +470,11 @@ bus = &"SFX"
 [node name="CrowdSFX" type="AudioStreamPlayer" parent="." unique_id=1881992455]
 stream = ExtResource("12_ait7k")
 volume_db = -10.0
+bus = &"SFX"
+
+[node name="DingSFX" type="AudioStreamPlayer" parent="." unique_id=1091848113]
+stream = ExtResource("10_hvubb")
+volume_db = -12.5
 bus = &"SFX"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1616992060]
