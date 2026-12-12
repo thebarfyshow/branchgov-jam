@@ -183,7 +183,7 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event):
 	if event is InputEventMouseMotion:
-		$Player/Cursor.velocity = event.relative * 100 * 75 / 50
+		$Player/Cursor.velocity = event.relative * 100 * global.settings["mouse_sensitivity"] / 50
 		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-16000,16000)
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-16000,16000)
 
@@ -227,9 +227,9 @@ func camera_stuff():
 
 		# For keyboard users, holding the key keeps moving the camera
 		if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
-			camvelocity -= 1.5 * 75 / 50
+			camvelocity -= 1.5 * global.settings["camera_sensitivity"] / 50
 		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
-			camvelocity += 1.5 * 75 / 50
+			camvelocity += 1.5 * global.settings["camera_sensitivity"] / 50
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
