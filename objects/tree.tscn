@@ -32,7 +32,7 @@ skew = 0.034598827
 texture = ExtResource("4_bgjwx")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=69239848]
-polygon = PackedVector2Array(-16, -15, 14, -31, 17, 49, -18, 62, -18, 50, -29, 46, -38, 29, -32, 18, -16, 19)
+polygon = PackedVector2Array(-16, -15, 14, -31, 17, 49, -25, 65, -30, 55, -33, 48, -38, 29, -32, 18, -17, -2)
 
 [node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=819268035]
 collision_layer = 3
@@ -53,7 +53,7 @@ skew = 0.034598827
 texture = ExtResource("4_bgjwx")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=2068799831]
-polygon = PackedVector2Array(25, 117, -25, 117, -18, 84, -18, 61, 18, 48, 38, 36, 48, 29, 56, 40, 37, 60, 18, 68, 18, 86)
+polygon = PackedVector2Array(37, 117, -35, 117, -24, 84, -25, 65, 4, 36, 35, 29, 48, 29, 56, 40, 37, 60, 26, 70, 26, 85)
 
 [node name="RigidBody2D2" type="RigidBody2D" parent="Chunks" unique_id=885659359]
 collision_layer = 3
@@ -74,7 +74,7 @@ offset_bottom = -84.09206
 scale = Vector2(1.4797229, 1.2664957)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
-polygon = PackedVector2Array(-43, 33, -94, -5, -73, -65, -64, -65, -57, -111, 15, -124, 46, -63, 91, -31, 70, 38, -2, 39, -11, 11)
+polygon = PackedVector2Array(-43, 33, -94, -5, -73, -65, -64, -65, -57, -111, 15, -124, 46, -63, 91, -31, 70, 38, -2, 39, -16, 27)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
 scale = Vector2(0.5, 0.49999997)
