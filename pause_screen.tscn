@@ -6,7 +6,22 @@
 [ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="3_un6tb"]
 [ext_resource type="Texture2D" uid="uid://b573h82emom2g" path="res://images/box/box0001.png" id="5_cfagd"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="6_kt88e"]
-[ext_resource type="Texture2D" uid="uid://d0hvbaehcw31c" path="res://images/ui/eep.png" id="7_odlcw"]
+[ext_resource type="Texture2D" uid="uid://dcuuabsjf1v6f" path="res://images/ui/pause1.png" id="7_cdmje"]
+[ext_resource type="Texture2D" uid="uid://c7j5yj08fmy7l" path="res://images/ui/pause2.png" id="8_ky140"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_otygw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_cdmje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ky140")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [node name="PauseScreen" type="CanvasLayer" unique_id=1309038064]
 process_mode = 3
@@ -88,7 +103,10 @@ stream = ExtResource("6_kt88e")
 volume_db = -10.0
 bus = &"SFX"
 
-[node name="Eep" type="Sprite2D" parent="." unique_id=674490913]
+[node name="Eep" type="AnimatedSprite2D" parent="." unique_id=2129258267]
 texture_filter = 1
-position = Vector2(1189, 88)
-texture = ExtResource("7_odlcw")
+position = Vector2(1170, 113.99999)
+scale = Vector2(0.60620904, 0.60620904)
+sprite_frames = SubResource("SpriteFrames_otygw")
+autoplay = "default"
+frame_progress = 0.08408411
