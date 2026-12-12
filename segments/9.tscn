@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bok1p08rntv0o"]
+
+[ext_resource type="PackedScene" uid="uid://dcbmxvctyu5md" path="res://objects/island.tscn" id="1_0siyv"]
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="2_2lp8n"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="3_fwl0v"]
+[ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="4_fwl0v"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="4_yc7ag"]
+[ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="5_64umv"]
+[ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="7_yc7ag"]
+[ext_resource type="PackedScene" uid="uid://bbi04b4rmeltx" path="res://objects/knife.tscn" id="8_64umv"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Island" parent="." unique_id=1860411894 instance=ExtResource("1_0siyv")]
+position = Vector2(237, 411.00006)
+scale = Vector2(-0.789, 0.789)
+
+[node name="Cliff" parent="." unique_id=1075146581 instance=ExtResource("2_2lp8n")]
+position = Vector2(1560, 454)
+rotation = -3.1415925
+scale = Vector2(0.789, -0.789)
+
+[node name="PickRandom2" parent="." unique_id=1817364862 instance=ExtResource("3_fwl0v")]
+position = Vector2(1094, 450)
+
+[node name="Car" parent="PickRandom2" unique_id=574190451 instance=ExtResource("4_fwl0v")]
+position = Vector2(-13, -61)
+spawn_chance = 1
+
+[node name="Tree" parent="PickRandom2" unique_id=191714126 instance=ExtResource("4_yc7ag")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Sign" parent="PickRandom2" unique_id=1112306159 instance=ExtResource("5_64umv")]
+position = Vector2(-2, -48)
+spawn_chance = 1
+
+[node name="PickRandom" parent="." unique_id=1248280296 instance=ExtResource("3_fwl0v")]
+position = Vector2(76, 382)
+
+[node name="Tree" parent="PickRandom" unique_id=672457257 instance=ExtResource("4_yc7ag")]
+position = Vector2(-8, -112)
+spawn_chance = 1
+
+[node name="Sign" parent="PickRandom" unique_id=1786164269 instance=ExtResource("5_64umv")]
+position = Vector2(-2, -48)
+spawn_chance = 1
+
+[node name="Bench" parent="." unique_id=1670398496 instance=ExtResource("7_yc7ag")]
+position = Vector2(1386, 388)
+
+[node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("8_64umv")]
+position = Vector2(193, 43)
+
+[node name="Knife2" parent="." unique_id=642755925 instance=ExtResource("8_64umv")]
+position = Vector2(1200, 94)
+direction = -1.0
