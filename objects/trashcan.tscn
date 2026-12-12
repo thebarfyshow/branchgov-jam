@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_2m32b"]
 [ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_yf4n6"]
+[ext_resource type="Texture2D" uid="uid://bfbtuuy6e2416" path="res://images/props/fishbone.png" id="3_ty3hi"]
 [ext_resource type="Texture2D" uid="uid://lhxnywe85q15" path="res://images/props/trashcan.png" id="4_ty3hi"]
 [ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="4_x5vjp"]
-[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="5_ty3hi"]
 [ext_resource type="Texture2D" uid="uid://bhrdyqvau7865" path="res://images/props/trashcan_lid.png" id="5_x5vjp"]
 
 [node name="Trash Can" type="Node2D" unique_id=574190451 groups=["destructible"]]
@@ -22,8 +22,8 @@ script = ExtResource("2_yf4n6")
 
 [node name="Sprite2D" type="Sprite2D" parent="Chunks/RigidBody2D4" unique_id=609805173]
 position = Vector2(0, -1.5258788e-05)
-scale = Vector2(0.5, 0.4999999)
-texture = ExtResource("5_ty3hi")
+scale = Vector2(0.64605635, 0.64605623)
+texture = ExtResource("3_ty3hi")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=1021088976]
 polygon = PackedVector2Array(-26, -28, 26, -28, 26, 25, -23, 24)
