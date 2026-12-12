@@ -124,8 +124,9 @@ func _physics_process(_delta: float) -> void:
 			$SettingAdjust/UI/TextureProgressBar.value = lerpf($SettingAdjust/UI/TextureProgressBar.value, global.settings[current_setting], 0.25)
 			if global.settings[current_setting] > 100:
 				if Input.is_action_just_pressed(&"up"):
-					$Beep.pitch_scale = global.settings[current_setting] / 100
-					$Beep.play()
+					if global.settings[current_setting] > 130:
+						$Beep.pitch_scale = global.settings[current_setting] / 100
+						$Beep.play()
 					if global.settings[current_setting] == 200:
 						$SecretMode.play()
 						cam_shake = 300.0
