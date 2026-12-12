@@ -35,6 +35,7 @@ var doingintro: bool
 var doingfade: bool
 var fadetimer: float
 func _ready():
+	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
 		$BGM.seek(1.2)
@@ -65,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 				$Level.add_child(b)
 				var s = preload("res://objects/scissors_line.tscn").instantiate()
 				s.direction = [-1, 1].pick_random()
-				s.position.y = height * 4200 - 720 * i + randi_range(-600, 0)
+				s.position.y = height * 4200 - 720 * i + randi_range(-800, -200)
 				if $Camera2D.position.y < -4000:
 					s.count = 3
 				elif $Camera2D.position.y < -2000:
@@ -149,7 +150,8 @@ func _physics_process(_delta: float) -> void:
 			$ReverseCymbal.play()
 			doingfade = true
 			await get_tree().create_timer(1.2).timeout
-			get_tree().change_scene_to_packed(global.whatthefuck)
+			get_tree().change_scene_to_packed(global.levelscene)
+			RenderingServer.render_loop_enabled = false
 		if doingfade:
 			fadetimer += 1
 			cam_shake = fadetimer * 0.5

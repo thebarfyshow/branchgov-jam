@@ -32,7 +32,7 @@ var stats = {
 
 var secretmode = false
 var paused: bool
-var whatthefuck: PackedScene = preload("res://level.tscn")
+var levelscene: PackedScene = preload("res://level.tscn")
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
