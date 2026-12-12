@@ -78,6 +78,7 @@ func _physics_process(_delta: float) -> void:
 			global.combotimer = 180
 			if object != "":
 				global.stats[object] += 1
+				global.stats["total_objects"] += 1
 
 			var show_hit_score = hit_score_anim_scene.instantiate()
 			show_hit_score.global_position = global_position

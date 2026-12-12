@@ -35,6 +35,7 @@ var doingintro: bool
 var doingfade: bool
 var fadetimer: float
 func _ready():
+	global.reset_stats()
 	global.score = 0
 	global.combotimer = 0
 	global.combo = 0
