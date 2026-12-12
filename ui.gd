@@ -9,10 +9,15 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 10 #originally 121
+var time_left: float = 6 #originally 121
 var minutes: int = 0
 var seconds: int = 0
+var opened_results = false
 
+func _ready() -> void:
+	if !$"..".tutorial:
+		$Results.visible = false
+	
 func _physics_process(_delta: float) -> void:
 
 	# Score and combo
@@ -38,12 +43,27 @@ func _physics_process(_delta: float) -> void:
 	$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
 
 	# Timer
-	time_left -= _delta
-	minutes = int(floor(time_left) / 60)
-	seconds = int(time_left) % 60
-	timer_bar_ui.value = time_left
-	timer_ui.text = "%d:%02d" % [minutes, seconds]
-	if time_left < 31:
-		timer_ui.add_theme_color_override("default_color", Color.RED)
-	if time_left < 0:
-		timer_ui.text = "Time's up!"
+	if !$"..".tutorial:
+		time_left -= _delta
+		minutes = int(floor(time_left) / 60)
+		seconds = int(time_left) % 60
+		timer_bar_ui.value = time_left
+		timer_ui.text = "%d:%02d" % [minutes, seconds]
+		if time_left == 0:
+			print("shit")
+		if time_left < 31:
+			timer_ui.add_theme_color_override("default_color", Color.RED)
+		if time_left < 0:
+			if !opened_results:
+				show_stats()
+				opened_results = true
+			timer_ui.text = "Time's up!"
+
+func show_stats():
+	$UI.visible = false
+	$TimerUI.visible = false
+	$"..".process_mode = Node.PROCESS_MODE_DISABLED
+	$"../BGM".stop()
+	$Results.visible = true
+	$Results/AnimationPlayer.play("Results")
+	$Results/BG.play()
