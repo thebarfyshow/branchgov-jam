@@ -66,6 +66,8 @@ func _physics_process(_delta: float) -> void:
 			combo_ui.text = "Combo x" + str(global.combo) + "!?!?!"
 		if global.score != prev_score:
 			$UI.position.y = -10
+		if global.combo > global.stats["best_combo"]:
+			global.stats["best_combo"] = global.combo
 		prev_score = global.score
 		var s: float = randf_range(1, 2)
 		$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
@@ -96,6 +98,8 @@ func _physics_process(_delta: float) -> void:
 			music_intense.volume_db = -80
 
 func show_stats():
+	global.stats["score"] = global.score
+	
 	$UI.visible = false
 	$TimerUI.visible = false
 	$"..".process_mode = Node.PROCESS_MODE_DISABLED
@@ -103,3 +107,16 @@ func show_stats():
 	$Results.visible = true
 	$Results/AnimationPlayer.play("Results")
 	$Results/BG.play()
+	
+	$Results/Stats/Score.text = str("Score: ",int(global.stats["score"]))
+	$Results/Stats/Combo.text = str("Best Combo: ",int(global.stats["best_combo"]))
+	$Results/Stats/Distance.text = str("Travel Distance: ",int(global.stats["travel_distance"]))
+	$Results/Stats/ObjectsDestroyed.text = str(int(global.stats["total_objects"])," Objects Destroyed")
+	$Results/Stats/Drops.text = str("Drops: ",int(global.stats["drops"]))
+	$Results/Stats/Houses.text = str(int(global.stats["house"]))
+	$Results/Stats/Cars.text = str(int(global.stats["car"]))
+	$Results/Stats/Lampposts.text = str(int(global.stats["lamppost"]))
+	$Results/Stats/Trashcans.text = str(int(global.stats["trashcan"]))
+	$Results/Stats/Benches.text = str(int(global.stats["bench"]))
+	$Results/Stats/Trees.text = str(int(global.stats["tree"]))
+	$Results/Stats/Signs.text = str(int(global.stats["sign"]))

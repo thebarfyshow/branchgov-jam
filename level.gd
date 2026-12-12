@@ -52,7 +52,6 @@ func _physics_process(_delta: float) -> void:
 			$SaveArea.position.y = lowestcamera + 556
 			print("removed old chunk")
 		prevheightofs = heightofs
-		print($Camera2D.position.y)
 		if height != prevheight:
 			for i: int in range(6):
 				var b = segments.pick_random().instantiate()
@@ -60,7 +59,7 @@ func _physics_process(_delta: float) -> void:
 				$Level.add_child(b)
 				var s = preload("res://objects/scissors_line.tscn").instantiate()
 				s.direction = [-1, 1].pick_random()
-				s.position.y = height * 4200 - 720 * i + randi_range(-300, 300)
+				s.position.y = height * 4200 - 720 * i + randi_range(-600, 0)
 				if $Camera2D.position.y < -4000:
 					s.count = 3
 				elif $Camera2D.position.y < -2000:
@@ -184,7 +183,7 @@ func _physics_process(_delta: float) -> void:
 
 func _input(event):
 	if event is InputEventMouseMotion:
-		$Player/Cursor.velocity = event.relative * 100 * global.settings["mouse_sensitivity"] / 50
+		$Player/Cursor.velocity = event.relative * 100 * 75 / 50
 		$Player/Cursor.velocity.x = clamp($Player/Cursor.velocity.x,-16000,16000)
 		$Player/Cursor.velocity.y = clamp($Player/Cursor.velocity.y,-16000,16000)
 
@@ -228,9 +227,9 @@ func camera_stuff():
 
 		# For keyboard users, holding the key keeps moving the camera
 		if Input.is_action_pressed("up") and not Input.is_action_pressed("down"):
-			camvelocity -= 1.5 * global.settings["camera_sensitivity"] / 50
+			camvelocity -= 1.5 * 75 / 50
 		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
-			camvelocity += 1.5 * global.settings["camera_sensitivity"] / 50
+			camvelocity += 1.5 * 75 / 50
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:

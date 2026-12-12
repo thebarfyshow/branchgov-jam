@@ -2,7 +2,7 @@ extends Node2D
 var damage = 50000
 var destroycount = 0
 var original_destroycount = 0
-
+@export var object = ""
 const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
 
 @export var variety = 0
@@ -13,7 +13,7 @@ const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
 var type = 0
 func _ready() -> void:
 	randomize()
-	if is_in_group("car"):
+	if object == "car":
 		$Chunks.modulate.a = 1.0
 		$Main.visible = false
 		var car_color = [
@@ -72,7 +72,8 @@ func _physics_process(_delta: float) -> void:
 			global.combo += 1
 			$/root/Level.spawncrowd()
 			global.combotimer = 180
-
+			if object != "":
+				global.stats[object] += 1
 			var show_hit_score = hit_score_anim_scene.instantiate()
 			show_hit_score.global_position = global_position
 			show_hit_score.z_index = 5

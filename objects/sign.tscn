@@ -7,11 +7,12 @@
 
 [node name="Sign" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_swrs8")
+object = "sign"
 hardness = 50.0
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
-[node name="RigidBody2D2" type="RigidBody2D" parent="Chunks" unique_id=885659359]
+[node name="RigidBody2D2" type="RigidBody2D" parent="Chunks" unique_id=885659359 groups=["sign"]]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_ndhlg")

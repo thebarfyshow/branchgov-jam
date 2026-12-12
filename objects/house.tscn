@@ -8,6 +8,7 @@
 
 [node name="House" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_egi40")
+object = "house"
 variety = 8
 hardness = 750.0
 score_value = 1000

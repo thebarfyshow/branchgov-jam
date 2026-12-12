@@ -31,7 +31,8 @@ func destroy(velocity,score_position):
 					global.combotimer += combo_timer_refill
 				if global.combotimer > 180:
 					global.combotimer = 180
-
+				if is_in_group("sign"):
+					global.stats["sign"] += 1
 				var show_hit_score = hit_score_anim_scene.instantiate()
 				show_hit_score.global_position = score_position
 				show_hit_score.z_index = 5

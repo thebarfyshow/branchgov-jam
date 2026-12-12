@@ -15,6 +15,20 @@ var settings = {
 	"camera_sensitivity":50.0,
 	"mouse_sensitivity":50.0
 }
+var stats = {
+	"score":0
+	,"best_combo":0
+	,"travel_distance":0
+	,"total_objects":0
+	,"drops":0
+	,"house":0
+	,"car":0
+	,"lamppost":0
+	,"trashcan":0
+	,"bench":0
+	,"tree":0
+	,"sign":0
+}
 
 var secretmode = false
 

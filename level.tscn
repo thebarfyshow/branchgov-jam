@@ -734,15 +734,29 @@ horizontal_alignment = 2
 [node name="Drops" type="Label" parent="UI/Results/Stats" unique_id=170056870]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 177.0
-offset_top = 479.99997
-offset_right = 1141.0
-offset_bottom = 608.0
+offset_left = 176.0
+offset_top = 440.0
+offset_right = 1140.0
+offset_bottom = 568.0
 rotation = 0.067490585
 scale = Vector2(0.39214197, 0.36988816)
 theme_override_fonts/font = ExtResource("17_v7sqt")
 theme_override_font_sizes/font_size = 100
 text = "Drops: "
+
+[node name="Distance" type="Label" parent="UI/Results/Stats" unique_id=627106834]
+visible = false
+modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
+layout_mode = 0
+offset_left = 177.0
+offset_top = 438.0
+offset_right = 1141.0
+offset_bottom = 566.0
+rotation = 0.067490585
+scale = Vector2(0.39214197, 0.36988816)
+theme_override_fonts/font = ExtResource("17_v7sqt")
+theme_override_font_sizes/font_size = 100
+text = "Travel Distance:"
 
 [node name="Houses" type="Label" parent="UI/Results/Stats" unique_id=1683070171]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
@@ -876,19 +890,6 @@ horizontal_alignment = 2
 position = Vector2(1001.46423, 70.16667)
 scale = Vector2(0.8510982, 0.8510982)
 texture = ExtResource("24_mleqk")
-
-[node name="Drops2" type="Label" parent="UI/Results/Stats" unique_id=627106834]
-modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
-layout_mode = 0
-offset_left = 177.0
-offset_top = 438.0
-offset_right = 1141.0
-offset_bottom = 566.0
-rotation = 0.067490585
-scale = Vector2(0.39214197, 0.36988816)
-theme_override_fonts/font = ExtResource("17_v7sqt")
-theme_override_font_sizes/font_size = 100
-text = "Travel Distance:"
 
 [node name="Results" type="AudioStreamPlayer" parent="UI/Results" unique_id=2090508411]
 stream = ExtResource("25_2h3vt")

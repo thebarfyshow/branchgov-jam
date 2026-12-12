@@ -9,6 +9,7 @@
 
 [node name="Trash Can" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_2m32b")
+object = "trashcan"
 hardness = 150.0
 score_value = 300
 

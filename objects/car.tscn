@@ -10,8 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://bkkvmqu5ondw" path="res://images/props/car_wheels.png" id="6_nb46o"]
 [ext_resource type="AudioStream" uid="uid://r8uogm3h0bnb" path="res://sounds/carhonk.wav" id="9_tgntg"]
 
-[node name="Car" type="Node2D" unique_id=574190451 groups=["car", "destructible"]]
+[node name="Car" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_8uxvd")
+object = "car"
 hardness = 500.0
 score_value = 600
 
