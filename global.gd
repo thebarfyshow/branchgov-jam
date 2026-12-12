@@ -32,6 +32,7 @@ var stats = {
 
 var secretmode = false
 var paused: bool
+var disable_pause = true
 var levelscene: PackedScene = preload("res://level.tscn")
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -40,7 +41,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("click") && !paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	if Input.is_action_just_pressed("escape"):
+	if Input.is_action_just_pressed("escape") and !disable_pause:
 		if paused:
 			$/root/PauseScreen.queue_free()
 		else:

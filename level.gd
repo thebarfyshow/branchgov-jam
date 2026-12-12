@@ -35,6 +35,7 @@ var doingintro: bool
 var doingfade: bool
 var fadetimer: float
 func _ready():
+	global.disable_pause = false
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
@@ -143,6 +144,7 @@ func _physics_process(_delta: float) -> void:
 				changing_setting = false
 				$BongoOut.play()
 		if $Level/Ceiling/Destroy.playing && !doingintro:
+			global.disable_pause = true
 			doingintro = true
 			$WaitAMinute.play()
 			$BGM.stop()
