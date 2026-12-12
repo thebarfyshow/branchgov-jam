@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dbss4ia6x0vn3"]
+
+[ext_resource type="PackedScene" uid="uid://85621iljutld" path="res://objects/cliff.tscn" id="1_y54be"]
+[ext_resource type="PackedScene" uid="uid://i1s2wk5hi1p7" path="res://objects/pick_random.tscn" id="2_hbyjo"]
+[ext_resource type="PackedScene" uid="uid://kv484dtgdweg" path="res://objects/lamppost.tscn" id="3_h2xeh"]
+[ext_resource type="PackedScene" uid="uid://lnw17mhllwha" path="res://objects/tree.tscn" id="3_nce8w"]
+[ext_resource type="PackedScene" uid="uid://bbi04b4rmeltx" path="res://objects/knife.tscn" id="6_0es0j"]
+
+[node name="Segment" type="Node2D" unique_id=532789537]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+offset_left = -344.0
+offset_right = 1624.0
+offset_bottom = 640.0
+border_color = Color(1, 1, 1, 1)
+border_width = 5.0
+metadata/_edit_use_anchors_ = true
+
+[node name="PickRandom2" parent="." unique_id=1817364862 instance=ExtResource("2_hbyjo")]
+position = Vector2(1534, 440)
+
+[node name="Lamppost" parent="PickRandom2" unique_id=574190451 instance=ExtResource("3_h2xeh")]
+position = Vector2(-31, -146)
+spawn_chance = 1
+
+[node name="Tree" parent="PickRandom2" unique_id=919110569 instance=ExtResource("3_nce8w")]
+position = Vector2(-39, -96)
+spawn_chance = 1
+
+[node name="PickRandom" parent="." unique_id=1248280296 instance=ExtResource("2_hbyjo")]
+position = Vector2(-187, 407)
+
+[node name="Lamppost" parent="PickRandom" unique_id=938814111 instance=ExtResource("3_h2xeh")]
+position = Vector2(-31, -146)
+spawn_chance = 1
+
+[node name="Tree" parent="PickRandom" unique_id=685503434 instance=ExtResource("3_nce8w")]
+position = Vector2(-38, -101)
+spawn_chance = 1
+
+[node name="Knife2" parent="." unique_id=230258828 instance=ExtResource("6_0es0j")]
+position = Vector2(466, 377)
+
+[node name="Knife3" parent="." unique_id=1154142834 instance=ExtResource("6_0es0j")]
+position = Vector2(1160, 368)
+
+[node name="Knife4" parent="." unique_id=310210793 instance=ExtResource("6_0es0j")]
+position = Vector2(833, 176)
+
+[node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("6_0es0j")]
+position = Vector2(127, 187)
+
+[node name="Cliff" parent="." unique_id=1860411894 instance=ExtResource("1_y54be")]
+position = Vector2(2075, 466)
+scale = Vector2(-0.789, 0.789)
+
+[node name="Cliff2" parent="." unique_id=1311615932 instance=ExtResource("1_y54be")]
+position = Vector2(-878, 427)
