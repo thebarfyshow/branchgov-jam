@@ -36,6 +36,7 @@ var doingfade: bool
 var fadetimer: float
 func _ready():
 	global.score = 0
+	global.combotimer = 0
 	global.combo = 0
 	global.combomult = 0
 	global.rank = "F"

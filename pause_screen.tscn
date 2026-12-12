@@ -73,7 +73,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 resize_font_to_fit = true
 
-[node name="Exit2" type="AnimatedSprite2D" parent="." unique_id=1056069441]
+[node name="Restart" type="AnimatedSprite2D" parent="." unique_id=1056069441]
 modulate = Color(0, 1, 0.53125, 1)
 position = Vector2(129, 128)
 sprite_frames = ExtResource("1_gkx8r")
@@ -81,7 +81,7 @@ autoplay = "default"
 centered = false
 metadata/_edit_group_ = true
 
-[node name="Label" type="Label" parent="Exit2" unique_id=1865659806]
+[node name="Label" type="Label" parent="Restart" unique_id=1865659806]
 offset_left = -67.0
 offset_top = 136.0
 offset_right = 202.0
@@ -99,9 +99,9 @@ offset_top = 624.0
 offset_right = 389.0
 offset_bottom = 892.0
 scale = Vector2(0.25, 0.25)
-max_value = 30.0
+max_value = 60.0
 step = 0.0
-value = 30.0
+value = 60.0
 fill_mode = 4
 texture_progress = ExtResource("5_cfagd")
 

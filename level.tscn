@@ -906,6 +906,7 @@ offset_left = -6.0
 offset_top = -6.0
 offset_right = 1312.0
 offset_bottom = 747.0
+metadata/_edit_lock_ = true
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("16_5pxul")
