@@ -107,7 +107,7 @@ func _physics_process(_delta: float) -> void:
 				if global.combo >= 25 and global.combo < 50:
 					i.destroy(Vector2(randf_range(-100.0,100.0),randf_range(-100.0,-100.0)),null)
 				if global.combo >= 50:
-					i.destroy(Vector2(randf_range(-150.0,150.0),randf_range(-150.0,-150.0)),null)
+					i.destroy(Vector2(randf_range(-200.0,200.0),randf_range(-200.0,-200.0)),null)
 
 func start_destruction():
 	$Chunks.modulate.a = 1.0
