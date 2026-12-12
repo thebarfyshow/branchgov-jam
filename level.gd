@@ -52,6 +52,7 @@ func _physics_process(_delta: float) -> void:
 			$SaveArea.position.y = lowestcamera + 556
 			print("removed old chunk")
 		prevheightofs = heightofs
+		print($Camera2D.position.y)
 		if height != prevheight:
 			for i: int in range(6):
 				var b = segments.pick_random().instantiate()
@@ -60,9 +61,9 @@ func _physics_process(_delta: float) -> void:
 				var s = preload("res://objects/scissors_line.tscn").instantiate()
 				s.direction = [-1, 1].pick_random()
 				s.position.y = height * 4200 - 720 * i + randi_range(-300, 300)
-				if height < -8:
+				if $Camera2D.position.y < -4000:
 					s.count = 3
-				elif height < -4:
+				elif $Camera2D.position.y < -2000:
 					s.count = 2
 				else:
 					s.count = 1
