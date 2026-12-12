@@ -16,7 +16,9 @@ func _process(_delta: float) -> void:
 			$ProgressSFX.play()
 		if timer > 30:
 			if option == "exit":
-				get_tree().quit()
+				global.paused = false
+				$/root/PauseScreen.queue_free()
+				get_tree().change_scene_to_file("res://leveltutorialnew.tscn")
 	else:
 		timer = -1
 	if timer != -1:
