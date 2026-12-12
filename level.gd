@@ -127,7 +127,7 @@ func _physics_process(_delta: float) -> void:
 						global.secretmode = !global.secretmode
 				if Input.is_action_just_pressed(&"down"):
 					global.settings[current_setting] = 100.0
-				$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, (global.settings[current_setting] - 100) / 100)
+			$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, (global.settings[current_setting] - 100) / 100)
 		else:
 			if changing_setting:
 				if global.settings[current_setting] > 100:
