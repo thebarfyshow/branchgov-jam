@@ -66,3 +66,6 @@ rotation = -0.16580628
 
 [node name="Cliff2" parent="." unique_id=1311615932 instance=ExtResource("2_07u7q")]
 position = Vector2(-899, 317)
+
+[node name="Knife2" parent="." unique_id=1609336861 instance=ExtResource("6_bfdv1")]
+position = Vector2(37, 43)
