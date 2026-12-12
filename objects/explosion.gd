@@ -7,6 +7,10 @@ var start_transparency: int = 0
 
 func _ready() -> void:
 	explosion.scale = Vector2(1.5,1.5)
+	if global.combo >= 25 and global.combo < 50:
+		explosion_sfx.volume_db = -10
+	if global.combo >= 50:
+		explosion_sfx.volume_db = -5
 	explosion_sfx.play()
 
 func _process(_delta: float) -> void:
