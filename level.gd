@@ -28,6 +28,9 @@ var segments = [
 	preload("res://segments/5.tscn"),
 	preload("res://segments/6.tscn"),
 	preload("res://segments/7.tscn"),
+	preload("res://segments/8.tscn"),
+	preload("res://segments/9.tscn"),
+	preload("res://segments/10.tscn"),
 ]
 var changing_setting: bool
 var current_setting := "camera_sensitivity"

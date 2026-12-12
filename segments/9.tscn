@@ -58,8 +58,8 @@ spawn_chance = 1
 position = Vector2(1386, 388)
 
 [node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("8_64umv")]
-position = Vector2(193, 43)
+position = Vector2(341, 109)
 
 [node name="Knife2" parent="." unique_id=642755925 instance=ExtResource("8_64umv")]
-position = Vector2(1200, 94)
+position = Vector2(885, 107)
 direction = -1.0
