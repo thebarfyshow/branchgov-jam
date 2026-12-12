@@ -99,9 +99,9 @@ offset_top = 624.0
 offset_right = 389.0
 offset_bottom = 892.0
 scale = Vector2(0.25, 0.25)
-max_value = 30.0
+max_value = 60.0
 step = 0.0
-value = 30.0
+value = 60.0
 fill_mode = 4
 texture_progress = ExtResource("5_cfagd")
 
