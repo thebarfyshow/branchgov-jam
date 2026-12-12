@@ -44,7 +44,6 @@ spawn_chance = 2
 [node name="Trash Can" parent="PickRandom" unique_id=1933852360 instance=ExtResource("6_4tg1e")]
 position = Vector2(-1, -53)
 rotation = 0.06386279
-spawn_chance = 2
 
 [node name="Car" parent="PickRandom" unique_id=755855498 instance=ExtResource("8_ntuoh")]
 position = Vector2(47, -50)
@@ -98,7 +97,6 @@ spawn_chance = 4
 [node name="Bench" parent="PickRandom5" unique_id=2094057648 instance=ExtResource("6_rbi63")]
 position = Vector2(1151, 443)
 rotation = -0.04725627
-spawn_chance = 2
 
 [node name="Car" parent="PickRandom5" unique_id=1331037093 instance=ExtResource("8_ntuoh")]
 position = Vector2(1148, 431)
@@ -115,4 +113,3 @@ spawn_chance = 4
 [node name="Bench" parent="PickRandom6" unique_id=457944988 instance=ExtResource("6_rbi63")]
 position = Vector2(1120, 440)
 rotation = 0.16187166
-spawn_chance = 2

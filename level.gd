@@ -35,6 +35,10 @@ var doingintro: bool
 var doingfade: bool
 var fadetimer: float
 func _ready():
+	global.score = 0
+	global.combo = 0
+	global.combomult = 0
+	global.rank = "F"
 	global.disable_pause = false
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload

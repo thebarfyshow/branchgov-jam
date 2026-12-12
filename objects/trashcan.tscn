@@ -10,12 +10,12 @@
 [node name="Trash Can" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_2m32b")
 object = "trashcan"
-hardness = 150.0
+hardness = 100.0
 score_value = 300
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
-[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=2085888698]
+[node name="RigidBody2D4" type="RigidBody2D" parent="Chunks" unique_id=2085888698 groups=["trashcan"]]
 collision_layer = 3
 collision_mask = 4
 script = ExtResource("2_yf4n6")
@@ -39,7 +39,7 @@ scale = Vector2(0.5, 0.4999999)
 texture = ExtResource("4_ty3hi")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D2" unique_id=940403097]
-polygon = PackedVector2Array(-49, -41, -32, 62, 36, 62, 41, -41)
+polygon = PackedVector2Array(-54, -47, -32, 62, 36, 62, 50, -48, -4, -62)
 
 [node name="RigidBody2D3" type="RigidBody2D" parent="Chunks" unique_id=1601395164]
 collision_layer = 3
@@ -52,7 +52,7 @@ scale = Vector2(0.5, 0.4999999)
 texture = ExtResource("5_x5vjp")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D3" unique_id=1733779652]
-polygon = PackedVector2Array(-61, -49, -37, 62, 42, 62, 54, -53, -6, -66)
+polygon = PackedVector2Array(-66, -49, -37, 62, 42, 62, 59, -56, -7, -73)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
 visible = false

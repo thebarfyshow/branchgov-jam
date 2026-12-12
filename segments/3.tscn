@@ -12,6 +12,7 @@
 [node name="Segment" type="Node2D" unique_id=532789537]
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
+visible = false
 offset_left = -344.0
 offset_right = 1624.0
 offset_bottom = 640.0
@@ -46,7 +47,10 @@ spawn_chance = 2
 
 [node name="Trash Can" parent="PickRandom" unique_id=749344722 instance=ExtResource("6_x4twt")]
 position = Vector2(-16, -55)
-spawn_chance = 2
+
+[node name="Bench" parent="PickRandom" unique_id=355614982 instance=ExtResource("6_15p4s")]
+position = Vector2(-22.999992, -18)
+rotation = -0.04725627
 
 [node name="PickRandom2" parent="." unique_id=2021370756 instance=ExtResource("3_dtsee")]
 position = Vector2(288, 424)
@@ -88,9 +92,7 @@ spawn_chance = 2
 [node name="Trash Can" parent="PickRandom4" unique_id=551299214 instance=ExtResource("6_x4twt")]
 position = Vector2(-1, -53)
 rotation = 0.20371726
-spawn_chance = 2
 
 [node name="Bench" parent="." unique_id=1636054713 instance=ExtResource("6_15p4s")]
 position = Vector2(1152, 256)
 rotation = -0.04725627
-spawn_chance = 2
