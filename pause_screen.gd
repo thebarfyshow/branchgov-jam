@@ -8,20 +8,20 @@ func shared() -> void: # this is so dumb
 	if timer == -1:
 		timer = 0
 	timer += 1
-	if timer % 6 == 1:
+	if timer % 4 == 1:
 		$ProgressSFX.pitch_scale = 0.5 + float(timer) / 60
 		$ProgressSFX.play()
 func _process(_delta: float) -> void:
 	$Exit.scale = lerp($Exit.scale,Vector2(1.0,1.0),0.1)
 	$Restart.scale = lerp($Restart.scale,Vector2(1.0,1.0),0.1)
-	if Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Exit.get_local_mouse_position()):
+	if DisplayServer.window_is_focused() && Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Exit.get_local_mouse_position()):
 		$Exit.scale = lerp($Exit.scale,Vector2(1.1,1.1),0.3)
 		shared()
 		if timer > 60:
 			global.paused = false
 			$/root/PauseScreen.queue_free()
 			get_tree().change_scene_to_file("res://leveltutorialnew.tscn")
-	elif Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Restart.get_local_mouse_position()):
+	elif DisplayServer.window_is_focused() && Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Restart.get_local_mouse_position()):
 		$Restart.scale = lerp($Restart.scale,Vector2(1.1,1.1),0.3)
 		shared()
 		if timer > 60:
