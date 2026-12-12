@@ -431,6 +431,9 @@ metadata/_edit_lock_ = true
 [node name="Cursor" parent="Player" index="0" unique_id=1920800984]
 position = Vector2(638, 384)
 
+[node name="Dird" parent="Player/Cursor" index="0" unique_id=1037272538]
+z_index = 1
+
 [node name="RopeVaguebox" parent="Player" index="1" unique_id=1268046148]
 position = Vector2(638, 456)
 
@@ -438,6 +441,7 @@ position = Vector2(638, 456)
 position = Vector2(638, 534)
 
 [node name="Rope" parent="Player" index="3" unique_id=806312104]
+z_index = 0
 position = Vector2(638, 384)
 
 [node name="ScissorsLines" type="Node" parent="." unique_id=663692090]
@@ -739,7 +743,7 @@ autoplay = "scrolling"
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
 stream = ExtResource("20_37npl")
-volume_db = -5.0
+volume_db = -8.0
 autoplay = true
 bus = &"Music"
 

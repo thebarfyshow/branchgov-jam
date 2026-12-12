@@ -9,7 +9,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 121
+var time_left: float = 10 #originally 121
 var minutes: int = 0
 var seconds: int = 0
 
@@ -46,4 +46,4 @@ func _physics_process(_delta: float) -> void:
 	if time_left < 31:
 		timer_ui.add_theme_color_override("default_color", Color.RED)
 	if time_left < 0:
-		timer_ui.text = "Time up!"
+		timer_ui.text = "Time's up!"
