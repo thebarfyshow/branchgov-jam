@@ -33,20 +33,17 @@ func _physics_process(_delta: float) -> void:
 		# Score, rank, and combo
 		score_text = lerp(score_text,float(global.score),0.2)
 		score_ui.text = str(ceili(score_text))
-		if global.rank == "F":
-			rank_ui.text = "[color=#202020][F][/color]"
-		if global.rank == "E":
-			rank_ui.text = "[color=red][E][/color]"
-		if global.rank == "D":
-			rank_ui.text = "[color=orange][D][/color]"
-		if global.rank == "C":
-			rank_ui.text = "[color=purple][C][/color]"
-		if global.rank == "B":
-			rank_ui.text = "[color=blue][B][/color]"
-		if global.rank == "A":
-			rank_ui.text = "[color=green][A][/color]"
-		if global.rank == "S":
-			rank_ui.text = "[color=yellow][S][/color]"
+		rank_ui.text = global.rank
+		$UI/Rank.set("theme_override_colors/default_color",{
+			"F":Color(0.672, 0.081, 0.081, 1.0)
+			,"E":Color(0.867, 0.314, 0.098, 1.0)
+			,"D":Color(0.867, 0.513, 0.098, 1.0)
+			,"C":Color(0.717, 0.867, 0.098, 1.0)
+			,"B":Color(0.112, 0.637, 0.145, 1.0)
+			,"A":Color(0.119, 0.611, 0.676, 1.0)
+			,"S":Color(0.102, 0.263, 0.813, 1.0)
+			,"S+":Color(1.0, 1.0, 1.0, 1.0)
+		}[global.rank])
 		if global.rank == "S+":
 			rank_ui.text = "[rainbow][S+][/rainbow]"
 

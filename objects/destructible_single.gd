@@ -9,6 +9,11 @@ var destroyed = false
 func _ready() -> void:
 	freeze = true
 func _physics_process(_delta: float) -> void:
+	if is_in_group("trashcan"):
+		if $"../..".destroycount == $"../..".original_destroycount:
+			$CollisionPolygon2D.disabled = true
+		else:
+			$CollisionPolygon2D.disabled = false
 	if destroyed:
 		modulate.a -= 0.005
 		if modulate.a < 0.0:
