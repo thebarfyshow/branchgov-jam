@@ -149,7 +149,7 @@ func _physics_process(_delta: float) -> void:
 			$ReverseCymbal.play()
 			doingfade = true
 			await get_tree().create_timer(1.2).timeout
-			get_tree().change_scene_to_file("res://level.tscn")
+			get_tree().change_scene_to_packed(global.whatthefuck)
 		if doingfade:
 			fadetimer += 1
 			cam_shake = fadetimer * 0.5
