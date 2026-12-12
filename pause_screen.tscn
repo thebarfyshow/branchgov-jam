@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bohh3box63xrs"]
+
+[ext_resource type="SpriteFrames" uid="uid://c7agisw2sl08q" path="res://images/ui/hovery.tres" id="1_gkx8r"]
+[ext_resource type="Script" uid="uid://cq76ai7tqnenv" path="res://pause_screen.gd" id="1_rbgr5"]
+[ext_resource type="AudioStream" uid="uid://dfj0p1hro5qhn" path="res://sounds/bamboo.ogg" id="1_rk3l4"]
+[ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="3_un6tb"]
+[ext_resource type="Texture2D" uid="uid://b573h82emom2g" path="res://images/box/box0001.png" id="5_cfagd"]
+[ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="6_kt88e"]
+[ext_resource type="Texture2D" uid="uid://d0hvbaehcw31c" path="res://images/ui/eep.png" id="7_odlcw"]
+
+[node name="PauseScreen" type="CanvasLayer" unique_id=1309038064]
+process_mode = 3
+script = ExtResource("1_rbgr5")
+
+[node name="Hi" type="AudioStreamPlayer" parent="." unique_id=1525620048]
+stream = ExtResource("1_rk3l4")
+autoplay = true
+bus = &"SFX"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1716139954]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75686276)
+
+[node name="Label2" type="Label" parent="." unique_id=865424835]
+offset_left = 505.0
+offset_top = 28.0
+offset_right = 775.0
+offset_bottom = 93.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_un6tb")
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 100
+
+[node name="Exit" type="AnimatedSprite2D" parent="." unique_id=1547039482]
+modulate = Color(0, 1, 0.5500002, 1)
+position = Vector2(299, 254)
+sprite_frames = ExtResource("1_gkx8r")
+autoplay = "default"
+centered = false
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Exit" unique_id=2106206872]
+offset_left = -67.0
+offset_top = 136.0
+offset_right = 202.0
+offset_bottom = 203.0
+theme_override_fonts/font = ExtResource("3_un6tb")
+text = "Exit"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Label2" type="Label" parent="Exit" unique_id=1832155851]
+modulate = Color(1, 1, 1, 0.3019608)
+offset_left = -67.0
+offset_top = 200.0
+offset_right = 202.0
+offset_bottom = 267.0
+theme_override_fonts/font = ExtResource("3_un6tb")
+text = "(This might crash
+the game on web)"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Progress" type="TextureProgressBar" parent="." unique_id=436204354]
+self_modulate = Color(15, 15, 15, 1)
+offset_left = 33.0
+offset_top = 624.0
+offset_right = 389.0
+offset_bottom = 892.0
+scale = Vector2(0.25, 0.25)
+max_value = 30.0
+step = 0.0
+value = 30.0
+fill_mode = 4
+texture_progress = ExtResource("5_cfagd")
+
+[node name="ProgressSFX" type="AudioStreamPlayer" parent="." unique_id=1844933674]
+stream = ExtResource("6_kt88e")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="Eep" type="Sprite2D" parent="." unique_id=674490913]
+texture_filter = 1
+position = Vector2(1189, 88)
+texture = ExtResource("7_odlcw")

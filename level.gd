@@ -146,8 +146,6 @@ func _physics_process(_delta: float) -> void:
 	$Player/Bounds.position.y = $Player/Cursor.position.y
 	$Player/Rope.num_segments = 25
 	$Player/Rope.rope_length = 150.0
-	if Input.is_action_just_pressed("escape"):
-		get_tree().quit()
 
 	$Player/Cursor.move_and_slide()
 	$Player/Cursor.velocity = Vector2(0.0,0.0)

@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://beeq1ja0eqdcu" path="res://images/ui/logo.png" id="4_ntcio"]
 [ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="5_pkuur"]
 [ext_resource type="Texture2D" uid="uid://dv5hklimpdyky" path="res://images/ground/cardboard.png" id="6_5h513"]
-[ext_resource type="Texture2D" uid="uid://dwanlt2g5psgy" path="res://images/ui/hovery.png" id="7_ntcio"]
 [ext_resource type="PackedScene" uid="uid://cs2afm8wkymhi" path="res://objects/sign.tscn" id="7_uli3c"]
 [ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="8_8l7fg"]
+[ext_resource type="SpriteFrames" uid="uid://c7agisw2sl08q" path="res://images/ui/hovery.tres" id="8_lkpkn"]
 [ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="9_lkpkn"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="10_kuxea"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_6l51g"]
@@ -76,42 +76,6 @@ blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5sl8"]
 size = Vector2(128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pkuur"]
-atlas = ExtResource("7_ntcio")
-region = Rect2(0, 0, 135, 135)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5h513"]
-atlas = ExtResource("7_ntcio")
-region = Rect2(135, 0, 135, 135)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q7p0n"]
-atlas = ExtResource("7_ntcio")
-region = Rect2(0, 135, 135, 135)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8l7fg"]
-atlas = ExtResource("7_ntcio")
-region = Rect2(135, 135, 135, 135)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_lkpkn"]
-animations = [{
-"frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_pkuur")
-}, {
-"duration": 1.5,
-"texture": SubResource("AtlasTexture_5h513")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q7p0n")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8l7fg")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 10.0
-}]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
@@ -313,7 +277,8 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_x5sl8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/CameraSensitivity" unique_id=1387778151]
-sprite_frames = SubResource("SpriteFrames_lkpkn")
+modulate = Color(0, 1, 0.88333344, 1)
+sprite_frames = ExtResource("8_lkpkn")
 autoplay = "default"
 frame_progress = 0.22022222
 
@@ -339,7 +304,8 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_x5sl8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Level/MouseSensitivity" unique_id=98348211]
-sprite_frames = SubResource("SpriteFrames_lkpkn")
+modulate = Color(1, 0.73333335, 0, 1)
+sprite_frames = ExtResource("8_lkpkn")
 autoplay = "default"
 frame_progress = 0.22022222
 

@@ -24,11 +24,12 @@ var current_rank: String = "F"
 func _ready() -> void:
 	if !$"..".tutorial:
 		$Results.visible = false
-	
-func _physics_process(_delta: float) -> void:
 
+func _physics_process(_delta: float) -> void:
+	if global.paused:
+		return
 	if get_tree().current_scene.scene_file_path == "res://level.tscn":
-		
+
 		# Score, rank, and combo
 		score_text = lerp(score_text,float(global.score),0.2)
 		score_ui.text = str(ceili(score_text))
@@ -48,13 +49,13 @@ func _physics_process(_delta: float) -> void:
 			rank_ui.text = "[color=yellow][S][/color]"
 		if global.rank == "S+":
 			rank_ui.text = "[rainbow][S+][/rainbow]"
-		
+
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:
 			rank_ui.scale = Vector2(1.3, 1.3)
 			ding_sfx.play()
 			current_rank = global.rank
-		
+
 		combo_ui.text = ""
 		if global.combo >= 1:
 			combo_ui.text = "Combo x" + str(global.combo)
@@ -75,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 		$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
 		$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
 		$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
-	
+
 		# Timer
 		if !$"..".tutorial:
 			time_left -= _delta
@@ -90,7 +91,7 @@ func _physics_process(_delta: float) -> void:
 					show_stats()
 					opened_results = true
 				timer_ui.text = "Time's up!"
-		
+
 		# Dynamic music
 		if global.combo >= 25:
 			music_normal.volume_db = -80
@@ -101,7 +102,7 @@ func _physics_process(_delta: float) -> void:
 
 func show_stats():
 	global.stats["score"] = global.score
-	
+
 	$UI.visible = false
 	$TimerUI.visible = false
 	$"..".process_mode = Node.PROCESS_MODE_DISABLED
@@ -109,7 +110,7 @@ func show_stats():
 	$Results.visible = true
 	$Results/AnimationPlayer.play("Results")
 	$Results/BG.play()
-	
+
 	$Results/Stats/Score.text = str("Score: ",int(global.stats["score"]))
 	$Results/Stats/Combo.text = str("Best Combo: ",int(global.stats["best_combo"]))
 	$Results/Stats/Distance.text = str("Travel Distance: ",int(global.stats["travel_distance"]))

@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://c7agisw2sl08q"]
+
+[ext_resource type="Texture2D" uid="uid://dwanlt2g5psgy" path="res://images/ui/hovery.png" id="1_he3rn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkuur"]
+atlas = ExtResource("1_he3rn")
+region = Rect2(0, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h513"]
+atlas = ExtResource("1_he3rn")
+region = Rect2(135, 0, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7p0n"]
+atlas = ExtResource("1_he3rn")
+region = Rect2(0, 135, 135, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8l7fg"]
+atlas = ExtResource("1_he3rn")
+region = Rect2(135, 135, 135, 135)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_pkuur")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_5h513")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7p0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8l7fg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]

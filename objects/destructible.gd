@@ -75,7 +75,7 @@ func _physics_process(_delta: float) -> void:
 			global.combotimer = 180
 			if object != "":
 				global.stats[object] += 1
-			
+
 			var show_hit_score = hit_score_anim_scene.instantiate()
 			show_hit_score.global_position = global_position
 			show_hit_score.z_index = 5
@@ -83,7 +83,7 @@ func _physics_process(_delta: float) -> void:
 			show_hit_score.get_node("HitScore").add_theme_color_override("default_color", Color.YELLOW)
 			show_hit_score.get_node("HitScore").add_theme_font_size_override("normal_font_size", 84)
 			get_tree().current_scene.add_child(show_hit_score)
-			
+
 			if global.combo >= 25:
 				var show_explosion = explosion.instantiate()
 				show_explosion.global_position = global_position

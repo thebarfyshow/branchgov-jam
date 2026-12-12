@@ -31,57 +31,67 @@ var stats = {
 }
 
 var secretmode = false
+var paused: bool
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("click"):
+	if Input.is_action_just_pressed("click") && !paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	if freezeframes:
-		get_tree().paused = true
-		# replace with get_node_or_null check eventually
+	if Input.is_action_just_pressed("escape"):
+		if paused:
+			$/root/PauseScreen.queue_free()
+		else:
+			$/root.add_child(load("res://pause_screen.tscn").instantiate())
+		paused = !paused
+		get_tree().paused = paused
+		$/root/Level/Player/Rope.pause = paused
+	if !paused:
+		if freezeframes:
+			get_tree().paused = true
+			# replace with get_node_or_null check eventually
 
-		$/root/Level/Player/Rope.pause = true
-		freezeframes -= 1
-	else:
-		get_tree().paused = false
-		$/root/Level/Player/Rope.pause = false
+			$/root/Level/Player/Rope.pause = true
+			freezeframes -= 1
+		else:
+			get_tree().paused = false
+			$/root/Level/Player/Rope.pause = false
 
 	# convenient
-	if Input.is_action_just_pressed(&"debug"):
-		DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
+	#if Input.is_action_just_pressed(&"debug"):
+	#	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
+	if !paused:
+		if i_frames > 0:
+			i_frames -= 1
 
-	if i_frames > 0:
-		i_frames -= 1
+		if get_tree().current_scene.scene_file_path == "res://level.tscn":
 
-	if get_tree().current_scene.scene_file_path == "res://level.tscn":
+			# Calculate rank
+			if score >= 0 and score <= 49999:
+				rank = "F"
+			if score >= 50000 and score <= 99999:
+				rank = "E"
+			if score >= 100000 and score <= 149999:
+				rank = "D"
+			if score >= 150000 and score <= 249999:
+				rank = "C"
+			if score >= 250000 and score <= 399999:
+				rank = "B"
+			if score >= 400000 and score <= 599999:
+				rank = "A"
+			if score >= 600000:
+				rank = "S"
+			if score >= 600000 and combo >= 100 and not combodropped:
+				rank = "S+"
 
-		# Calculate rank
-		if score >= 0 and score <= 49999:
-			rank = "F"
-		if score >= 50000 and score <= 99999:
-			rank = "E"
-		if score >= 100000 and score <= 149999:
-			rank = "D"
-		if score >= 150000 and score <= 249999:
-			rank = "C"
-		if score >= 250000 and score <= 399999:
-			rank = "B"
-		if score >= 400000 and score <= 599999:
-			rank = "A"
-		if score >= 600000:
-			rank = "S"
-		if score >= 600000 and combo >= 100 and not combodropped:
-			rank = "S+"
+			combomult = 1 + combo * 0.2
 
-		combomult = 1 + combo * 0.2
-
-		if combotimer > 0:
-			combotimer -= 1
-		if combotimer == 0 and combo > 0:
-			combo = 0
-			combodropped = true
-			$/root/Level.whencombobreaks()
-			print("Timer expired! Combo ended.")
+			if combotimer > 0:
+				combotimer -= 1
+			if combotimer == 0 and combo > 0:
+				combo = 0
+				combodropped = true
+				$/root/Level.whencombobreaks()
+				print("Timer expired! Combo ended.")

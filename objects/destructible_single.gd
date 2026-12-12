@@ -22,7 +22,7 @@ func destroy(velocity,score_position):
 		if score_position != null:
 			if is_in_group("car"):
 				$"../../Honk".play()
-			
+
 			if get_tree().current_scene.scene_file_path == "res://level.tscn":
 				global.score += int(snappedi((score_value * global.combomult), 10))
 				print("Multiplier: " + str(global.combomult))
