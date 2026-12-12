@@ -74,21 +74,21 @@ func _physics_process(_delta: float) -> void:
 		if get_tree().current_scene && get_tree().current_scene.scene_file_path == "res://level.tscn":
 
 			# Calculate rank
-			if score >= 0 and score <= 49999:
+			if score >= 0 and score <= 24999:
 				rank = "F"
-			if score >= 50000 and score <= 99999:
+			if score >= 25000 and score <= 74999:
 				rank = "E"
-			if score >= 100000 and score <= 149999:
+			if score >= 75000 and score <= 124999:
 				rank = "D"
-			if score >= 150000 and score <= 249999:
+			if score >= 125000 and score <= 199999:
 				rank = "C"
-			if score >= 250000 and score <= 399999:
+			if score >= 200000 and score <= 299999:
 				rank = "B"
-			if score >= 400000 and score <= 599999:
+			if score >= 300000 and score <= 499999:
 				rank = "A"
-			if score >= 600000:
+			if score >= 500000:
 				rank = "S"
-			if score >= 600000 and combo >= 100 and not combodropped:
+			if score >= 500000 and combo >= 100 and not combodropped:
 				rank = "S+"
 
 			combomult = 1 + combo * 0.2
