@@ -76,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 			rank = "A"
 		if score >= 600000:
 			rank = "S"
-		if score >= 600000 and combo >= 100 and combodropped == false:
+		if score >= 600000 and combo >= 100 and not combodropped:
 			rank = "S+"
 
 		combomult = 1 + combo * 0.2

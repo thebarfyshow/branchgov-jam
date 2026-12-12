@@ -204,6 +204,7 @@ normal = Vector2(1, 0)
 normal = Vector2(-1, 0)
 
 [node name="Player" type="Node2D" unique_id=576878153]
+z_index = 10
 script = ExtResource("1_i825w")
 
 [node name="Cursor" type="CharacterBody2D" parent="." unique_id=1920800984]
@@ -269,7 +270,7 @@ shape = SubResource("RectangleShape2D_8b0r0")
 debug_color = Color(0.9949911, 0, 0.22060123, 0.41960785)
 
 [node name="Box" type="Marker2D" parent="." unique_id=145556795]
-z_index = 1
+z_index = 9
 position = Vector2(642, 421)
 rotation = 1.5707964
 script = ExtResource("3_3rfka")
@@ -298,7 +299,7 @@ scale = Vector2(1.2602684, 1.2602684)
 shape = SubResource("RectangleShape2D_8cye3")
 
 [node name="Rope" type="Node2D" parent="." unique_id=806312104]
-z_index = 1
+z_index = 8
 position = Vector2(642, 271)
 script = ExtResource("6_3nfmf")
 num_segments = 25
