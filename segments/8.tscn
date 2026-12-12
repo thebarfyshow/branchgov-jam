@@ -33,7 +33,7 @@ position = Vector2(-4, -166)
 spawn_chance = 1
 
 [node name="Sign" parent="PickRandom2" unique_id=1112306159 instance=ExtResource("5_bfdv1")]
-position = Vector2(-2, -48)
+position = Vector2(-2, -53)
 spawn_chance = 1
 
 [node name="PickRandom" parent="." unique_id=1248280296 instance=ExtResource("3_8eixp")]
@@ -44,7 +44,7 @@ position = Vector2(-31, -146)
 spawn_chance = 1
 
 [node name="Sign" parent="PickRandom" unique_id=1786164269 instance=ExtResource("5_bfdv1")]
-position = Vector2(-29, -51)
+position = Vector2(-29, -35)
 spawn_chance = 1
 
 [node name="House" parent="." unique_id=684918974 instance=ExtResource("6_574t5")]
