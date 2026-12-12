@@ -5,6 +5,9 @@ var score: int = 0
 var combo: int = 0
 var combotimer: int = 0
 var combomult: float = 0
+var rank: String = "F"
+var rankcolor: String = "red"
+var combodropped: bool = false
 
 var i_frames: int = 0
 var freezeframes: int = 0
@@ -44,11 +47,30 @@ func _physics_process(_delta: float) -> void:
 
 	if get_tree().current_scene.scene_file_path == "res://level.tscn":
 
+		# Calculate rank
+		if score >= 0 and score <= 49999:
+			rank = "F"
+		if score >= 50000 and score <= 99999:
+			rank = "E"
+		if score >= 100000 and score <= 149999:
+			rank = "D"
+		if score >= 150000 and score <= 249999:
+			rank = "C"
+		if score >= 250000 and score <= 399999:
+			rank = "B"
+		if score >= 400000 and score <= 599999:
+			rank = "A"
+		if score >= 600000:
+			rank = "S"
+		if score >= 600000 and combo >= 100 and combodropped == false:
+			rank = "S+"
+
 		combomult = 1 + combo * 0.2
 
 		if combotimer > 0:
 			combotimer -= 1
 		if combotimer == 0 and combo > 0:
 			combo = 0
+			combodropped = true
 			$/root/Level.whencombobreaks()
 			print("Timer expired! Combo ended.")

@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var score_ui: RichTextLabel = $UI/Score
+@onready var rank_ui: RichTextLabel = $UI/Rank
 @onready var combo_ui: RichTextLabel = $UI/Combobar/Combo
 
 @onready var timer_bar_ui: TextureProgressBar = $TimerUI/TimeBar
@@ -9,10 +10,11 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 6 #originally 121
+var time_left: float = 121 #originally 121
 var minutes: int = 0
 var seconds: int = 0
 var opened_results = false
+var current_rank: String = "F"
 
 func _ready() -> void:
 	if !$"..".tutorial:
@@ -20,44 +22,66 @@ func _ready() -> void:
 	
 func _physics_process(_delta: float) -> void:
 
-	# Score and combo
-	score_text = lerp(score_text,float(global.score),0.2)
-	score_ui.text = str(ceili(score_text))
-	combo_ui.text = ""
-	if global.combo >= 1:
-		combo_ui.text = "Combo x" + str(global.combo)
-	if global.combo >= 10:
-		combo_ui.text = "Combo x" + str(global.combo) + "!"
-	if global.combo >= 25:
-		combo_ui.text = "Combo x" + str(global.combo) + "!!!"
-	if global.combo >= 50:
-		combo_ui.text = "Combo x" + str(global.combo) + "!!!!!"
-	if global.combo >= 100:
-		combo_ui.text = "Combo x" + str(global.combo) + "!?!?!"
-	if global.score != prev_score:
-		$UI.position.y = -10
-	prev_score = global.score
-	var s: float = randf_range(1, 2)
-	$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
-	$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
-	$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
-
-	# Timer
-	if !$"..".tutorial:
-		time_left -= _delta
-		minutes = int(floor(time_left) / 60)
-		seconds = int(time_left) % 60
-		timer_bar_ui.value = time_left
-		timer_ui.text = "%d:%02d" % [minutes, seconds]
-		if time_left == 0:
-			print("shit")
-		if time_left < 31:
-			timer_ui.add_theme_color_override("default_color", Color.RED)
-		if time_left < 0:
-			if !opened_results:
-				show_stats()
-				opened_results = true
-			timer_ui.text = "Time's up!"
+	if get_tree().current_scene.scene_file_path == "res://level.tscn":
+		
+		# Score, rank, and combo
+		score_text = lerp(score_text,float(global.score),0.2)
+		score_ui.text = str(ceili(score_text))
+		if global.rank == "F":
+			rank_ui.text = "[color=#202020][F][/color]"
+		if global.rank == "E":
+			rank_ui.text = "[color=red][E][/color]"
+		if global.rank == "D":
+			rank_ui.text = "[color=orange][D][/color]"
+		if global.rank == "C":
+			rank_ui.text = "[color=purple][C][/color]"
+		if global.rank == "B":
+			rank_ui.text = "[color=blue][B][/color]"
+		if global.rank == "A":
+			rank_ui.text = "[color=green][A][/color]"
+		if global.rank == "S":
+			rank_ui.text = "[color=yellow][S][/color]"
+		if global.rank == "S+":
+			rank_ui.text = "[rainbow][S+][/rainbow]"
+		
+		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
+		if current_rank != global.rank:
+			rank_ui.scale = Vector2(1.3, 1.3)
+			current_rank = global.rank
+		
+		combo_ui.text = ""
+		if global.combo >= 1:
+			combo_ui.text = "Combo x" + str(global.combo)
+		if global.combo >= 10:
+			combo_ui.text = "Combo x" + str(global.combo) + "!"
+		if global.combo >= 25:
+			combo_ui.text = "Combo x" + str(global.combo) + "!!!"
+		if global.combo >= 50:
+			combo_ui.text = "Combo x" + str(global.combo) + "!!!!!"
+		if global.combo >= 100:
+			combo_ui.text = "Combo x" + str(global.combo) + "!?!?!"
+		if global.score != prev_score:
+			$UI.position.y = -10
+		prev_score = global.score
+		var s: float = randf_range(1, 2)
+		$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
+		$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
+		$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
+	
+		# Timer
+		if !$"..".tutorial:
+			time_left -= _delta
+			minutes = int(floor(time_left) / 60)
+			seconds = int(time_left) % 60
+			timer_bar_ui.value = time_left
+			timer_ui.text = "%d:%02d" % [minutes, seconds]
+			if time_left < 31:
+				timer_ui.add_theme_color_override("default_color", Color.RED)
+			if time_left < 0:
+				if !opened_results:
+					show_stats()
+					opened_results = true
+				timer_ui.text = "Time's up!"
 
 func show_stats():
 	$UI.visible = false
