@@ -94,7 +94,12 @@ func _physics_process(_delta: float) -> void:
 			global.freezeframes = 2
 		$Destroy.pitch_scale = randf_range(0.8,1.2)
 		$Destroy.play()
-		get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3
+		if global.combo < 25:
+			get_tree().get_root().get_node("Level").cam_shake = 30.0 + original_destroycount * 3
+		if global.combo >= 25 and global.combo < 50:
+			get_tree().get_root().get_node("Level").cam_shake = 60.0 + original_destroycount * 3
+		if global.combo >= 50:
+			get_tree().get_root().get_node("Level").cam_shake = 90.0 + original_destroycount * 3
 		for i in $Chunks.get_children():
 			if !i.destroyed:
 				if global.combo < 25:

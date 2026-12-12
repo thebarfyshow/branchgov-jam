@@ -1,12 +1,13 @@
 extends Node2D
 
 @onready var explosion: Sprite2D = $Explosionsprite
+@onready var explosion_sfx: AudioStreamPlayer = $ExplosionSFX
 
 var start_transparency: int = 0
 
 func _ready() -> void:
 	explosion.scale = Vector2(1.5,1.5)
-	# play sound here
+	explosion_sfx.play()
 
 func _process(_delta: float) -> void:
 	

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b5potisgdnfcg" path="res://objects/explosion.gd" id="1_15jot"]
 [ext_resource type="Texture2D" uid="uid://djwhnc585iu1e" path="res://images/ui/clockicon.png" id="2_dgoop"]
+[ext_resource type="AudioStream" uid="uid://b1qu5coiyctmb" path="res://sounds/Explosion.wav" id="3_m0kxi"]
 
 [node name="Explosion" type="Node2D" unique_id=1199858485]
 script = ExtResource("1_15jot")
@@ -9,3 +10,8 @@ script = ExtResource("1_15jot")
 [node name="Explosionsprite" type="Sprite2D" parent="." unique_id=1729018428]
 scale = Vector2(2.4166667, 2.4166667)
 texture = ExtResource("2_dgoop")
+
+[node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=1002558136]
+stream = ExtResource("3_m0kxi")
+volume_db = -10.0
+bus = &"SFX"
