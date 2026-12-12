@@ -111,7 +111,6 @@ volume_db = -10.0
 bus = &"SFX"
 
 [node name="Eep" type="AnimatedSprite2D" parent="." unique_id=2129258267]
-texture_filter = 1
 position = Vector2(1168, 600)
 scale = Vector2(0.60620904, 0.60620904)
 sprite_frames = SubResource("SpriteFrames_otygw")
