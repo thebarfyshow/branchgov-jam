@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bbi04b4rmeltx"]
+
+[ext_resource type="Script" uid="uid://b2eys0koikfrl" path="res://objects/knife.gd" id="1_bx2o7"]
+[ext_resource type="Texture2D" uid="uid://fohuqt27uwva" path="res://images/hazards/knife.png" id="2_finpg"]
+[ext_resource type="AudioStream" uid="uid://dacfdp40025n3" path="res://sounds/snip.ogg" id="3_fw0v0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orkt"]
+size = Vector2(91.25, 17)
+
+[node name="Knife" type="Node2D" unique_id=1477564376]
+script = ExtResource("1_bx2o7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2147124960]
+position = Vector2(0, 6)
+scale = Vector2(0.5432099, 0.54320985)
+texture = ExtResource("2_finpg")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1444877924]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=803256237]
+position = Vector2(56.375, -9)
+shape = SubResource("RectangleShape2D_2orkt")
+
+[node name="Snip" type="AudioStreamPlayer2D" parent="." unique_id=1973835798]
+stream = ExtResource("3_fw0v0")
+volume_db = 4.0
+bus = &"SFX"
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
