@@ -466,6 +466,7 @@ script = ExtResource("1_uli3c")
 tutorial = true
 
 [node name="Start" type="Label" parent="." unique_id=1608181721]
+z_index = 1
 offset_left = 480.0
 offset_top = -2300.0
 offset_right = 814.21313
@@ -1562,7 +1563,7 @@ stream = ExtResource("38_v75xe")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=951774559]
 texture_repeat = 2
-position = Vector2(6, -2228)
+position = Vector2(6, -2230)
 points = PackedVector2Array(-344, 0, 1624, 0)
 width = 6.0
 texture = SubResource("GradientTexture2D_v75xe")
