@@ -149,7 +149,7 @@ _data = {
 &"RESET": SubResource("Animation_uuy26")
 }
 
-[node name="Level2" type="Node2D" unique_id=1586076606]
+[node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
 script = ExtResource("1_uli3c")
 tutorial = true
