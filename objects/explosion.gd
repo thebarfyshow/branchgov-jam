@@ -13,8 +13,7 @@ func _ready() -> void:
 		explosion_sfx.volume_db = -5
 	explosion_sfx.play()
 
-func _process(_delta: float) -> void:
-	
+func _physics_process(_delta: float) -> void:
 	if global.combo >= 25 and global.combo < 50:
 		explosion.scale = explosion.scale.lerp(Vector2(2.5,2.5), 5 * _delta)
 	if global.combo >= 50:

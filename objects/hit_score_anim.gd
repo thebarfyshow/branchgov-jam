@@ -7,7 +7,7 @@ var start_transparency: int = 0
 func _ready() -> void:
 	pass
 
-func _process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 	hit_score_anim.position.y = lerp(hit_score_anim.position.y,-100.0,0.1)
 	
