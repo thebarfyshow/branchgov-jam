@@ -20,7 +20,7 @@ var score_text := 0.0
 var time_left: float = 19.8 # Default: 119.8
 var minutes: int = 0
 var seconds: int = 0
-var opened_results = false
+var opened_results: bool = false
 var current_rank: String = "F"
 var hovery_timer: int = -1
 func _ready() -> void:
@@ -44,26 +44,26 @@ func _physics_process(_delta: float) -> void:
 		# Score, rank, and combo
 		score_text = lerp(score_text,float(global.score),0.2)
 		score_ui.text = str(ceili(score_text))
-		rank_ui.text = global.rank
-		$Results/Rank.text = global.rank
-		var rank_color = {
-			"F":Color(0.672, 0.081, 0.081, 1.0)
-			,"E":Color(0.867, 0.314, 0.098, 1.0)
-			,"D":Color(0.867, 0.513, 0.098, 1.0)
-			,"C":Color(0.717, 0.867, 0.098, 1.0)
-			,"B":Color(0.112, 0.637, 0.145, 1.0)
-			,"A":Color(0.119, 0.611, 0.676, 1.0)
-			,"S":Color(0.102, 0.263, 0.813, 1.0)
-			,"S+":Color(1.0, 1.0, 1.0, 1.0)
-		}[global.rank]
-		$UI/Rank.set("theme_override_colors/default_color",rank_color)
-		$Results/Rank.set("theme_override_colors/default_color",rank_color)
+		if global.rank != "S+":
+			rank_ui.text = global.rank
+			$Results/Rank.text = global.rank
+			var rank_color = {
+				"F":Color(0.672, 0.081, 0.081, 1.0)
+				,"E":Color(0.867, 0.314, 0.098, 1.0)
+				,"D":Color(0.867, 0.513, 0.098, 1.0)
+				,"C":Color(0.717, 0.867, 0.098, 1.0)
+				,"B":Color(0.112, 0.637, 0.145, 1.0)
+				,"A":Color(0.119, 0.611, 0.676, 1.0)
+				,"S":Color(0.102, 0.263, 0.813, 1.0)
+			}[global.rank]
+			$UI/Rank.set("theme_override_colors/default_color",rank_color)
+			$Results/Rank.set("theme_override_colors/default_color",rank_color)
 		if global.rank == "S+":
 			rank_ui.text = "[rainbow]S+[/rainbow]"
 			$Results/Rank.text = "[rainbow]S+[/rainbow]"
 
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
-		if current_rank != global.rank:
+		if current_rank != global.rank and time_left > 0:
 			rank_ui.scale = Vector2(1.3, 1.3)
 			ding_sfx.play()
 			current_rank = global.rank
@@ -128,6 +128,7 @@ func _physics_process(_delta: float) -> void:
 func show_stats():
 	global.combotimer = 0
 	glow_border.modulate.a = 0.0
+	$Speedlines.modulate.a = 0.0
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 	global.disable_pause = true
 	global.stats["score"] = global.score
@@ -161,12 +162,15 @@ func hovery_stuff():
 		shared()
 		if hovery_timer > 45:
 			global.paused = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			get_tree().change_scene_to_file("res://leveltutorialnew.tscn")
 	elif DisplayServer.window_is_focused() && Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Results/Restart.get_local_mouse_position()):
 		$Results/Restart.scale = lerp($Results/Restart.scale,Vector2(0.6,0.6),0.3)
 		shared()
 		if hovery_timer > 45:
 			global.paused = false
+			global.combodropped = false
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			get_tree().reload_current_scene()
 	else:
 		hovery_timer = -1
