@@ -19,19 +19,7 @@ var prevheight: int = -1
 var heightofs: int = 0
 var prevheightofs: int
 #var farthest_height = 0
-
-var nonknifesegments = [
-	preload("res://segments/0.tscn"),
-	preload("res://segments/1.tscn"),
-	preload("res://segments/2.tscn"),
-	preload("res://segments/3.tscn"),
-	preload("res://segments/4.tscn"),
-	preload("res://segments/5.tscn"),
-	preload("res://segments/6.tscn"),
-	preload("res://segments/7.tscn"),
-]
-
-var allsegments = [
+var segments = [
 	preload("res://segments/0.tscn"),
 	preload("res://segments/1.tscn"),
 	preload("res://segments/2.tscn"),
@@ -44,7 +32,6 @@ var allsegments = [
 	preload("res://segments/9.tscn"),
 	preload("res://segments/10.tscn"),
 ]
-
 var changing_setting: bool
 var current_setting := "camera_sensitivity"
 var doingintro: bool
@@ -60,7 +47,6 @@ func _ready():
 	global.rank = "F"
 	global.disable_pause = false
 	global.combodropped = false
-	global.enableknives = false
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
@@ -89,18 +75,15 @@ func _physics_process(_delta: float) -> void:
 		prevheightofs = heightofs
 		if height != prevheight:
 			for i: int in range(6):
-				if global.enableknives == true:
-					var b = allsegments.pick_random().instantiate()
-					b.position.y = (height - 1) * 4200 + 720 * i
-					$Level.add_child(b)
-				else:
-					var b = nonknifesegments.pick_random().instantiate()
-					b.position.y = (height - 1) * 4200 + 720 * i
-					$Level.add_child(b)
+				var b = segments.pick_random().instantiate()
+				b.position.y = (height - 1) * 4200 + 720 * i
+				$Level.add_child(b)
 				var s = preload("res://objects/scissors_line.tscn").instantiate()
 				s.direction = [-1, 1].pick_random()
 				s.position.y = height * 4200 - 720 * i + randi_range(-800, -200)
 				if $Camera2D.position.y < -4000:
+					s.count = 3
+				elif $Camera2D.position.y < -2000:
 					s.count = 2
 				else:
 					s.count = 1

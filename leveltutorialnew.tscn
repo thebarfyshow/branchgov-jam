@@ -169,7 +169,6 @@ _data = {
 &"RESET": SubResource("Animation_uuy26")
 }
 
-<<<<<<< Updated upstream
 [sub_resource type="AtlasTexture" id="AtlasTexture_hvubb"]
 atlas = ExtResource("33_jyax1")
 region = Rect2(0, 0, 1282, 736)
@@ -450,17 +449,6 @@ _data = {
 &"RESET": SubResource("Animation_c3ej2"),
 &"Results": SubResource("Animation_6nuqe")
 }
-=======
-[sub_resource type="Gradient" id="Gradient_2orkt"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.5472973)
-colors = PackedColorArray(0, 0, 0, 0.24313726, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_uuy26"]
-gradient = SubResource("Gradient_2orkt")
-width = 20
-height = 5
->>>>>>> Stashed changes
 
 [node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
@@ -537,6 +525,7 @@ libraries/ = SubResource("AnimationLibrary_70ak2")
 autoplay = &"new_animation"
 
 [node name="Label2" type="Label" parent="Level/Logo" unique_id=2077024976]
+visible = false
 offset_left = -293.75
 offset_top = 290.72
 offset_right = 881.25
@@ -545,7 +534,7 @@ scale = Vector2(0.53, 0.53)
 theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 100
 text = "A simple game about
-\"delivering\" a package..."
+delivering a package..."
 
 [node name="Cliff" type="StaticBody2D" parent="Level" unique_id=727997590]
 position = Vector2(1394, -195.00003)
@@ -737,7 +726,6 @@ hardness = 500.0
 [node name="Dummy" parent="Level" unique_id=1671819935 instance=ExtResource("11_uuy26")]
 position = Vector2(-16, -1140)
 
-<<<<<<< Updated upstream
 [node name="Cliff3" type="StaticBody2D" parent="Level" unique_id=543673214]
 position = Vector2(1394, -1214)
 scale = Vector2(-0.9208177, 0.7599899)
@@ -810,18 +798,6 @@ resize_font_to_fit = true
 
 [node name="Leaderboard" parent="Level" unique_id=417299783 instance=ExtResource("12_8elhq")]
 position = Vector2(1345, -1473)
-=======
-[node name="Start" type="RichTextLabel" parent="Level" unique_id=896142552]
-offset_left = 430.0
-offset_top = -2300.0
-offset_right = 859.0
-offset_bottom = -2172.0
-theme_override_fonts/normal_font = ExtResource("5_pkuur")
-theme_override_font_sizes/normal_font_size = 100
-bbcode_enabled = true
-text = "[color=green]Start[/color]"
-horizontal_alignment = 1
->>>>>>> Stashed changes
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
@@ -1264,7 +1240,6 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_8elhq")
 autoplay = &"Fade"
 
-<<<<<<< Updated upstream
 [node name="Leaderboard" type="CanvasLayer" parent="." unique_id=303467824]
 process_mode = 3
 script = ExtResource("33_c3ej2")
@@ -1566,14 +1541,5 @@ bus = &"SFX"
 stream = ExtResource("38_v75xe")
 
 [connection signal="request_completed" from="Leaderboard/GetLeaderboard" to="Leaderboard" method="_on_get_leaderboard_request_completed"]
-=======
-[node name="Line2D" type="Line2D" parent="." unique_id=568952972]
-texture_repeat = 2
-position = Vector2(6, -2228)
-points = PackedVector2Array(-344, 0, 1624, 0)
-width = 6.0
-texture = SubResource("GradientTexture2D_uuy26")
-texture_mode = 1
->>>>>>> Stashed changes
 
 [editable path="Player"]
