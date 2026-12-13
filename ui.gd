@@ -81,9 +81,15 @@ func _physics_process(_delta: float) -> void:
 			global.stats["best_combo"] = global.combo
 		prev_score = global.score
 		var s: float = randf_range(1, 2)
-		$Speedlines.scale = lerp($Speedlines.scale, Vector2(s, s), 0.25)
-		$Speedlines.modulate.a = clamp(float(global.combo) / 10 - 0.5, 0, 1)
 		$UI.position.y = lerp($UI.position.y,0.0,0.1) #ui bounce animation
+		if global.combo >= 10:
+			$Speedlines.scale = lerp($Speedlines.scale, Vector2(s,s), 0.25)
+			$Speedlines.modulate.a += 0.10
+			if $Speedlines.modulate.a > 0.80:
+				$Speedlines.modulate.a = 0.80
+		if global.combo < 10:
+			if $Speedlines.modulate.a > 0:
+				$Speedlines.modulate.a -= 0.10
 
 		# Timer
 		if !$"..".tutorial:
@@ -98,7 +104,6 @@ func _physics_process(_delta: float) -> void:
 				if !opened_results:
 					show_stats()
 					opened_results = true
-				timer_ui.text = "Time's up!"
 
 		# Dynamic music
 		if global.combo >= 25:
@@ -109,10 +114,10 @@ func _physics_process(_delta: float) -> void:
 			music_intense.volume_db = -80
 		
 		# Glow border when combo is about to end
-		if global.combotimer == 0 or global.combotimer > 60:
+		if global.combotimer == 0 or global.combotimer > 60 or opened_results:
 			if glow_border.modulate.a > 0:
 				glow_border.modulate.a -= 0.10
-		if global.combotimer <= 60:
+		if global.combotimer <= 60 and not opened_results:
 			glow_border.modulate.a += 0.02
 	if opened_results:
 		hovery_stuff()
