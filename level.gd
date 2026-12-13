@@ -118,19 +118,37 @@ func _physics_process(_delta: float) -> void:
 		else:
 			$SettingAdjust/Fade.modulate.a = lerp($SettingAdjust/Fade.modulate.a,0.0,0.2)
 			$SettingAdjust/UI.position.y = lerp($SettingAdjust/UI.position.y,410.0,0.2)
-		if $Level/CameraSensitivity.get_overlapping_bodies() or $Level/MouseSensitivity.get_overlapping_bodies():
+		if $Level/CameraSensitivity.get_overlapping_bodies() or $Level/MouseSensitivity.get_overlapping_bodies() or $Level/MusicVolume.get_overlapping_bodies() or $Level/SFXVolume.get_overlapping_bodies():
 			if $Level/CameraSensitivity.get_overlapping_bodies():
 				$SettingAdjust/UI/Main.text = "Camera Sensitivity"
 				current_setting = "camera_sensitivity"
+				$SettingAdjust/UI/Left.text = "(Slow)"
+				$SettingAdjust/UI/Right.text = "(Fast)"
 			elif $Level/MouseSensitivity.get_overlapping_bodies():
 				$SettingAdjust/UI/Main.text = "Mouse Sensitivity"
 				current_setting = "mouse_sensitivity"
+				$SettingAdjust/UI/Left.text = "(Slow)"
+				$SettingAdjust/UI/Right.text = "(Fast)"
+			elif $Level/MusicVolume.get_overlapping_bodies():
+				$SettingAdjust/UI/Main.text = "Music Volume"
+				current_setting = "music_volume"
+				$SettingAdjust/UI/Left.text = "(Muted)"
+				$SettingAdjust/UI/Right.text = "(Full)"
+			elif $Level/SFXVolume.get_overlapping_bodies():
+				$SettingAdjust/UI/Main.text = "SFX Volume"
+				current_setting = "sfx_volume"
+				$SettingAdjust/UI/Left.text = "(Muted)"
+				$SettingAdjust/UI/Right.text = "(Full)"
 			if !changing_setting:
 				$SettingAdjust/UI/TextureProgressBar.value = global.settings[current_setting]
 				changing_setting = true
 				$BongoIn.play()
 				camvelocity = 0.0
 			global.settings[current_setting] = maxf(global.settings[current_setting] + (int(Input.is_action_just_pressed(&"up")) - int(Input.is_action_just_pressed(&"down"))) * 5, 0)
+			if current_setting == "music_volume":
+				AudioServer.set_bus_volume_linear(1, minf(global.settings[current_setting] / 100, 1))
+			if current_setting == "sfx_volume":
+				AudioServer.set_bus_volume_linear(2, minf(global.settings[current_setting] / 100, 1))
 			$SettingAdjust/UI/TextureProgressBar.value = lerpf($SettingAdjust/UI/TextureProgressBar.value, global.settings[current_setting], 0.25)
 			if global.settings[current_setting] > 100:
 				if Input.is_action_just_pressed(&"up"):
@@ -270,7 +288,7 @@ func camera_stuff():
 	camvelocity = lerp(camvelocity,0.0,0.06)
 	$Camera2D.position.y += camvelocity
 	$Player/Cursor.position.y += camvelocity
-	
+
 	if !tutorial:
 		$Camera2D.position.y = clamp($Camera2D.position.y,-INF,lowestcamera)
 	else:

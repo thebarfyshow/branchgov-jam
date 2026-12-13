@@ -104,7 +104,7 @@ func _physics_process(_delta: float) -> void:
 		else:
 			music_normal.volume_db = -5
 			music_intense.volume_db = -80
-		
+
 		# Glow border when combo is about to end
 		if global.combotimer == 0 or global.combotimer > 60:
 			if glow_border.modulate.a > 0:

@@ -13,10 +13,12 @@ var i_frames: int = 0
 var freezeframes: int = 0
 var settings = {
 	"camera_sensitivity":50.0,
-	"mouse_sensitivity":50.0
+	"mouse_sensitivity":50.0,
+	"music_volume": 100.0,
+	"sfx_volume": 100.0
 }
 var stats = {
-	
+
 }
 
 var secretmode = false
