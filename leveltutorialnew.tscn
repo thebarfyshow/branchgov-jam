@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://cxu3t3f7ywvtx" path="res://objects/ceiling.tscn" id="10_lkpkn"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_6l51g"]
 [ext_resource type="PackedScene" uid="uid://de8c5x7vtcgpg" path="res://objects/dummy.tscn" id="11_uuy26"]
-[ext_resource type="PackedScene" uid="uid://bha7c27dm44vo" path="res://objects/leaderboard.tscn" id="12_8elhq"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="12_uuy26"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="13_8elhq"]
 [ext_resource type="AudioStream" uid="uid://5uw4e7r33sm1" path="res://sounds/beep.ogg" id="13_x5sl8"]
@@ -32,12 +31,6 @@
 [ext_resource type="AudioStream" uid="uid://c1t67bkieff3e" path="res://sounds/songintro.ogg" id="21_6l51g"]
 [ext_resource type="Texture2D" uid="uid://twiv6nelkci7" path="res://images/ui/fadeout.png" id="25_q7p0n"]
 [ext_resource type="Texture2D" uid="uid://p1ghsecb3jwe" path="res://images/ui/combobar2white.png" id="26_8l7fg"]
-[ext_resource type="Script" uid="uid://cy35143ncuouk" path="res://leaderboard.gd" id="33_c3ej2"]
-[ext_resource type="Texture2D" uid="uid://mkv4r5ranoet" path="res://images/ui/notebook.png" id="33_jyax1"]
-[ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="35_pg58n"]
-[ext_resource type="Texture2D" uid="uid://b573h82emom2g" path="res://images/box/box0001.png" id="37_qcvde"]
-[ext_resource type="AudioStream" uid="uid://bpsi7gjdts6jo" path="res://sounds/leaderboard.wav" id="38_v75xe"]
-[ext_resource type="AudioStream" uid="uid://dk4is8papcs3t" path="res://sounds/results.wav" id="41_3iyll"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8tt5d"]
 distance = 134.54645
@@ -87,18 +80,6 @@ blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5sl8"]
 size = Vector2(128, 128)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8elhq"]
-blend_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_uuy26"]
-offsets = PackedFloat32Array(0, 0.88475835, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.026022315, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_uuy26"]
-gradient = SubResource("Gradient_uuy26")
-height = 256
-fill_to = Vector2(0, 1)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
@@ -169,6 +150,7 @@ _data = {
 &"RESET": SubResource("Animation_uuy26")
 }
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 [sub_resource type="AtlasTexture" id="AtlasTexture_hvubb"]
 atlas = ExtResource("33_jyax1")
@@ -462,6 +444,8 @@ width = 20
 height = 5
 >>>>>>> Stashed changes
 
+=======
+>>>>>>> parent of 9bc80b6 (wip leaderboard)
 [node name="Level" type="Node2D" unique_id=1586076606]
 texture_filter = 2
 script = ExtResource("1_uli3c")
@@ -548,7 +532,7 @@ text = "A simple game about
 \"delivering\" a package..."
 
 [node name="Cliff" type="StaticBody2D" parent="Level" unique_id=727997590]
-position = Vector2(1394, -195.00003)
+position = Vector2(1394, -203.99997)
 scale = Vector2(-0.9208177, 0.7599899)
 collision_layer = 7
 collision_mask = 7
@@ -622,7 +606,7 @@ scale = Vector2(0.3025141, 0.3998964)
 texture = ExtResource("18_qcvde")
 
 [node name="CameraSensitivity" type="Area2D" parent="Level" unique_id=2103654382]
-position = Vector2(1345, -579)
+position = Vector2(1345, -763)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -649,7 +633,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="MouseSensitivity" type="Area2D" parent="Level" unique_id=642023249]
-position = Vector2(1345, -959)
+position = Vector2(1345, -1143)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -676,7 +660,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="MusicVolume" type="Area2D" parent="Level" unique_id=282872488]
-position = Vector2(1062, -576)
+position = Vector2(1062, -760)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -702,7 +686,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="SFXVolume" type="Area2D" parent="Level" unique_id=1161866282]
-position = Vector2(1064, -957)
+position = Vector2(1064, -1141)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -728,7 +712,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="Sign" parent="Level" unique_id=574190451 instance=ExtResource("7_uli3c")]
-position = Vector2(201, 552)
+position = Vector2(1437, -368)
 
 [node name="Ceiling" parent="Level" unique_id=430120112 instance=ExtResource("10_lkpkn")]
 position = Vector2(744, -2702)
@@ -737,6 +721,7 @@ hardness = 500.0
 [node name="Dummy" parent="Level" unique_id=1671819935 instance=ExtResource("11_uuy26")]
 position = Vector2(-16, -1140)
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 [node name="Cliff3" type="StaticBody2D" parent="Level" unique_id=543673214]
 position = Vector2(1394, -1214)
@@ -823,6 +808,8 @@ text = "[color=green]Start[/color]"
 horizontal_alignment = 1
 >>>>>>> Stashed changes
 
+=======
+>>>>>>> parent of 9bc80b6 (wip leaderboard)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
 zoom = Vector2(0.65, 0.65)
@@ -1243,7 +1230,6 @@ animation = &"scrolling"
 autoplay = "scrolling"
 
 [node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1592763929]
-process_mode = 3
 stream = ExtResource("20_37npl")
 volume_db = -8.0
 autoplay = true
@@ -1252,7 +1238,6 @@ bus = &"Music"
 [node name="Fade" type="CanvasLayer" parent="." unique_id=1591655390]
 
 [node name="ScreenFade" type="ColorRect" parent="Fade" unique_id=98513638]
-visible = false
 z_index = 999
 offset_left = -6.0
 offset_top = -6.0
@@ -1264,6 +1249,7 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_8elhq")
 autoplay = &"Fade"
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 [node name="Leaderboard" type="CanvasLayer" parent="." unique_id=303467824]
 process_mode = 3
@@ -1576,4 +1562,6 @@ texture = SubResource("GradientTexture2D_uuy26")
 texture_mode = 1
 >>>>>>> Stashed changes
 
+=======
+>>>>>>> parent of 9bc80b6 (wip leaderboard)
 [editable path="Player"]
