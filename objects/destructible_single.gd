@@ -9,7 +9,7 @@ var destroyed = false
 func _ready() -> void:
 	freeze = true
 func _physics_process(_delta: float) -> void:
-	if $"../..".object == "dummy":
+	if ["dummy","leaderboard"].has($"../..".object):
 		if shake > 0.0:
 			$"../../Main".offset.x = randf_range(-shake,shake)
 			$"../../Main".offset.y = randf_range(-shake,shake)
@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 		if modulate.a < 0.0:
 			queue_free()
 func destroy(velocity,score_position):
-	if $"../..".object == "dummy":
+	if ["dummy","leaderboard"].has($"../..".object):
 		shake = clamp(velocity.length_squared()/200,0,300.0)
 		return
 	if is_in_group("trashcan"):
