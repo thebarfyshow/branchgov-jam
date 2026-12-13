@@ -49,6 +49,7 @@ func _ready():
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
+		$Camera2D/Locked/TimeChange.play("Time")
 		$UI/ScreenFade.visible = true
 		$BGM.seek(1.2)
 		$BGMIntense.seek(1.2)

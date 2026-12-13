@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1t2vmtyi4jco" path="res://level.gd" id="1_8uh7m"]
 [ext_resource type="Texture2D" uid="uid://dboydit75i5nd" path="res://images/bg/clouds.png" id="4_42xju"]
 [ext_resource type="PackedScene" uid="uid://d3v2s5jumhnbc" path="res://objects/player.tscn" id="5_5pxul"]
+[ext_resource type="Texture2D" uid="uid://b82vh37riyna6" path="res://images/bg/stars.png" id="5_6btg4"]
 [ext_resource type="Texture2D" uid="uid://twiv6nelkci7" path="res://images/ui/fadeout.png" id="6_fedht"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="9_8cye3"]
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="9_i2t4f"]
@@ -39,7 +40,7 @@ blend_mode = 1
 [sub_resource type="Gradient" id="Gradient_8b0r0"]
 interpolation_mode = 2
 interpolation_color_space = 2
-offsets = PackedFloat32Array(0, 0.66875, 1)
+offsets = PackedFloat32Array(0.10037175, 0.6133829, 0.87360597)
 colors = PackedColorArray(0.88, 0.88, 0.7392, 1, 0.5624, 0.74, 0.74, 1, 0.35400003, 0.41959992, 0.6, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8b0r0"]
@@ -47,6 +48,33 @@ gradient = SubResource("Gradient_8b0r0")
 height = 256
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_mleqk"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.2007435, 0.37546468, 0.5390335, 0.68773234, 0.8141264)
+colors = PackedColorArray(0.98669434, 1, 0.57421875, 1, 0.88671875, 0.68538857, 0.56459045, 1, 0.75, 0.49804688, 0.7224426, 1, 0.3650607, 0.24623108, 0.63671875, 1, 0.15481569, 0.1933973, 0.44531253, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mleqk"]
+gradient = SubResource("Gradient_mleqk")
+height = 256
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="Gradient" id="Gradient_6btg4"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.30111524, 0.7211896)
+colors = PackedColorArray(0.1328125, 0.068481445, 0.13180733, 1, 0.048828125, 0.06309509, 0.15625, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6btg4"]
+gradient = SubResource("Gradient_6btg4")
+height = 256
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sl4om"]
+blend_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
@@ -74,8 +102,229 @@ height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
+[sub_resource type="Animation" id="Animation_sl4om"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CloudsFar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Clouds:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stars:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sunset:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Blend/Sunset:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Night:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Blend/Night:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Level:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_6btg4"]
+resource_name = "Time"
+length = 120.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CloudsFar:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 34, 75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Clouds:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 34, 75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Stars:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 34, 100),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sunset:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 34, 56, 75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Blend/Sunset:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 34, 56, 75, 100),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Night:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 34, 56, 75, 100),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../Blend/Night:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 34, 56, 75, 100),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Level:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 75, 100),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(0.64408875, 0.6568394, 0.74609375, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sl4om"]
+_data = {
+&"RESET": SubResource("Animation_sl4om"),
+&"Time": SubResource("Animation_6btg4")
+}
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mleqk"]
 size = Vector2(1331.4138, 355.65433)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mleqk"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sl4om"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.20817845, 0.82156134)
+colors = PackedColorArray(0.023075104, 0.0007019043, 0.1796875, 1, 0.021011353, 0.044679523, 0.19921875, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sl4om"]
+gradient = SubResource("Gradient_sl4om")
+height = 256
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5pxul"]
 
@@ -499,7 +748,7 @@ rotation = 4.679477
 scale = Vector2(0.22963767, 0.24380434)
 texture = ExtResource("14_h6smj")
 
-[node name="Level" type="Node" parent="." unique_id=2068811611]
+[node name="Level" type="Node2D" parent="." unique_id=727106445]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
@@ -508,7 +757,7 @@ zoom = Vector2(0.65, 0.65)
 [node name="Locked" type="CanvasLayer" parent="Camera2D" unique_id=1822161905]
 layer = -2
 
-[node name="BG" type="Sprite2D" parent="Camera2D/Locked" unique_id=100636749]
+[node name="Day" type="Sprite2D" parent="Camera2D/Locked" unique_id=100636749]
 z_index = -99
 material = SubResource("CanvasItemMaterial_v7sqt")
 position = Vector2(645.4999, 347.49997)
@@ -516,8 +765,24 @@ scale = Vector2(34.386734, 4.6358232)
 texture = SubResource("GradientTexture2D_8b0r0")
 metadata/_edit_lock_ = true
 
+[node name="Sunset" type="Sprite2D" parent="Camera2D/Locked" unique_id=2004850195]
+z_index = -99
+material = SubResource("CanvasItemMaterial_v7sqt")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(34.386734, 4.6358232)
+texture = SubResource("GradientTexture2D_mleqk")
+metadata/_edit_lock_ = true
+
+[node name="Night" type="Sprite2D" parent="Camera2D/Locked" unique_id=317294024]
+z_index = -99
+material = SubResource("CanvasItemMaterial_v7sqt")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(34.386734, 4.6358232)
+texture = SubResource("GradientTexture2D_6btg4")
+metadata/_edit_lock_ = true
+
 [node name="CloudsFar" type="Sprite2D" parent="Camera2D/Locked" unique_id=127165042]
-modulate = Color(1, 1, 1, 0.6666667)
+self_modulate = Color(1, 1, 1, 0.6666667)
 z_index = -98
 texture_filter = 2
 texture_repeat = 2
@@ -530,7 +795,7 @@ region_rect = Rect2(0, 0, 1920, 1080)
 metadata/_edit_lock_ = true
 
 [node name="Clouds" type="Sprite2D" parent="Camera2D/Locked" unique_id=636209702]
-modulate = Color(1, 1, 1, 0.6666667)
+self_modulate = Color(1, 1, 1, 0.6666667)
 z_index = -98
 texture_filter = 2
 texture_repeat = 2
@@ -540,6 +805,18 @@ texture = ExtResource("4_42xju")
 region_enabled = true
 region_rect = Rect2(0, 0, 1920, 1080)
 metadata/_edit_lock_ = true
+
+[node name="Stars" type="Sprite2D" parent="Camera2D/Locked" unique_id=1049297737]
+self_modulate = Color(1, 1, 1, 0.6666667)
+z_index = -98
+texture_filter = 2
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_sl4om")
+position = Vector2(639, 347)
+scale = Vector2(1.1136274, 1.1136274)
+texture = ExtResource("5_6btg4")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
 
 [node name="Noise" type="Sprite2D" parent="Camera2D/Locked" unique_id=563326176]
 modulate = Color(1, 1, 1, 0.078431375)
@@ -564,6 +841,9 @@ texture = SubResource("GradientTexture2D_4vsnu")
 region_rect = Rect2(0, 0, 1280, 720)
 metadata/_edit_lock_ = true
 
+[node name="TimeChange" type="AnimationPlayer" parent="Camera2D/Locked" unique_id=892921710]
+libraries/ = SubResource("AnimationLibrary_sl4om")
+
 [node name="BottomBorder" type="StaticBody2D" parent="Camera2D" unique_id=449810281]
 position = Vector2(-425, -393)
 scale = Vector2(1.6797171, 1.6797171)
@@ -583,6 +863,28 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TopBorder" unique_id=62791430]
 position = Vector2(258.25818, 748.51935)
 shape = SubResource("RectangleShape2D_mleqk")
+
+[node name="Blend" type="CanvasLayer" parent="Camera2D" unique_id=1645958506]
+
+[node name="Sunset" type="Sprite2D" parent="Camera2D/Blend" unique_id=790057928]
+self_modulate = Color(0.31764707, 0, 0.15686275, 0.49803922)
+z_index = 999
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_mleqk")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(34.386734, 4.6358232)
+texture = SubResource("GradientTexture2D_mleqk")
+metadata/_edit_lock_ = true
+
+[node name="Night" type="Sprite2D" parent="Camera2D/Blend" unique_id=231815925]
+self_modulate = Color(1, 1, 1, 0.41960785)
+z_index = 999
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_mleqk")
+position = Vector2(645.4999, 347.49997)
+scale = Vector2(34.386734, 4.6358232)
+texture = SubResource("GradientTexture2D_sl4om")
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1635092600 instance=ExtResource("5_5pxul")]
 
@@ -1124,6 +1426,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScreenFade" type="ColorRect" parent="UI" unique_id=1310352731]
+visible = false
 offset_left = -6.0
 offset_top = -6.0
 offset_right = 1312.0
