@@ -4,6 +4,7 @@ Used resources:
 - https://unsplash.com/photos/brown-corrugated-cardboard-texture-background-l29EA7qvSoI
 - https://www.texturecan.com/details/513/
 - https://www.texturecan.com/details/620/
+- https://unsplash.com/photos/a-dark-sky-filled-with-countless-stars-o4qEeqSZvWQ
 - Freesound
 - - https://freesound.org/people/mglennsound/sounds/678545
 - - https://freesound.org/people/falcospizaetus/sounds/489993
