@@ -14,7 +14,7 @@
 script = ExtResource("1_8uxvd")
 object = "car"
 hardness = 500.0
-score_value = 600
+score_value = 500
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
