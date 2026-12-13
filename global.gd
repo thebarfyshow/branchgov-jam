@@ -8,6 +8,7 @@ var combomult: float = 0
 var rank: String = "F"
 var rankcolor: String = "red"
 var combodropped: bool = false
+var enableknives: bool = false
 
 var i_frames: int = 0
 var freezeframes: int = 0
