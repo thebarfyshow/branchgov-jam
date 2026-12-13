@@ -107,9 +107,10 @@ spawn_chance = 2
 position = Vector2(-736, -157)
 
 [node name="Sign3" parent="PickRandom6" unique_id=1068676632 instance=ExtResource("3_j8iqk")]
-position = Vector2(1160, 432)
+position = Vector2(1172.0004, 435.00003)
+rotation = 0.27925268
 spawn_chance = 4
 
 [node name="Bench" parent="PickRandom6" unique_id=457944988 instance=ExtResource("6_rbi63")]
-position = Vector2(1120, 440)
-rotation = 0.16187166
+position = Vector2(1163.0001, 448.5)
+rotation = 0.27052602
