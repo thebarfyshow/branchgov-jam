@@ -581,6 +581,7 @@ theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 100
 text = "A simple game about
 \"delivering\" a package..."
+horizontal_alignment = 1
 
 [node name="Cliff" type="StaticBody2D" parent="Level" unique_id=727997590]
 position = Vector2(1394, -195.00003)
