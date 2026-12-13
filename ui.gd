@@ -45,7 +45,8 @@ func _physics_process(_delta: float) -> void:
 		score_text = lerp(score_text,float(global.score),0.2)
 		score_ui.text = str(ceili(score_text))
 		rank_ui.text = global.rank
-		$UI/Rank.set("theme_override_colors/default_color",{
+		$Results/Rank.text = global.rank
+		var rank_color = {
 			"F":Color(0.672, 0.081, 0.081, 1.0)
 			,"E":Color(0.867, 0.314, 0.098, 1.0)
 			,"D":Color(0.867, 0.513, 0.098, 1.0)
@@ -54,9 +55,12 @@ func _physics_process(_delta: float) -> void:
 			,"A":Color(0.119, 0.611, 0.676, 1.0)
 			,"S":Color(0.102, 0.263, 0.813, 1.0)
 			,"S+":Color(1.0, 1.0, 1.0, 1.0)
-		}[global.rank])
+		}[global.rank]
+		$UI/Rank.set("theme_override_colors/default_color",rank_color)
+		$Results/Rank.set("theme_override_colors/default_color",rank_color)
 		if global.rank == "S+":
 			rank_ui.text = "[rainbow][S+][/rainbow]"
+			$Results/Rank.text = "[rainbow][S+][/rainbow]"
 
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:

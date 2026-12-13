@@ -48,6 +48,7 @@ func _ready():
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
+		$UI/ScreenFade.visible = true
 		$BGM.seek(1.2)
 		$BGMIntense.seek(1.2)
 		cam_shake = 60.0
