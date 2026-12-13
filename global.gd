@@ -11,7 +11,9 @@ var combodropped: bool = false
 
 var i_frames: int = 0
 var freezeframes: int = 0
-var settings = {
+var settings := {}
+var settingsnew := {}
+var defaultsettings := {
 	"camera_sensitivity":50.0,
 	"mouse_sensitivity":50.0,
 	"music_volume": 100.0,
@@ -29,6 +31,14 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
+	if FileAccess.file_exists("user://settings.txt"):
+		settings = defaultsettings.duplicate()
+		var file = FileAccess.open("user://settings.txt",FileAccess.READ)
+		settingsnew = JSON.parse_string(file.get_as_text())
+		settings.merge(settingsnew,true)
+	else:
+		settings = defaultsettings.duplicate()
+	createsettingsfile()
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("click") && !paused && !disable_pause:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -107,3 +117,7 @@ func reset_stats():
 	,"tree":0
 	,"sign":0
 	}
+	
+func createsettingsfile():
+	var file = FileAccess.open("user://settings.txt",FileAccess.WRITE)
+	file.store_string(JSON.stringify(settings))

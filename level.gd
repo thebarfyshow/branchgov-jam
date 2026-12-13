@@ -176,6 +176,7 @@ func _physics_process(_delta: float) -> void:
 					global.settings[current_setting] = 100.0
 				changing_setting = false
 				$BongoOut.play()
+				global.createsettingsfile()
 		if $Level/Ceiling/Destroy.playing && !doingintro:
 			global.disable_pause = true
 			doingintro = true
