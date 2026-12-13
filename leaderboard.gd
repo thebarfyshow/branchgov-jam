@@ -27,6 +27,7 @@ func shared() -> void: # this is so dumb
 		$ProgressSFX.play()
 
 func request_lb():
+	global.disable_pause = true
 	$Results/AnimationPlayer.stop()
 	$Results/AnimationPlayer.seek(0)
 	$"../Level/Leaderboard/Label".text = "Loading..."
