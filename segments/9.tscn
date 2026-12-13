@@ -54,7 +54,8 @@ position = Vector2(1385, 382)
 rotation = 0.034906585
 
 [node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("8_64umv")]
-position = Vector2(341, 109)
+position = Vector2(448, 287)
+direction = -1.0
 
 [node name="Knife2" parent="." unique_id=642755925 instance=ExtResource("8_64umv")]
-position = Vector2(885, 107)
+position = Vector2(900, 127)

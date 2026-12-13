@@ -4,11 +4,19 @@ extends RigidBody2D
 @export var score_value: int = 50
 
 const hit_score_anim_scene = preload("res://objects/hit_score_anim.tscn")
-
+var shake = 0.0
 var destroyed = false
 func _ready() -> void:
 	freeze = true
 func _physics_process(_delta: float) -> void:
+	if $"../..".object == "dummy":
+		if shake > 0.0:
+			$"../../Main".offset.x = randf_range(-shake,shake)
+			$"../../Main".offset.y = randf_range(-shake,shake)
+		else:
+			$"../../Main".offset.x = 0.0
+			$"../../Main".offset.y = 0.0
+		shake = lerp(shake,0.0,0.1)
 	if is_in_group("trashcan"):
 		if $"../..".destroycount == $"../..".original_destroycount:
 			$CollisionPolygon2D.disabled = true
@@ -19,6 +27,9 @@ func _physics_process(_delta: float) -> void:
 		if modulate.a < 0.0:
 			queue_free()
 func destroy(velocity,score_position):
+	if $"../..".object == "dummy":
+		shake = clamp(velocity.length_squared()/200,0,300.0)
+		return
 	if is_in_group("trashcan"):
 		if $"../..".destroycount == $"../..".original_destroycount:
 			return
