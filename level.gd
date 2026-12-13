@@ -139,6 +139,10 @@ func _physics_process(_delta: float) -> void:
 		else:
 			$SettingAdjust/Fade.modulate.a = lerp($SettingAdjust/Fade.modulate.a,0.0,0.2)
 			$SettingAdjust/UI.position.y = lerp($SettingAdjust/UI.position.y,410.0,0.2)
+		if $Level/Credits.get_overlapping_bodies():
+			$Credits/Credits.modulate.a = lerp($Credits/Credits.modulate.a,1.0,0.2)
+		else:
+			$Credits/Credits.modulate.a = lerp($Credits/Credits.modulate.a,0.0,0.2)
 		if $Level/CameraSensitivity.get_overlapping_bodies() or $Level/MouseSensitivity.get_overlapping_bodies() or $Level/MusicVolume.get_overlapping_bodies() or $Level/SFXVolume.get_overlapping_bodies():
 			if $Level/CameraSensitivity.get_overlapping_bodies():
 				$SettingAdjust/UI/Main.text = "Camera Sensitivity"
@@ -318,7 +322,7 @@ func camera_stuff():
 	if !tutorial:
 		$Camera2D.position.y = clamp($Camera2D.position.y,-INF,lowestcamera)
 	else:
-		$Camera2D.position.y = clamp($Camera2D.position.y,-2100,lowestcamera)
+		$Camera2D.position.y = clamp($Camera2D.position.y,-2600,lowestcamera)
 
 	if $Camera2D.position.y == lowestcamera:
 		if camvelocity > 0.0:

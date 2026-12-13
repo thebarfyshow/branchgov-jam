@@ -38,11 +38,14 @@ volume_db = 4.0
 bus = &"SFX"
 
 [node name="Label" type="Label" parent="." unique_id=1376604691]
-offset_left = -192.0
-offset_top = -200.0
-offset_right = 506.89746
-offset_bottom = -122.0
+offset_left = -187.0
+offset_top = 107.0
+offset_right = 511.89746
+offset_bottom = 185.0
 scale = Vector2(0.5494368, 0.5494368)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.49803922)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
 theme_override_fonts/font = ExtResource("5_d7tey")
 theme_override_font_sizes/font_size = 60
 text = "Online Leaderboard"

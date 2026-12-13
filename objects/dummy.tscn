@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_d855m"]
 [ext_resource type="Texture2D" uid="uid://tf4p3w56s60s" path="res://images/props/dummy.png" id="3_k066m"]
 [ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="4_mff0p"]
+[ext_resource type="FontFile" uid="uid://cpestt6c5jf8p" path="res://fonts/paper.ttf" id="5_d855m"]
 
 [node name="Dummy" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_k066m")
@@ -36,3 +37,17 @@ process_mode = 3
 stream = ExtResource("4_mff0p")
 volume_db = 4.0
 bus = &"SFX"
+
+[node name="Label" type="Label" parent="." unique_id=923408664]
+offset_left = -187.0
+offset_top = 149.99998
+offset_right = 511.89746
+offset_bottom = 227.99998
+scale = Vector2(0.5494368, 0.5494368)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.49803922)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_fonts/font = ExtResource("5_d855m")
+theme_override_font_sizes/font_size = 60
+text = "Practice"
+horizontal_alignment = 1
