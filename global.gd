@@ -46,8 +46,12 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("escape") and !disable_pause:
 		if paused:
 			$/root/PauseScreen.queue_free()
+			if get_tree().current_scene.scene_file_path == "res://leveltutorialnew.tscn":
+				$/root/Level/BGM.volume_db = -8
 		else:
 			$/root.add_child(load("res://pause_screen.tscn").instantiate())
+			if get_tree().current_scene.scene_file_path == "res://leveltutorialnew.tscn":
+				$/root/Level/BGM.volume_db = -INF
 		paused = !paused
 		get_tree().paused = paused
 		$/root/Level/Player/Rope.pause = paused
