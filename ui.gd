@@ -17,7 +17,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 119.8 # Default: 119.8
+var time_left: float = 4.8 # Default: 119.8
 var minutes: int = 0
 var seconds: int = 0
 var opened_results = false
@@ -95,7 +95,6 @@ func _physics_process(_delta: float) -> void:
 				if !opened_results:
 					show_stats()
 					opened_results = true
-				timer_ui.text = "Time's up!"
 
 		# Dynamic music
 		if global.combo >= 25:
@@ -106,10 +105,10 @@ func _physics_process(_delta: float) -> void:
 			music_intense.volume_db = -80
 		
 		# Glow border when combo is about to end
-		if global.combotimer == 0 or global.combotimer > 60:
+		if global.combotimer == 0 or global.combotimer > 60 or opened_results:
 			if glow_border.modulate.a > 0:
 				glow_border.modulate.a -= 0.10
-		if global.combotimer <= 60:
+		if global.combotimer <= 60 and not opened_results:
 			glow_border.modulate.a += 0.02
 
 func show_stats():
