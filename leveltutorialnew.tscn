@@ -1684,6 +1684,7 @@ offset_left = -9.0
 offset_top = -15.0
 offset_right = 1305.0
 offset_bottom = 739.0
+mouse_filter = 2
 color = Color(0.6784314, 0.80784315, 0.80784315, 0.85490197)
 
 [node name="Sprite2D" type="Sprite2D" parent="Credits/Credits" unique_id=1251858885]
