@@ -365,7 +365,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="MusicVolume" type="Area2D" parent="Level" unique_id=282872488]
-position = Vector2(1344, -1495)
+position = Vector2(1062, -760)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -391,7 +391,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="SFXVolume" type="Area2D" parent="Level" unique_id=1161866282]
-position = Vector2(1347, -1819)
+position = Vector2(1064, -1141)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

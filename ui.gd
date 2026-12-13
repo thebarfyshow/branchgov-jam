@@ -26,7 +26,7 @@ var hovery_timer: int = -1
 func _ready() -> void:
 	if !$"..".tutorial:
 		$Results.visible = false
-		
+
 func shared() -> void: # this is so dumb
 	if hovery_timer == -1:
 		hovery_timer = 0
@@ -34,9 +34,9 @@ func shared() -> void: # this is so dumb
 	if hovery_timer % 4 == 1:
 		$ProgressSFX.pitch_scale = 0.5 + float(hovery_timer) / 45
 		$ProgressSFX.play()
-		
+
 func _physics_process(_delta: float) -> void:
-	
+
 	if global.paused:
 		return
 	if get_tree().current_scene.scene_file_path == "res://level.tscn":
