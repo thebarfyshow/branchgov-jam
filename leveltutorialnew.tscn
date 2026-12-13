@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://cy35143ncuouk" path="res://leaderboard.gd" id="33_c3ej2"]
 [ext_resource type="Texture2D" uid="uid://mkv4r5ranoet" path="res://images/ui/notebook.png" id="33_jyax1"]
 [ext_resource type="Texture2D" uid="uid://dff4kffegb8ln" path="res://icon.svg" id="35_pg58n"]
+[ext_resource type="Texture2D" uid="uid://dfyn8ohweprty" path="res://images/ui/form.png" id="37_37npl"]
 [ext_resource type="Texture2D" uid="uid://b573h82emom2g" path="res://images/box/box0001.png" id="37_qcvde"]
 [ext_resource type="AudioStream" uid="uid://bpsi7gjdts6jo" path="res://sounds/leaderboard.wav" id="38_v75xe"]
 [ext_resource type="AudioStream" uid="uid://dk4is8papcs3t" path="res://sounds/results.wav" id="41_3iyll"]
@@ -304,7 +305,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 24)]
+"values": [Vector2(0, -176)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -316,7 +317,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1208, 72)]
+"values": [Vector2(1508, 72)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -328,7 +329,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -340,7 +341,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 0)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -353,6 +354,18 @@ tracks/6/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FormButton:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_6nuqe"]
@@ -443,6 +456,18 @@ tracks/6/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("FormButton:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jtwvc"]
 _data = {
@@ -471,7 +496,7 @@ offset_left = 480.0
 offset_top = -2300.0
 offset_right = 814.21313
 offset_bottom = -2172.0
-theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_color = Color(0.4300232, 0.90234375, 0.4300232, 1)
 theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 100
 text = "Start"
@@ -818,7 +843,7 @@ horizontal_alignment = 1
 resize_font_to_fit = true
 
 [node name="Leaderboard" parent="Level" unique_id=417299783 instance=ExtResource("12_8elhq")]
-position = Vector2(1345, -1473)
+position = Vector2(1341, -1432)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)
@@ -954,10 +979,12 @@ stream = ExtResource("13_x5sl8")
 bus = &"SFX"
 
 [node name="BongoIn" type="AudioStreamPlayer" parent="." unique_id=1823291649]
+process_mode = 3
 stream = ExtResource("15_5h513")
 bus = &"SFX"
 
 [node name="BongoOut" type="AudioStreamPlayer" parent="." unique_id=520769545]
+process_mode = 3
 stream = ExtResource("16_q7p0n")
 bus = &"SFX"
 
@@ -1276,9 +1303,9 @@ offset_bottom = 735.0
 color = Color(0, 0, 0, 0.74)
 
 [node name="Label" type="Label" parent="Leaderboard/Results" unique_id=1442379716]
-offset_top = 24.0
+offset_top = -176.0
 offset_right = 2856.322
-offset_bottom = 229.2984
+offset_bottom = 29.2984
 scale = Vector2(0.44812876, 0.44812876)
 theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 150
@@ -1298,9 +1325,9 @@ frame_progress = 1.0
 
 [node name="MouseIcon" type="ColorRect" parent="Leaderboard/Results/BG" unique_id=1477302556]
 clip_children = 1
-offset_left = -40.22013
+offset_left = -618.01685
 offset_top = 231.51108
-offset_right = 122.77987
+offset_right = -455.01685
 offset_bottom = 415.51108
 scale = Vector2(0.6008777, 0.6008777)
 
@@ -1314,8 +1341,10 @@ autoplay = "scrolling"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Leaderboard/Results" unique_id=1048322836]
 libraries/ = SubResource("AnimationLibrary_jtwvc")
+autoplay = &"RESET"
 
 [node name="List" type="Node2D" parent="Leaderboard/Results" unique_id=476746109]
+modulate = Color(1, 1, 1, 0)
 
 [node name="0" type="Label" parent="Leaderboard/Results/List" unique_id=1352767767]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
@@ -1483,7 +1512,7 @@ volume_db = 3.0
 
 [node name="Exit" type="AnimatedSprite2D" parent="Leaderboard/Results" unique_id=1884516893]
 modulate = Color(1, 0.60784316, 0, 1)
-position = Vector2(1208, 72)
+position = Vector2(1508, 72)
 scale = Vector2(0.553744, 0.553744)
 sprite_frames = ExtResource("8_lkpkn")
 autoplay = "default"
@@ -1501,42 +1530,54 @@ vertical_alignment = 1
 resize_font_to_fit = true
 
 [node name="Tutorial" type="Node2D" parent="Leaderboard/Results" unique_id=397345281]
+modulate = Color(1, 1, 1, 0)
 
 [node name="0" type="Label" parent="Leaderboard/Results/Tutorial" unique_id=1109572082]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
-offset_left = 741.0
-offset_top = 405.0
-offset_right = 2356.0
-offset_bottom = 533.0
+offset_left = 805.00006
+offset_top = 402.0
+offset_right = 2420.0
+offset_bottom = 530.0
 rotation = -0.028880185
 scale = Vector2(0.23915835, 0.26623064)
 theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 100
-text = "To submit a run, upload your"
-
-[node name="1" type="Label" parent="Leaderboard/Results/Tutorial" unique_id=253742597]
-modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
-offset_left = 782.0
-offset_top = 479.00003
-offset_right = 2065.6357
-offset_bottom = 607.0
-rotation = -0.023684781
-scale = Vector2(0.2534159, 0.27068985)
-theme_override_fonts/font = ExtResource("5_pkuur")
-theme_override_font_sizes/font_size = 100
-text = "fill out this Google Form:"
+text = "To submit a run, upload"
 
 [node name="2" type="Label" parent="Leaderboard/Results/Tutorial" unique_id=1816591457]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
-offset_left = 741.00006
-offset_top = 442.0
-offset_right = 2739.0
-offset_bottom = 570.0
-rotation = -0.023684781
+offset_left = 840.00006
+offset_top = 436.99997
+offset_right = 2015.0
+offset_bottom = 565.0
+rotation = -0.012027594
 scale = Vector2(0.24277957, 0.27357277)
 theme_override_fonts/font = ExtResource("5_pkuur")
 theme_override_font_sizes/font_size = 100
-text = "playthrough on YouTube and"
+text = "it to YouTube and fill"
+
+[node name="1" type="Label" parent="Leaderboard/Results/Tutorial" unique_id=253742597]
+modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
+offset_left = 826.00006
+offset_top = 473.0
+offset_right = 2109.6357
+offset_bottom = 601.0
+rotation = -0.00706318
+scale = Vector2(0.2534159, 0.27068985)
+theme_override_fonts/font = ExtResource("5_pkuur")
+theme_override_font_sizes/font_size = 100
+text = "out this Google Form:"
+
+[node name="FormButton" type="TextureButton" parent="Leaderboard/Results" unique_id=1321133513]
+modulate = Color(1, 1, 1, 0)
+offset_left = 875.00006
+offset_top = 504.0
+offset_right = 1095.0
+offset_bottom = 724.0
+rotation = -0.025120804
+scale = Vector2(0.7527787, 0.7527787)
+pivot_offset = Vector2(100, 100)
+texture_normal = ExtResource("37_37npl")
 
 [node name="GetLeaderboard" type="HTTPRequest" parent="Leaderboard" unique_id=725526348]
 

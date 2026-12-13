@@ -1,12 +1,15 @@
 extends CanvasLayer
+var leaderboard_open = false
 var users = []
 var originalscale = Vector2(0.239,0.266)
 var hovery_timer: int = -1
 var page_offset = 0
 func _ready() -> void:
+	$Results.visible = false
 	visible = false
 # Called when the node enters the scene tree for the first time.
 func open():
+	leaderboard_open = true
 	visible = true
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 	global.disable_pause = true
@@ -30,29 +33,49 @@ func request_lb():
 	$GetLeaderboard.request("https://docs.google.com/spreadsheets/d/1Is-zozuG5NseP4Sd4CJIkCyBZyQZHtglTyc9fmWcryo/gviz/tq?tq=select%20A%2C%20B%2C%20C")
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("down"):
-		if page_offset < users.size()-4:
-			page_offset += 1
-			update_leaderboard()
-	elif Input.is_action_just_pressed("up"):
-		if page_offset > 0:
-			page_offset -= 1
-			update_leaderboard()
-	for i in $Results/List.get_children():
-		if i.get_node("Button").is_hovered():
-			i.scale = lerp(i.scale,originalscale*1.05,0.2)
+	if leaderboard_open:
+		if Input.is_action_just_pressed("down"):
+			if page_offset < users.size()-4:
+				page_offset += 1
+				update_leaderboard()
+		elif Input.is_action_just_pressed("up"):
+			if page_offset > 0:
+				page_offset -= 1
+				update_leaderboard()
+		for i in $Results/List.get_children():
+			if i.get_node("Button").is_hovered():
+				i.scale = lerp(i.scale,originalscale*1.05,0.2)
+			else:
+				i.scale = lerp(i.scale,originalscale,0.2)
+		if Input.is_action_just_pressed("click"):
+			for i in 8:
+				if $Results/List.get_node(str(i)).get_node("Button").is_hovered():
+					if i+page_offset < users.size():
+						OS.shell_open(users[i+page_offset]["link"]) 
+						$"../BongoIn".play()
+						$Results/List.get_node(str(i)).get_node("Button").disabled = true
+						$Results/List.get_node(str(i)).get_node("Button").disabled = false
+		if $Results/FormButton.is_hovered():
+			$Results/FormButton.scale = lerp($Results/FormButton.scale,Vector2(0.85,0.85),0.2)
+			if Input.is_action_just_pressed("click"):
+				OS.shell_open("https://forms.gle/dRtm6QgFdjn58MNX6")
+				$Results/FormButton.disabled = true
+				$Results/FormButton.disabled = false
+				$"../BongoIn".play()
 		else:
-			i.scale = lerp(i.scale,originalscale,0.2)
-	
-	hovery_stuff()
+			$Results/FormButton.scale = lerp($Results/FormButton.scale,Vector2(0.8,0.8),0.2)
+		hovery_stuff()
 func _on_get_leaderboard_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
 	$"../Level/Leaderboard/Label".text = "Online Leaderboard"
 	users = []
-	var lbdata = body.get_string_from_utf8().split('"table":')[1]
-	lbdata = lbdata.left(-3)
-	lbdata = JSON.parse_string(lbdata)
-	for i in lbdata.rows:
-		users.append({"name":i["c"][0]["v"],"score":i["c"][1]["v"],"link":i["c"][2]["v"]})
+	if "INVALID_QUERY" in body.get_string_from_utf8() or body.get_string_from_utf8() == "":
+		$"../Level/Leaderboard/Label".text = "No Runs Found"
+	else:
+		var lbdata = body.get_string_from_utf8().split('"table":')[1]
+		lbdata = lbdata.left(-3)
+		lbdata = JSON.parse_string(lbdata)
+		for i in lbdata.rows:
+			users.append({"name":i["c"][0]["v"],"score":i["c"][1]["v"],"link":i["c"][2]["v"]})
 	users.sort_custom(sort_by_score)
 	page_offset = 0
 	update_leaderboard()
@@ -69,6 +92,7 @@ func hovery_stuff():
 		$Results/Exit.scale = lerp($Results/Exit.scale,Vector2(0.6,0.6),0.3)
 		shared()
 		if hovery_timer > 45:
+			leaderboard_open = false
 			global.disable_pause = false
 			global.paused = false
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
