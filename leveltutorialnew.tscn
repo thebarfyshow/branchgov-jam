@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://buqh54nd05jcv" path="res://sounds/pop.wav" id="10_kuxea"]
 [ext_resource type="PackedScene" uid="uid://cxu3t3f7ywvtx" path="res://objects/ceiling.tscn" id="10_lkpkn"]
 [ext_resource type="AudioStream" uid="uid://b3vqxybo1y5ww" path="res://sounds/wompwomp.ogg" id="11_6l51g"]
+[ext_resource type="PackedScene" uid="uid://de8c5x7vtcgpg" path="res://objects/dummy.tscn" id="11_uuy26"]
 [ext_resource type="AudioStream" uid="uid://bd725wiq7l6lv" path="res://sounds/crowd.ogg" id="12_uuy26"]
 [ext_resource type="Script" uid="uid://b1oli7hlcb2xj" path="res://ui.gd" id="13_8elhq"]
 [ext_resource type="AudioStream" uid="uid://5uw4e7r33sm1" path="res://sounds/beep.ogg" id="13_x5sl8"]
@@ -196,7 +197,7 @@ animation = &"scrolling"
 autoplay = "scrolling"
 
 [node name="Icons2" type="AnimatedSprite2D" parent="Level" unique_id=680345656]
-position = Vector2(-38, -1344.0001)
+position = Vector2(-42.99999, -1425)
 rotation = -0.06981317
 scale = Vector2(0.863, 0.863)
 sprite_frames = ExtResource("3_c4q0n")
@@ -366,12 +367,12 @@ resize_font_to_fit = true
 [node name="Sign" parent="Level" unique_id=574190451 instance=ExtResource("7_uli3c")]
 position = Vector2(1437, -368)
 
-[node name="Sign2" parent="Level" unique_id=1169580198 instance=ExtResource("7_uli3c")]
-position = Vector2(170, -1051)
-
 [node name="Ceiling" parent="Level" unique_id=430120112 instance=ExtResource("10_lkpkn")]
 position = Vector2(744, -2702)
 hardness = 500.0
+
+[node name="Dummy" parent="Level" unique_id=1671819935 instance=ExtResource("11_uuy26")]
+position = Vector2(-16, -1140)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=566085684]
 position = Vector2(640, 360)

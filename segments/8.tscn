@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dfi2mplmkq658" path="res://objects/car.tscn" id="7_574t5"]
 [ext_resource type="PackedScene" uid="uid://djhv0qxtwq5ox" path="res://objects/bench.tscn" id="9_l3yqa"]
 
-[node name="Segment" type="Node2D" unique_id=532789537]
+[node name="Segment2" type="Node2D" unique_id=532789537]
 
 [node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1115071035]
 offset_left = -344.0
@@ -51,7 +51,7 @@ spawn_chance = 1
 position = Vector2(515, 154)
 
 [node name="Knife" parent="." unique_id=1477564376 instance=ExtResource("6_bfdv1")]
-position = Vector2(963, 51)
+position = Vector2(1051, 82)
 
 [node name="Car" parent="." unique_id=1388871114 instance=ExtResource("7_574t5")]
 position = Vector2(1292, 308)
@@ -68,4 +68,5 @@ rotation = -0.16580628
 position = Vector2(-899, 317)
 
 [node name="Knife2" parent="." unique_id=1609336861 instance=ExtResource("6_bfdv1")]
-position = Vector2(37, 43)
+position = Vector2(100, 59)
+direction = -1.0
