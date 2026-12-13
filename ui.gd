@@ -17,7 +17,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 4.8 # Default: 119.8
+var time_left: float = 119.8 # Default: 119.8
 var minutes: int = 0
 var seconds: int = 0
 var opened_results = false
