@@ -72,7 +72,7 @@ func _physics_process(_delta: float) -> void:
 		if i_frames > 0:
 			i_frames -= 1
 
-		if get_tree().current_scene && get_tree().current_scene.scene_file_path == "res://level.tscn":
+		if get_tree().current_scene && get_tree().current_scene.scene_file_path == "res://level.tscn" and disable_pause == false:
 
 			# Calculate rank
 			if score >= 0 and score <= 24999:
