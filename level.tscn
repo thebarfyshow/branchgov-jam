@@ -434,8 +434,8 @@ metadata/_edit_lock_ = true
 [node name="BottomBorder" type="StaticBody2D" parent="Camera2D" unique_id=449810281]
 position = Vector2(-425, -393)
 scale = Vector2(1.6797171, 1.6797171)
-collision_layer = 6
-collision_mask = 6
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/BottomBorder" unique_id=2080174855]
 position = Vector2(258.25818, 741.9707)
@@ -444,8 +444,8 @@ shape = SubResource("RectangleShape2D_mleqk")
 [node name="TopBorder" type="StaticBody2D" parent="Camera2D" unique_id=275043472]
 position = Vector2(-425, -2110)
 scale = Vector2(1.6797171, 1.6797171)
-collision_layer = 6
-collision_mask = 6
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TopBorder" unique_id=62791430]
 position = Vector2(258.25818, 748.51935)
