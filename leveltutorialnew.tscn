@@ -1249,7 +1249,6 @@ bus = &"Music"
 [node name="Fade" type="CanvasLayer" parent="." unique_id=1591655390]
 
 [node name="ScreenFade" type="ColorRect" parent="Fade" unique_id=98513638]
-visible = false
 z_index = 999
 offset_left = -6.0
 offset_top = -6.0
@@ -1563,7 +1562,7 @@ stream = ExtResource("38_v75xe")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=951774559]
 texture_repeat = 2
-position = Vector2(6, -2230)
+position = Vector2(6, -2228.5)
 points = PackedVector2Array(-344, 0, 1624, 0)
 width = 6.0
 texture = SubResource("GradientTexture2D_v75xe")
