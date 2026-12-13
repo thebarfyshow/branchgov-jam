@@ -43,7 +43,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("click") && !paused && !disable_pause:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	if Input.is_action_just_pressed("escape") and !disable_pause and get_tree().current_scene.scene_file_path == "res://level.tscn":
+	if Input.is_action_just_pressed("escape") and !disable_pause:
 		if paused:
 			$/root/PauseScreen.queue_free()
 		else:

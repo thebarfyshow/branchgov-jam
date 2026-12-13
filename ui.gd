@@ -41,8 +41,9 @@ func _physics_process(_delta: float) -> void:
 
 	if global.paused:
 		return
-	if get_tree().current_scene.scene_file_path == "res://level.tscn":
 
+	if get_tree().current_scene.scene_file_path == "res://level.tscn":
+		
 		# Score, rank, and combo
 		score_text = lerp(score_text,float(global.score),0.2)
 		score_ui.text = str(ceili(score_text))
