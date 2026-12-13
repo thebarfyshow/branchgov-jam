@@ -45,6 +45,7 @@ func _ready():
 	global.combomult = 0
 	global.rank = "F"
 	global.disable_pause = false
+	global.combodropped = false
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
 	if !tutorial:
