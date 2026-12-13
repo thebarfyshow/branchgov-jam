@@ -17,7 +17,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 119.8 # Default: 119.8
+var time_left: float = 19.8 # Default: 119.8
 var minutes: int = 0
 var seconds: int = 0
 var opened_results = false
@@ -59,8 +59,8 @@ func _physics_process(_delta: float) -> void:
 		$UI/Rank.set("theme_override_colors/default_color",rank_color)
 		$Results/Rank.set("theme_override_colors/default_color",rank_color)
 		if global.rank == "S+":
-			rank_ui.text = "[rainbow][S+][/rainbow]"
-			$Results/Rank.text = "[rainbow][S+][/rainbow]"
+			rank_ui.text = "[rainbow]S+[/rainbow]"
+			$Results/Rank.text = "[rainbow]S+[/rainbow]"
 
 		rank_ui.scale = rank_ui.scale.lerp(Vector2.ONE, 5 * _delta)
 		if current_rank != global.rank:
