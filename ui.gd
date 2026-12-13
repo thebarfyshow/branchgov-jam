@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var timer_bar_ui: TextureProgressBar = $TimerUI/TimeBar
 @onready var timer_ui: RichTextLabel = $TimerUI/TimeBar/Time
 
+@onready var glow_border: Sprite2D = $GlowBorder
+
 @onready var music_normal: AudioStreamPlayer = $"../BGM"
 @onready var music_intense: AudioStreamPlayer = $"../BGMIntense"
 
@@ -96,6 +98,13 @@ func _physics_process(_delta: float) -> void:
 		else:
 			music_normal.volume_db = -5
 			music_intense.volume_db = -80
+		
+		# Glow border when combo is about to end
+		if global.combotimer == 0 or global.combotimer > 60:
+			if glow_border.modulate.a > 0:
+				glow_border.modulate.a -= 0.10
+		if global.combotimer <= 60:
+			glow_border.modulate.a += 0.02
 
 func show_stats():
 	global.stats["score"] = global.score
