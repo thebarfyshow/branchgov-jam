@@ -111,7 +111,7 @@ func _physics_process(_delta: float) -> void:
 		#		$Level.get_child(0).queue_free()
 	else: #if tutorial
 		if changing_setting:
-			if global.settings[current_setting] == 0:
+			if global.settings[current_setting] == 0 and !["sfx_volume","music_volume"].has(current_setting):
 				$SettingAdjust/UI/Percentage.text = "...why?"
 			else:
 				$SettingAdjust/UI/Percentage.text = str(int(min(global.settings[current_setting],100)),"%")
@@ -152,19 +152,23 @@ func _physics_process(_delta: float) -> void:
 			if current_setting == "sfx_volume":
 				AudioServer.set_bus_volume_linear(2, minf(global.settings[current_setting] / 100, 1))
 			$SettingAdjust/UI/TextureProgressBar.value = lerpf($SettingAdjust/UI/TextureProgressBar.value, global.settings[current_setting], 0.25)
-			if global.settings[current_setting] > 100:
-				if Input.is_action_just_pressed(&"up"):
-					if global.settings[current_setting] > 130:
-						$Beep.pitch_scale = global.settings[current_setting] / 100
-						$Beep.play()
-					if global.settings[current_setting] == 200:
-						$SecretMode.play()
-						cam_shake = 300.0
-						$SettingAdjust/UI/Secret.visible = !$SettingAdjust/UI/Secret.visible
-						global.settings[current_setting] = 50.0
-						global.secretmode = !global.secretmode
-				if Input.is_action_just_pressed(&"down"):
-					global.settings[current_setting] = 100.0
+			if !["sfx_volume","music_volume"].has(current_setting):
+				if global.settings[current_setting] > 100:
+					if Input.is_action_just_pressed(&"up"):
+						if global.settings[current_setting] > 130:
+							$Beep.pitch_scale = global.settings[current_setting] / 100
+							$Beep.play()
+						if global.settings[current_setting] == 200:
+							$SecretMode.play()
+							cam_shake = 300.0
+							$SettingAdjust/UI/Secret.visible = !$SettingAdjust/UI/Secret.visible
+							global.settings[current_setting] = 50.0
+							global.secretmode = !global.secretmode
+					if Input.is_action_just_pressed(&"down"):
+						global.settings[current_setting] = 100.0
+			else:
+				if global.settings[current_setting] > 100:
+					global.settings[current_setting] = 100
 			$SettingAdjust/UI/TextureProgressBar.tint_progress = Color(0.553, 0.361, 1.0).lerp(Color.CRIMSON, (global.settings[current_setting] - 100) / 100)
 		else:
 			if changing_setting:

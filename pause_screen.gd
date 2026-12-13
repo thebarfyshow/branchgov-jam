@@ -1,6 +1,7 @@
 extends CanvasLayer
 var timer: int = -1
 func _ready() -> void:
+	$Progress.value = 0
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 func _exit_tree() -> void:
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_CAPTURED)
