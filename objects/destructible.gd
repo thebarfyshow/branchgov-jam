@@ -67,7 +67,7 @@ func _ready() -> void:
 #			i.linear_velocity += velocity*8
 
 func _physics_process(_delta: float) -> void:
-	if destroycount != 0 and destroycount < int(original_destroycount*0.7):
+	if destroycount != 0 and destroycount < int(original_destroycount*0.8):
 
 		if get_tree().current_scene.scene_file_path == "res://level.tscn":
 			global.score += int(snappedi((score_value * global.combomult), 10))

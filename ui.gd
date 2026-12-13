@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var timer_bar_ui: TextureProgressBar = $TimerUI/TimeBar
 @onready var timer_ui: RichTextLabel = $TimerUI/TimeBar/Time
 
+@onready var starting_blurb: RichTextLabel = $StartingBlurb
+
 @onready var glow_border: Sprite2D = $GlowBorder
 
 @onready var music_normal: AudioStreamPlayer = $"../BGM"
@@ -17,7 +19,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 119.8 # Default: 119.8
+var time_left: float = 121 # Default: 121
 var minutes: int = 0
 var seconds: int = 0
 var opened_results: bool = false
@@ -108,7 +110,15 @@ func _physics_process(_delta: float) -> void:
 				if !opened_results:
 					show_stats()
 					opened_results = true
-
+		
+		# Starting blurb
+		if time_left <= 119.5:
+			starting_blurb.modulate.a -= 0.033
+		
+		# Enable knives
+		if time_left < 91:
+			global.enableknives = true
+		
 		# Dynamic music
 		if global.combo >= 25:
 			music_normal.volume_db = -80

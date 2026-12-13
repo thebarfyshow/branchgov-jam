@@ -909,6 +909,22 @@ bus = &"SFX"
 process_mode = 3
 script = ExtResource("9_8cye3")
 
+[node name="StartingBlurb" type="RichTextLabel" parent="UI" unique_id=2065577026]
+offset_top = 150.0
+offset_right = 1280.0
+offset_bottom = 283.50702
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.30588236)
+theme_override_constants/shadow_outline_size = -22
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("17_v7sqt")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "Destroy [color=red]EVERYTHING![/color]"
+scroll_active = false
+horizontal_alignment = 1
+
 [node name="Fade" type="Sprite2D" parent="UI" unique_id=11081665]
 modulate = Color(0, 0, 0, 0.41568628)
 position = Vector2(855.82043, -3.6973572)
