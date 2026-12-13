@@ -350,4 +350,6 @@ func box_area_entered(body):
 				cam_shake = 40.0
 			if body.get_parent().is_in_group("destructible"):
 				if box_prev_vel.length_squared() > body.get_parent().get_parent().hardness:
+					if body.get_parent().get_parent().object == "leaderboard":
+						$Leaderboard.request_lb()
 					body.destroy(box_prev_vel,$Player/Box.position)

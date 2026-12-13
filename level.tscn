@@ -494,74 +494,50 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Results:playing")
+tracks/4/path = NodePath("Exit:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(1208, 72)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Exit:position")
+tracks/5/path = NodePath("Restart:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1208, 72)]
+"values": [Vector2(1207.9999, 240.00002)]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("Restart:position")
+tracks/6/path = NodePath("Rank:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1207.9999, 240.00002)]
+"update": 1,
+"values": [false]
 }
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("Rank:visible")
+tracks/7/path = NodePath("Rank:scale")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/8/type = "value"
-tracks/8/imported = false
-tracks/8/enabled = true
-tracks/8/path = NodePath("Rank:scale")
-tracks/8/interp = 1
-tracks/8/loop_wrap = true
-tracks/8/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0.76615465, 0.76615465)]
-}
-tracks/9/type = "value"
-tracks/9/imported = false
-tracks/9/enabled = true
-tracks/9/path = NodePath("../../DingSFX:playing")
-tracks/9/interp = 1
-tracks/9/loop_wrap = true
-tracks/9/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_ait7k"]
@@ -1149,6 +1125,7 @@ scale = Vector2(1.0193896, 1.0193896)
 sprite_frames = SubResource("SpriteFrames_dtg4e")
 autoplay = "default"
 frame = 12
+frame_progress = 1.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Results" unique_id=1281070553]
 libraries/ = SubResource("AnimationLibrary_42xju")
@@ -1247,9 +1224,9 @@ texture = ExtResource("18_ait7k")
 [node name="Cars" type="Label" parent="UI/Results/Stats" unique_id=94650391]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 724.0
 offset_top = 468.99997
-offset_right = 1645.0
+offset_right = 1648.0
 offset_bottom = 597.0
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1266,9 +1243,9 @@ texture = ExtResource("19_fj6e6")
 [node name="Lampposts" type="Label" parent="UI/Results/Stats" unique_id=1189598780]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 729.0
 offset_top = 508.0
-offset_right = 1645.0
+offset_right = 1653.0
 offset_bottom = 636.0
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1285,9 +1262,9 @@ texture = ExtResource("20_2h3vt")
 [node name="Trashcans" type="Label" parent="UI/Results/Stats" unique_id=1919893951]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 733.0
 offset_top = 547.99994
-offset_right = 1645.0
+offset_right = 1657.0
 offset_bottom = 675.99994
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1304,9 +1281,9 @@ texture = ExtResource("21_yjxuc")
 [node name="Benches" type="Label" parent="UI/Results/Stats" unique_id=1751468910]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 737.0
 offset_top = 587.0
-offset_right = 1645.0
+offset_right = 1661.0
 offset_bottom = 715.0
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1323,9 +1300,9 @@ texture = ExtResource("22_hvubb")
 [node name="Trees" type="Label" parent="UI/Results/Stats" unique_id=1418590078]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 741.0
 offset_top = 628.0
-offset_right = 1645.0
+offset_right = 1665.0
 offset_bottom = 756.0
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1342,9 +1319,9 @@ texture = ExtResource("23_aoqsc")
 [node name="Signs" type="Label" parent="UI/Results/Stats" unique_id=16640792]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 721.0
+offset_left = 744.99994
 offset_top = 668.0
-offset_right = 1645.0
+offset_right = 1669.0
 offset_bottom = 796.0
 rotation = -0.0056890957
 scale = Vector2(0.35534877, 0.34239832)
@@ -1401,6 +1378,7 @@ vertical_alignment = 1
 resize_font_to_fit = true
 
 [node name="Rank" type="RichTextLabel" parent="UI/Results" unique_id=1048526309]
+visible = false
 offset_left = 255.99997
 offset_top = 471.99994
 offset_right = 484.17545
