@@ -18,7 +18,7 @@ texture = ExtResource("2_finpg")
 [node name="Area2D" type="Area2D" parent="." unique_id=1444877924]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=803256237]
-position = Vector2(56.375, -9)
+position = Vector2(56.375, -3)
 shape = SubResource("RectangleShape2D_2orkt")
 
 [node name="Snip" type="AudioStreamPlayer2D" parent="." unique_id=1973835798]
