@@ -1,8 +1,14 @@
 extends CanvasLayer
 var timer: int = -1
+
+@onready var exit_button: AnimatedSprite2D = $Exit
+
 func _ready() -> void:
 	$Progress.value = 0
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
+	
+	if get_tree().current_scene.scene_file_path == "res://leveltutorialnew.tscn":
+		exit_button.position = Vector2(-1000,0)
 func _exit_tree() -> void:
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_CAPTURED)
 func shared() -> void: # this is so dumb
