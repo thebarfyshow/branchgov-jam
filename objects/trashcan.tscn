@@ -11,7 +11,7 @@
 script = ExtResource("1_2m32b")
 object = "trashcan"
 hardness = 100.0
-score_value = 500
+score_value = 300
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 

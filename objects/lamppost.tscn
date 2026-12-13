@@ -9,7 +9,7 @@
 script = ExtResource("1_08ubf")
 object = "lamppost"
 hardness = 300.0
-score_value = 500
+score_value = 300
 
 [node name="Chunks" type="Node2D" parent="." unique_id=1694340194 groups=["destructible"]]
 
