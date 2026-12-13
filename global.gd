@@ -28,7 +28,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _physics_process(_delta: float) -> void:
-	if Input.is_action_just_pressed("click") && !paused:
+	if Input.is_action_just_pressed("click") && !paused && !disable_pause:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if Input.is_action_just_pressed("escape") and !disable_pause:
 		if paused:

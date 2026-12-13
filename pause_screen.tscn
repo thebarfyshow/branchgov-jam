@@ -55,7 +55,7 @@ resize_font_to_fit = true
 maximum_font_size = 100
 
 [node name="Exit" type="AnimatedSprite2D" parent="." unique_id=1547039482]
-modulate = Color(1, 0.609375, 0, 1)
+modulate = Color(1, 0.60784316, 0, 1)
 position = Vector2(203.5, 427.5)
 sprite_frames = ExtResource("1_gkx8r")
 autoplay = "default"
@@ -97,9 +97,9 @@ offset_top = 624.0
 offset_right = 389.0
 offset_bottom = 892.0
 scale = Vector2(0.25, 0.25)
-max_value = 60.0
+max_value = 45.0
 step = 0.0
-value = 60.0
+value = 45.0
 fill_mode = 4
 texture_progress = ExtResource("5_cfagd")
 

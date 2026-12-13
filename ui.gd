@@ -17,17 +17,26 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 119.8 # Default: 119.8
+var time_left: float = 3 # Default: 119.8
 var minutes: int = 0
 var seconds: int = 0
 var opened_results = false
 var current_rank: String = "F"
-
+var hovery_timer: int = -1
 func _ready() -> void:
 	if !$"..".tutorial:
 		$Results.visible = false
-
+		
+func shared() -> void: # this is so dumb
+	if hovery_timer == -1:
+		hovery_timer = 0
+	hovery_timer += 1
+	if hovery_timer % 4 == 1:
+		$ProgressSFX.pitch_scale = 0.5 + float(hovery_timer) / 45
+		$ProgressSFX.play()
+		
 func _physics_process(_delta: float) -> void:
+	
 	if global.paused:
 		return
 	if get_tree().current_scene.scene_file_path == "res://level.tscn":
@@ -105,8 +114,13 @@ func _physics_process(_delta: float) -> void:
 				glow_border.modulate.a -= 0.10
 		if global.combotimer <= 60:
 			glow_border.modulate.a += 0.02
-
+	if opened_results:
+		hovery_stuff()
 func show_stats():
+	global.combotimer = 0
+	glow_border.modulate.a = 0.0
+	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
+	global.disable_pause = true
 	global.stats["score"] = global.score
 
 	$UI.visible = false
@@ -129,3 +143,25 @@ func show_stats():
 	$Results/Stats/Benches.text = str(int(global.stats["bench"]))
 	$Results/Stats/Trees.text = str(int(global.stats["tree"]))
 	$Results/Stats/Signs.text = str(int(global.stats["sign"]))
+
+func hovery_stuff():
+	$Results/Exit.scale = lerp($Results/Exit.scale,Vector2(0.5,0.5),0.1)
+	$Results/Restart.scale = lerp($Results/Restart.scale,Vector2(0.5,0.5),0.1)
+	if DisplayServer.window_is_focused() && Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Results/Exit.get_local_mouse_position()):
+		$Results/Exit.scale = lerp($Results/Exit.scale,Vector2(0.6,0.6),0.3)
+		shared()
+		if hovery_timer > 45:
+			global.paused = false
+			get_tree().change_scene_to_file("res://leveltutorialnew.tscn")
+	elif DisplayServer.window_is_focused() && Rect2(Vector2(-65, -65), Vector2(130, 130)).has_point($Results/Restart.get_local_mouse_position()):
+		$Results/Restart.scale = lerp($Results/Restart.scale,Vector2(0.6,0.6),0.3)
+		shared()
+		if hovery_timer > 45:
+			global.paused = false
+			get_tree().reload_current_scene()
+	else:
+		hovery_timer = -1
+	if hovery_timer != -1:
+		$Progress.value = 45 - hovery_timer
+	else:
+		$Progress.value = 0
