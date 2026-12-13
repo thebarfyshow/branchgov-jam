@@ -38,6 +38,7 @@ var doingintro: bool
 var doingfade: bool
 var fadetimer: float
 func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	global.reset_stats()
 	global.score = 0
 	global.combotimer = 0
