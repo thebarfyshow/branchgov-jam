@@ -27,7 +27,7 @@ rotation = -3.1415925
 scale = Vector2(0.789, -0.789)
 
 [node name="PickRandom2" parent="." unique_id=1817364862 instance=ExtResource("3_yiqgf")]
-position = Vector2(1509, 355)
+position = Vector2(1485, 354)
 
 [node name="Tree" parent="PickRandom2" unique_id=574190451 instance=ExtResource("4_d2w51")]
 position = Vector2(-8, -112)
