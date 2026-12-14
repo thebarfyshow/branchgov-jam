@@ -6,7 +6,7 @@
 [sub_resource type="Gradient" id="Gradient_2orkt"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.5472973)
-colors = PackedColorArray(0, 0, 0, 0.24313726, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0.24313726, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_aicyk"]
 gradient = SubResource("Gradient_2orkt")
@@ -17,6 +17,7 @@ height = 5
 script = ExtResource("1_8beyo")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=666156459]
+modulate = Color(0, 0, 0, 1)
 texture_repeat = 2
 position = Vector2(6, 0)
 points = PackedVector2Array(-344, 0, 1624, 0)

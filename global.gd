@@ -32,6 +32,7 @@ var paused: bool
 var disable_pause = true
 var levelscene: PackedScene = preload("res://level.tscn")
 var pause_delay = 0
+var glow = false
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	process_mode = Node.PROCESS_MODE_ALWAYS

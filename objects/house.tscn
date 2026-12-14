@@ -5,6 +5,22 @@
 [ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="3_i88m4"]
 [ext_resource type="Texture2D" uid="uid://bsfuu0ncufiu" path="res://images/props/housecracksnew.png" id="4_exo6w"]
 [ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="5_exo6w"]
+[ext_resource type="Script" uid="uid://h1wjcl8b30w" path="res://objects/glow.gd" id="5_y6dwf"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e6m2h"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_a5wsg"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6951673)
+colors = PackedColorArray(1, 0.98046875, 0.5, 1, 1, 0.9843137, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v1j4p"]
+gradient = SubResource("Gradient_a5wsg")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="House" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_egi40")
@@ -275,10 +291,27 @@ hframes = 8
 polygon = PackedVector2Array(69, 184, 160, 184, 161, 111, 143, 114, 123, 115, 98, 115, 69, 131, 77, 145, 81, 160)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
-visible = false
 scale = Vector2(0.5, 0.49999997)
 texture = ExtResource("2_egi40")
 hframes = 8
+
+[node name="Glow" type="Sprite2D" parent="Main" unique_id=1396766624]
+self_modulate = Color(1, 1, 1, 0.28235295)
+z_index = 40
+material = SubResource("CanvasItemMaterial_e6m2h")
+position = Vector2(-135.11934, 32.000004)
+scale = Vector2(1.94438, 1.9443803)
+texture = SubResource("GradientTexture2D_v1j4p")
+script = ExtResource("5_y6dwf")
+
+[node name="Glow2" type="Sprite2D" parent="Main" unique_id=982945850]
+self_modulate = Color(1, 1, 1, 0.28235295)
+z_index = 40
+material = SubResource("CanvasItemMaterial_e6m2h")
+position = Vector2(144, 32)
+scale = Vector2(1.94438, 1.9443803)
+texture = SubResource("GradientTexture2D_v1j4p")
+script = ExtResource("5_y6dwf")
 
 [node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
 process_mode = 3

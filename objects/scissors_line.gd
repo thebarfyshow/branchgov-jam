@@ -3,6 +3,8 @@ extends Node2D
 var count = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if global.glow:
+		$Line2D.modulate = Color.WHITE
 	if count <= 2:
 		$Scissors/Scissors2.queue_free()
 	if count <= 1:

@@ -396,3 +396,6 @@ func box_area_entered(body):
 					if body.get_parent().get_parent().object == "leaderboard":
 						$Leaderboard.request_lb()
 					body.destroy(box_prev_vel,$Player/Box.position)
+
+func glow():
+	global.glow = true

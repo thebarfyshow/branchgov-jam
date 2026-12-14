@@ -2,8 +2,24 @@
 
 [ext_resource type="Script" uid="uid://hh445siwfqa1" path="res://objects/destructible.gd" id="1_08ubf"]
 [ext_resource type="Script" uid="uid://dbpsp3c2a7vic" path="res://objects/destructible_single.gd" id="2_fit5h"]
+[ext_resource type="Script" uid="uid://h1wjcl8b30w" path="res://objects/glow.gd" id="4_08ubf"]
 [ext_resource type="Texture2D" uid="uid://dsvhxj8q4pyha" path="res://images/props/lamppost.png" id="4_hju3s"]
 [ext_resource type="AudioStream" uid="uid://kb5w2gxy82qg" path="res://sounds/destroy.wav" id="6_logjx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vo5vq"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_hju3s"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.6951673)
+colors = PackedColorArray(1, 0.9775696, 0.42578125, 1, 1, 0.9843137, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sc654"]
+gradient = SubResource("Gradient_hju3s")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Lamppost" type="Node2D" unique_id=574190451 groups=["destructible"]]
 script = ExtResource("1_08ubf")
@@ -82,6 +98,15 @@ polygon = PackedVector2Array(-8, 66, 7, 66, 8.5, 85, 6, 122, 8, 132, 11, 143, 21
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
 scale = Vector2(0.5, 0.49999997)
 texture = ExtResource("4_hju3s")
+
+[node name="Glow" type="Sprite2D" parent="Main" unique_id=587130096]
+self_modulate = Color(1, 1, 1, 0.28235295)
+z_index = 40
+material = SubResource("CanvasItemMaterial_vo5vq")
+position = Vector2(0, -226.00003)
+scale = Vector2(1.94438, 1.9443803)
+texture = SubResource("GradientTexture2D_sc654")
+script = ExtResource("4_08ubf")
 
 [node name="Destroy" type="AudioStreamPlayer2D" parent="." unique_id=879665540]
 process_mode = 3
