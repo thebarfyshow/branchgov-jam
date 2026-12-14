@@ -329,7 +329,7 @@ func camera_stuff():
 		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
 			camvelocity += 1.5 * global.settings["camera_sensitivity"] / 50
 		
-		camvelocity = clamp(camvelocity,-50.0,50.0)
+		camvelocity = clamp(camvelocity,-100.0,100.0)
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
