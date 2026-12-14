@@ -61,6 +61,7 @@ func _ready():
 	global.combo = 0
 	global.combomult = 0
 	global.rank = "F"
+	global.glow = false
 	global.disable_pause = false
 	global.combodropped = false
 	global.enableknives = false
