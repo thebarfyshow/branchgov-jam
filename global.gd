@@ -2,6 +2,8 @@ extends Node
 # cool effect
 
 var score: int = 0
+var highscore: int = 0
+var newbest: bool = false
 var combo: int = 0
 var combotimer: int = 0
 var combomult: float = 0
@@ -18,7 +20,8 @@ var defaultsettings := {
 	"camera_sensitivity":50.0,
 	"mouse_sensitivity":50.0,
 	"music_volume": 100.0,
-	"sfx_volume": 100.0
+	"sfx_volume": 100.0,
+	"high_score": 0,
 }
 var stats = {
 
@@ -38,6 +41,7 @@ func _ready() -> void:
 		var file = FileAccess.open("user://settings.txt",FileAccess.READ)
 		settingsnew = JSON.parse_string(file.get_as_text())
 		settings.merge(settingsnew,true)
+		highscore = settings["high_score"]
 	else:
 		settings = defaultsettings.duplicate()
 	createsettingsfile()

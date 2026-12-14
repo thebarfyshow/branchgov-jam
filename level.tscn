@@ -1162,15 +1162,28 @@ rotation = 0.08231712
 scale = Vector2(0.39214197, 0.36988816)
 theme_override_fonts/font = ExtResource("17_v7sqt")
 theme_override_font_sizes/font_size = 100
-text = "Score: 100000000"
+text = "Score: 947860"
+
+[node name="HighScore" type="RichTextLabel" parent="UI/Results/Stats" unique_id=1320424900]
+layout_mode = 0
+offset_left = 179.00002
+offset_top = 399.0001
+offset_right = 1577.9222
+offset_bottom = 527.0001
+rotation = 0.08231712
+scale = Vector2(0.275, 0.37)
+theme_override_fonts/normal_font = ExtResource("17_v7sqt")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[color=#515151]High Score: [/color][color=#a0a000]1056830 (NEW!)[/color]"
 
 [node name="Combo" type="Label" parent="UI/Results/Stats" unique_id=845735717]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 181.0
-offset_top = 400.0
-offset_right = 1145.0
-offset_bottom = 528.0
+offset_left = 173.0
+offset_top = 440.00003
+offset_right = 1137.0
+offset_bottom = 568.0
 rotation = 0.074154146
 scale = Vector2(0.39214197, 0.36988816)
 theme_override_fonts/font = ExtResource("17_v7sqt")
@@ -1194,10 +1207,10 @@ horizontal_alignment = 2
 [node name="Drops" type="Label" parent="UI/Results/Stats" unique_id=170056870]
 modulate = Color(0.31640625, 0.31640625, 0.31640625, 1)
 layout_mode = 0
-offset_left = 176.0
-offset_top = 440.0
-offset_right = 1140.0
-offset_bottom = 568.0
+offset_left = 168.00003
+offset_top = 478.99994
+offset_right = 1132.0
+offset_bottom = 607.0
 rotation = 0.067490585
 scale = Vector2(0.39214197, 0.36988816)
 theme_override_fonts/font = ExtResource("17_v7sqt")
@@ -1395,11 +1408,11 @@ resize_font_to_fit = true
 
 [node name="Rank" type="RichTextLabel" parent="UI/Results" unique_id=1048526309]
 visible = false
-offset_left = 255.99997
-offset_top = 471.99994
-offset_right = 484.17545
-offset_bottom = 711.8498
-rotation = -0.062818624
+offset_left = 271.99994
+offset_top = 496.99994
+offset_right = 500.1754
+offset_bottom = 736.8498
+rotation = 0.06981317
 scale = Vector2(0.76615465, 0.76615465)
 pivot_offset = Vector2(114.088, 119.925)
 size_flags_horizontal = 0
@@ -1414,7 +1427,7 @@ theme_override_constants/outline_size = 40
 theme_override_fonts/normal_font = ExtResource("17_v7sqt")
 theme_override_font_sizes/normal_font_size = 200
 bbcode_enabled = true
-text = "[F]"
+text = "S+"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

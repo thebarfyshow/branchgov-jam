@@ -19,7 +19,7 @@ extends CanvasLayer
 var prev_score := 0
 var score_text := 0.0
 
-var time_left: float = 121 # Default: 121
+var time_left: float = 5 # Default: 121
 var minutes: int = 0
 var seconds: int = 0
 var opened_results: bool = false
@@ -143,6 +143,12 @@ func show_stats():
 	DisplayServer.mouse_set_mode(DisplayServer.MOUSE_MODE_VISIBLE)
 	global.disable_pause = true
 	global.stats["score"] = global.score
+	if global.score > global.highscore:
+		global.highscore = global.score
+		global.newbest = true
+		global.settings["high_score"] = global.highscore
+		global.createsettingsfile()
+	global.stats["highscore"] = global.highscore
 
 	$UI.visible = false
 	$TimerUI.visible = false
@@ -153,6 +159,11 @@ func show_stats():
 	$Results/BG.play()
 
 	$Results/Stats/Score.text = str("Score: ",int(global.stats["score"]))
+	$Results/Stats/HighScore.scale.x = 0.37
+	$Results/Stats/HighScore.text = "[color=#515151]High Score: " + str(int(global.stats["highscore"])) + "[/color]"
+	if global.newbest:
+		$Results/Stats/HighScore.scale.x = 0.275
+		$Results/Stats/HighScore.text = "[color=#515151]High Score: [/color][color=#a0a000]" + str(int(global.stats["highscore"])) + " (NEW!)[/color]"
 	$Results/Stats/Combo.text = str("Best Combo: ",int(global.stats["best_combo"]))
 	$Results/Stats/Distance.text = str("Travel Distance: ",int(global.stats["travel_distance"]))
 	$Results/Stats/ObjectsDestroyed.text = str(int(global.stats["total_objects"])," Objects Destroyed")

@@ -56,6 +56,7 @@ func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	global.reset_stats()
 	global.score = 0
+	global.newbest = false
 	global.combotimer = 0
 	global.combo = 0
 	global.combomult = 0
@@ -65,6 +66,13 @@ func _ready():
 	global.enableknives = false
 	RenderingServer.render_loop_enabled = true
 	# mouse capturing moved to global autoload
+	
+	if get_tree().current_scene.scene_file_path == "res://leveltutorialnew.tscn":
+		$HighScore.visible = false
+		if global.highscore > 0:
+			$HighScore.visible = true
+			$HighScore.text = "High Score: " + str(int(global.highscore))
+	
 	if !tutorial:
 		$Camera2D/Locked/TimeChange.play("Time")
 		$UI/ScreenFade.visible = true
