@@ -255,6 +255,22 @@ target_position = Vector2(0, 3)
 collision_mask = 7
 hit_from_inside = true
 
+[node name="Rope" type="Node2D" parent="." unique_id=806312104]
+z_index = 8
+position = Vector2(642, 271)
+script = ExtResource("6_3nfmf")
+num_segments = 25
+rope_length = 150.0
+gravity = 50.0
+damping = 2.0
+num_constraint_iterations = 150
+enable_collisions = true
+collision_radius = 20.0
+collision_damping = 2.0
+resolve_collisions_while_constraining = true
+report_contact_points = true
+metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
+
 [node name="RopeVaguebox" type="Marker2D" parent="." unique_id=1268046148]
 position = Vector2(642, 343)
 rotation = 1.5707964
@@ -298,22 +314,6 @@ scale = Vector2(1.2602684, 1.2602684)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box/BoxArea" unique_id=1376012776]
 shape = SubResource("RectangleShape2D_8cye3")
-
-[node name="Rope" type="Node2D" parent="." unique_id=806312104]
-z_index = 8
-position = Vector2(642, 271)
-script = ExtResource("6_3nfmf")
-num_segments = 25
-rope_length = 150.0
-gravity = 50.0
-damping = 2.0
-num_constraint_iterations = 150
-enable_collisions = true
-collision_radius = 20.0
-collision_damping = 2.0
-resolve_collisions_while_constraining = true
-report_contact_points = true
-metadata/_custom_type_script = "uid://b2shq2gjd4fvt"
 
 [node name="ClipPrevention" type="RayCast2D" parent="." unique_id=1278200061]
 z_index = 99
