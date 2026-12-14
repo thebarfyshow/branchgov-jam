@@ -72,7 +72,7 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D4" unique_id=2072244960]
-polygon = PackedVector2Array(47, -105, 16, -110, -24, -122, 4, -141, 34, -165, 72, -132, 72, -158, 117, -156, 116, -95, 131, -82, 118, -79, 94, -88, 68, -96)
+polygon = PackedVector2Array(48, -112, 16, -110, -24, -122, 4, -141, 34, -165, 72, -132, 72, -158, 117, -156, 116, -95, 131, -80, 118, -85, 93, -98, 70, -108)
 
 [node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=1653453111]
 collision_layer = 3
@@ -132,7 +132,7 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D7" unique_id=413932778]
-polygon = PackedVector2Array(17, -61, 21, -83, 12, -110, 48, -112, 78, -106, 97, -88, 121, -78, 135, -78, 219, -8, 190, -3, 143, -22, 102, -34, 59, -32, 30, -45)
+polygon = PackedVector2Array(17, -61, 21, -83, 12, -110, 48, -112, 78, -106, 96, -97, 115, -87, 135, -78, 219, -8, 190, -3, 143, -20, 102, -34, 59, -32, 30, -45)
 
 [node name="RigidBody2D8" type="RigidBody2D" parent="Chunks" unique_id=310236754]
 collision_layer = 3
@@ -172,7 +172,7 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D9" unique_id=125486158]
-polygon = PackedVector2Array(80, 20, 62, 10, 54, -7, 60, -31, 102, -34, 187, -5, 160, -5, 161, 84, 130, 67, 121, 49, 93, 24)
+polygon = PackedVector2Array(80, 20, 62, 10, 54, -7, 60, -31, 102, -34, 187, -5, 160, -5, 161, 62, 137, 53, 120, 41, 93, 24)
 
 [node name="RigidBody2D10" type="RigidBody2D" parent="Chunks" unique_id=813845615]
 collision_layer = 3
@@ -252,7 +252,7 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D13" unique_id=503619014]
-polygon = PackedVector2Array(22, 137, -2, 120, -8, 112, 19, 91, 23, 62, 19, 28, 20, 11, 40, 21, 69, 24, 79, 20, 105, 31, 124, 52, 133, 69, 162, 84, 161, 103, 142, 111, 131, 116, 105, 115, 81, 124, 66, 135, 44, 139)
+polygon = PackedVector2Array(22, 137, -2, 120, -8, 112, 19, 91, 23, 62, 19, 28, 20, 11, 40, 21, 69, 24, 79, 20, 105, 31, 124, 43, 137, 53, 161, 62, 161, 111, 143, 114, 123, 115, 98, 115, 81, 124, 66, 135, 44, 139)
 
 [node name="RigidBody2D14" type="RigidBody2D" parent="Chunks" unique_id=120623814]
 collision_layer = 3
@@ -272,7 +272,7 @@ texture = ExtResource("2_egi40")
 hframes = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/RigidBody2D14" unique_id=646778967]
-polygon = PackedVector2Array(69, 184, 160, 184, 161, 102, 138, 110, 130, 116, 98, 115, 69, 131, 77, 145, 81, 160)
+polygon = PackedVector2Array(69, 184, 160, 184, 161, 111, 143, 114, 123, 115, 98, 115, 69, 131, 77, 145, 81, 160)
 
 [node name="Main" type="Sprite2D" parent="." unique_id=965775291]
 visible = false

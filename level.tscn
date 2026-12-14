@@ -309,7 +309,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mleqk"]
-size = Vector2(1331.4138, 355.65433)
+size = Vector2(1331.4138, 1108.162)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mleqk"]
 blend_mode = 1
@@ -827,7 +827,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/BottomBorder" unique_id=2080174855]
-position = Vector2(258.25818, 741.9707)
+position = Vector2(258.25818, 1118.2246)
 shape = SubResource("RectangleShape2D_mleqk")
 
 [node name="TopBorder" type="StaticBody2D" parent="Camera2D" unique_id=275043472]
@@ -837,7 +837,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TopBorder" unique_id=62791430]
-position = Vector2(258.25818, 748.51935)
+position = Vector2(258.258, 372.02332)
 shape = SubResource("RectangleShape2D_mleqk")
 
 [node name="Blend" type="CanvasLayer" parent="Camera2D" unique_id=1645958506]

@@ -101,6 +101,9 @@ gradient = SubResource("Gradient_uuy26")
 height = 256
 fill_to = Vector2(0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_37npl"]
+size = Vector2(1331.4138, 1108.162)
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_h6smj"]
 
 [sub_resource type="Gradient" id="Gradient_h6smj"]
@@ -126,9 +129,6 @@ width = 512
 height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6l51g"]
-size = Vector2(1331.4138, 355.65433)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8b0r0"]
 blend_mode = 1
@@ -913,6 +913,26 @@ texture = ExtResource("18_qcvde")
 position = Vector2(640, 360)
 zoom = Vector2(0.65, 0.65)
 
+[node name="BottomBorder" type="StaticBody2D" parent="Camera2D" unique_id=613254542]
+position = Vector2(-448, -393)
+scale = Vector2(1.6797171, 1.6797171)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/BottomBorder" unique_id=1474771517]
+position = Vector2(258.25818, 1118.2246)
+shape = SubResource("RectangleShape2D_37npl")
+
+[node name="TopBorder" type="StaticBody2D" parent="Camera2D" unique_id=906743667]
+position = Vector2(-448, -2110)
+scale = Vector2(1.6797171, 1.6797171)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TopBorder" unique_id=1613372888]
+position = Vector2(258.258, 372.02332)
+shape = SubResource("RectangleShape2D_37npl")
+
 [node name="Locked" type="CanvasLayer" parent="Camera2D" unique_id=1822161905]
 layer = -2
 
@@ -983,26 +1003,6 @@ offset_top = -27.0
 offset_right = 1478.0
 offset_bottom = 794.0
 color = Color(1, 1, 1, 0)
-
-[node name="BottomBorder" type="StaticBody2D" parent="Camera2D" unique_id=1131776275]
-position = Vector2(-425, -393)
-scale = Vector2(1.6797171, 1.6797171)
-collision_layer = 2
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/BottomBorder" unique_id=11717181]
-position = Vector2(258.25818, 741.9707)
-shape = SubResource("RectangleShape2D_6l51g")
-
-[node name="TopBorder" type="StaticBody2D" parent="Camera2D" unique_id=2100797216]
-position = Vector2(-425, -2110)
-scale = Vector2(1.6797171, 1.6797171)
-collision_layer = 2
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/TopBorder" unique_id=130442322]
-position = Vector2(258.25818, 748.51935)
-shape = SubResource("RectangleShape2D_6l51g")
 
 [node name="Player" parent="." unique_id=1635092600 instance=ExtResource("9_lkpkn")]
 

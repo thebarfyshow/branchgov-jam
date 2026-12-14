@@ -45,6 +45,8 @@ var allsegments = [
 	preload("res://segments/10.tscn"),
 ]
 
+var previoushadknives: bool = false
+
 var changing_setting: bool
 var current_setting := "camera_sensitivity"
 var doingintro: bool
@@ -74,6 +76,8 @@ func _ready():
 		$Camera2D/Locked/CloudsFar.visible = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
 	if !tutorial:
 		$UI/ScreenFade.color = $UI/ScreenFade.color.lerp(Color.TRANSPARENT, 0.05)
 		# procedural stuff
@@ -89,14 +93,22 @@ func _physics_process(_delta: float) -> void:
 		prevheightofs = heightofs
 		if height != prevheight:
 			for i: int in range(6):
-				if global.enableknives == true:
-					var b = allsegments.pick_random().instantiate()
+				if global.enableknives and not previoushadknives:
+					var allsegmentschoice = allsegments.pick_random()
+					var b = allsegmentschoice.instantiate()
 					b.position.y = (height - 1) * 4200 + 720 * i
 					$Level.add_child(b)
+					print("segment from allsegments generated")
+					if allsegmentschoice in allsegments.slice(-3):
+						previoushadknives = true
+						print("knives found in previous segment")
 				else:
 					var b = nonknifesegments.pick_random().instantiate()
 					b.position.y = (height - 1) * 4200 + 720 * i
 					$Level.add_child(b)
+					print("nonknife segment generated")
+					if global.enableknives:
+						previoushadknives = false
 				var s = preload("res://objects/scissors_line.tscn").instantiate()
 				s.direction = [-1, 1].pick_random()
 				s.position.y = height * 4200 - 720 * i + randi_range(-800, -200)
@@ -308,6 +320,8 @@ func camera_stuff():
 			camvelocity -= 1.5 * global.settings["camera_sensitivity"] / 50
 		if Input.is_action_pressed("down") and not Input.is_action_pressed("up"):
 			camvelocity += 1.5 * global.settings["camera_sensitivity"] / 50
+		
+		camvelocity = clamp(camvelocity,-50.0,50.0)
 
 	if $Player/Cursor/DownCheck.is_colliding():
 		if camvelocity > 0.0:
