@@ -39,7 +39,7 @@ texture = ExtResource("4_nb46o")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/1" unique_id=940403097]
 position = Vector2(0.45498663, 0.7850038)
 scale = Vector2(1.275, 1.275)
-polygon = PackedVector2Array(-50, -55, -71, -55, -106, -21, -105, 32, -32, 33, -43, 16, -32, -14, -55, -32)
+polygon = PackedVector2Array(-50, -55, -71, -55, -106, -21, -105, 32, -47.41568, 32.325493, -43, 16, -32, -14, -55, -32)
 
 [node name="2" type="RigidBody2D" parent="Chunks" unique_id=2010715614 groups=["car"]]
 collision_layer = 3
@@ -65,7 +65,7 @@ texture = ExtResource("5_tgntg")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/2" unique_id=84380540]
 position = Vector2(0.45498663, 0.7850038)
 scale = Vector2(1.275, 1.275)
-polygon = PackedVector2Array(-50, -55, 24, -55, 12, -37, 37, -10, 23, 13, 32, 32, -33, 32, -43, 15, -32, -13, -56, -32)
+polygon = PackedVector2Array(-50, -55, 24, -55, 12, -37, 37, -10, 23, 13, 44.349033, 32.325493, -47.41568, 32.325493, -43, 15, -32, -13, -56, -32)
 
 [node name="3" type="RigidBody2D" parent="Chunks" unique_id=444596438 groups=["car"]]
 collision_layer = 3
@@ -91,7 +91,7 @@ texture = ExtResource("5_tgntg")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Chunks/3" unique_id=241507739]
 position = Vector2(0.45498663, 0.7850038)
 scale = Vector2(1.275, 1.275)
-polygon = PackedVector2Array(12, -37, 25, -55, 35, -55, 103, -3, 105, 32, 32, 32, 23, 13, 37, -10)
+polygon = PackedVector2Array(12, -37, 25, -55, 35, -55, 103, -3, 105, 32, 44.349033, 32.325493, 23, 13, 37, -10)
 
 [node name="RigidBody2D5" type="RigidBody2D" parent="Chunks" unique_id=1260512062 groups=["car"]]
 collision_layer = 3
